@@ -38,7 +38,11 @@ The TLA+ model starts **after** the legal proposal. Its board has two relevant m
 
 This is an exhaustive safety check within those bounds. It establishes no general correspondence theorem about Python, hidden knowledge, delivery to a disconnected client, or progress under arbitrary scheduling. For a termination claim we would need the host clock to advance and expired deadlines to be serviced even when every player is silent. Navigation, construction and role inference each need their own state and observation boundaries.
 
-## Where to take it
+## Follow-up results
+
+The [paired ballot study, general route proof and replay audit](followups.md) implement the two directions proposed below.
+
+## Directions proposed after the pilot
 
 - **Use TLA+/TLC for the next protocol question.** Its transition relation represents both expiry and player actions, and the counterexample identifies the exact intermediate state at which a poll could distinguish two designs. Next, pair two copies of one ballot and vary only another seat's pending submission. Compare the observer's complete seat projection at the same logical time until reveal. A submitted-count leak should make the check fail. [TLC documentation](https://docs.tlapl.us/using:tlc:start) · [Paired-history follow-up #160](https://github.com/othercriteria/footsteps/issues/160)
 - **Keep Python for executable witnesses.** The two- and three-seat ballot oracles fit on one line each. Driving real seat calls also checks field values such as the full countdown. Reuse a trace as a referee replay or a fake-clock schedule whenever the formal model exposes a disputed behavior.
