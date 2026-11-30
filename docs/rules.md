@@ -6,17 +6,17 @@ For a four-player paper game, use the [quick rules](quick-rules.md).
 
 ## Setup
 
-Pick an exit square, a tile mix, total supply N, private hand size M, and the number of Blue and Red players. Seat everyone in a circle with at least one Blue player. Assign the chosen roles at random, deal M floor tiles to each player and put the remaining tiles in a bag. At least one tile must remain after the deal. Choose a first player before revealing roles. For a reproducible setup, record the realized seating, deal and bag. The bag has no draw order.
+Pick an exit square, a tile mix, total supply N, private hand size M, and the number of Blue and Red players. Seat everyone in a circle with at least one Blue player. Assign the chosen roles at random, deal M floor tiles to each player and put the remaining tiles in a bag. At least one tile must remain after the deal. Choose the first builder before revealing roles. Hands are private to their owners. The bag has no draw order.
+
+Place START and EXIT on an unbounded square grid at the chosen displacement. Put the marker on START. Both special tiles allow entry and exit on all four sides and are outside the supply N.
+
+Use the same coordinates throughout the game. North increases y and east increases x. By default EXIT is (0, 0). To put EXIT four squares east and two north of START, put START at (−4, −2).
 
 **Who knows the roles?** The starting team sizes and this information rule are common knowledge. Everyone knows the rule and knows that everyone else knows it.
 
 - A Blue player is told their own alignment. They may work out other roles from the public counts or from play.
 - Every Red player knows the identities of **all** Red players from setup and therefore knows the alignment of every seat. A Red player with no Red teammates knows everyone else is Blue.
 - Everyone sees which seat is eliminated. Its role stays hidden from the public until game end. Red players retain their original knowledge of both teams.
-
-Hands are private to their owners.
-
-The floor is a square grid with no boundary. Place START and EXIT at the chosen displacement and put the marker on START. By default EXIT is (0, 0). For an exit four squares east and two north, START is (−4, −2). A marker at (x, y) needs at least |x| + |y| steps to reach EXIT in this frame. Some historical tables instead put START at (0, 0). Everyone uses the same coordinates throughout a game. Arrows and missing tiles can force a longer route or close it entirely. Both special tiles permit entry and exit on all four sides and are outside the supply N. North increases y and east increases x.
 
 ## Build
 
@@ -26,33 +26,37 @@ The floor is a square grid with no boundary. Place START and EXIT at the chosen 
 
 A placement changes the floor. The marker remains on its current square throughout the build. Tile arrows restrict the marker's later step. They impose no matching requirement on placement.
 
-### Optional placement check
-
-The builder privately names an existing START or ordinary tile O sharing an edge with the new square N. With the chosen tile rotated as submitted, answer “could a marker on O step directly onto N?” Check the outgoing side at O and the facing entrance at N. Some tables also ask “is the actual marker on O now?” Both a blocked edge and a remote origin can be correct answers. If a check fails, the builder gets a private explanation and can retry within the original decision window. An accepted build places only the tile. Movement still requires its later proposal and ballot.
-
-For example, suppose the marker is at (−2, −2) and O is the tile just north, at (−2, −1), with its east side open outward. Place face 58 in printed orientation at (−1, −1). Its west entrance is open, so the edge answer is yes and the marker answer is no. Rotate face 58 clockwise once and the west entrance closes. The same placement square is legal with the edge answer no. No step happens in either case.
-
 ## Move
 
 The builder proposes either staying put or moving one square. For a move east, the current tile needs an outgoing east arrow and the destination an incoming west arrow. Apply the same rule in the other three directions. Movement requires a tile at both ends.
 
-The proposed destination may be an older tile or the one just placed. On a movement ballot, vote to **move the marker** to the named square or **keep the marker here**. A rejected step leaves the newly placed tile on the floor. Staying skips the movement vote. Otherwise all living players, including the builder, cast ballots simultaneously and then reveal them by name. Move on a majority yes. On a tie, use the builder's ballot, which may be no. Reaching the exit ends the game with a Blue-team win. After an approved step, a rejected step or a stay, count the horizontal and vertical squares from the marker to EXIT and add them together. If that distance **exceeds** the number of tiles left in the bag, Red wins immediately, even if every Red player has been eliminated. Otherwise proceed to nominations. Apply this check only when movement has settled.
+The destination may be an older tile or the one just placed. Staying skips the movement vote. For a proposed step, all living players, including the builder, vote simultaneously to **move the marker** to the named square or **keep the marker here**. Reveal ballots by name. A majority Yes moves the marker. On a tie, use the builder’s ballot, which may be No. A rejected step leaves the marker where it was and the new tile on the floor.
 
-For example, with EXIT at (0, 0), the marker at (−2, −1) and two tiles left after the build, the builder proposes stepping east to (−1, −1). Approval leaves two steps and two tiles, so play continues. Rejection leaves three steps and two tiles, so Red wins before anyone can nominate. Arrows can make the actual journey longer. Count only the coordinate distance for this rule.
+Check the outcome only when movement has settled. Use the marker’s square after an approved step, a rejected step or a stay.
+
+1. If the marker is on EXIT, Blue wins.
+2. Add the horizontal and vertical distances from the marker to EXIT. With EXIT at (0, 0), a marker at (x, y) needs at least |x| + |y| steps. If the sum **exceeds** the number of tiles left in the bag, Red wins, even if every Red player has been eliminated.
+3. Otherwise proceed to nominations.
+
+For example, with EXIT at (0, 0), the marker at (−2, −1) and two tiles left after the build, the builder proposes stepping east to (−1, −1). Approval leaves two steps and two tiles, so play continues. Rejection leaves three steps and two tiles, so Red wins before anyone can nominate. Arrows and missing tiles can lengthen the route or close it entirely. Use the coordinate distance for this check.
 
 At a movement ballot the build is complete. Count the tiles left in the bag to find how many movement opportunities come **after** this one if play continues to depletion. Staying or rejecting the step uses the current opportunity. The bag count stays the same through nominations and removals.
+
+## Nominate
+
+Starting with the next living player after the builder, go once around the table, builder last. Each surviving player may pass or name one other living player for removal. Everyone sees who passed or who nominated whom as soon as the choice is made. Everyone knows this before choosing.
+
+Resolve each nomination immediately with a simultaneous public vote of all living players, including the nominee. On this ballot, vote to **remove the nominee** or **keep the nominee in play**. Neither choice moves the marker. Only the voter can see their own submission while voting is open. The table shows everyone each seat’s Yes, No or timeout together when voting closes. A strict majority yes eliminates the nominee. A tie fails.
+
+Skip eliminated seats for all subsequent decisions. Set their hands aside privately. Roles stay hidden during play.
+
+If the last Blue player is eliminated, the Red team wins immediately. Otherwise continue, including when Red has a majority of the living seats or no Red players remain. When the round ends, the next living seat after the builder becomes the builder. A sole survivor skips nominations. Every member of the winning team shares the result, including eliminated players. Reveal roles at game end.
 
 ## Discussion
 
 Everyone knows the discussion rules. When there is time to speak before a ballot, every seat hears each remark and knows who said it. Players on either team may tell the truth, lie, bluff, or stay silent. Players may claim either role. A promised vote leaves the speaker free to vote either way.
 
 A player can check a claim against the public floor and revealed ballots, and against private facts their own seat is entitled to know. Speaking gives nobody an extra way to inspect a hand, reveal a role, or verify an intention. For example, if P1 says “I’m Blue and I voted no last turn,” everyone can check P1’s revealed vote. A Blue listener can weigh the role claim alongside other evidence. A Red listener already knows P1’s team from setup. Both hear exactly the same words.
-
-## Nominate
-
-Starting with the next living player after the builder, go once around the table, builder last. Each surviving player may pass or name one other living player for removal. Everyone sees who passed or who nominated whom as soon as the choice is made. Everyone knows this before choosing. Resolve each nomination immediately with a simultaneous public vote of all living players, including the nominee. On this ballot, vote to **remove the nominee** or **keep the nominee in play**. Neither choice moves the marker. Only the voter can see their own submission while voting is open. The table shows everyone each seat’s Yes, No or timeout together when voting closes. A strict majority yes eliminates the nominee. A tie fails. Skip eliminated seats for all subsequent decisions. Set their hands aside privately. Roles stay hidden during play.
-
-If the last Blue player is eliminated, the Red team wins immediately. Otherwise continue, including when Red has a majority of the living seats or no Red players remain. When the round ends, the next living seat after the builder becomes the builder. A sole survivor skips nominations. Every member of the winning team shares the result, including eliminated players. Reveal roles at game end.
 
 ## Deadlines and solitaire
 
@@ -61,6 +65,12 @@ For timed play announce deadlines before decisions. As an optional table convent
 Mark a missing ballot publicly as timed out and count it as no, including the builder's tie-break. A missed proposal means stay and a missed nomination means pass. A missed required placement or discard triggers a public report of a random choice, with the discarded face still private. The referee samples uniformly among distinct legal commands. A command identifies a face value, and a placement also identifies a square and one of four rotations.
 
 In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits at most S movement opportunities. Each build uses one net tile. The start-to-exit Manhattan distance is a lower bound on winning time.
+
+## Optional placement check
+
+The builder privately names an existing START or ordinary tile O sharing an edge with the new square N. With the chosen tile rotated as submitted, answer “could a marker on O step directly onto N?” Check the outgoing side at O and the facing entrance at N. Some tables also ask “is the actual marker on O now?” Both a blocked edge and a remote origin can be correct answers. If a check fails, the builder gets a private explanation and can retry within the original decision window. An accepted build places only the tile. Movement still requires its later proposal and ballot.
+
+For example, suppose the marker is at (−2, −2) and O is the tile just north, at (−2, −1), with its east side open outward. Place face 58 in printed orientation at (−1, −1). Its west entrance is open, so the edge answer is yes and the marker answer is no. Rotate face 58 clockwise once and the west entrance closes. The same placement square is legal with the edge answer no. No step happens in either case.
 
 ## Reading a floor tile
 

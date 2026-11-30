@@ -19,6 +19,10 @@ State what changed, why, and how someone can reproduce the result. Include the e
 
 Before marking the PR ready, read the diff against its base and flag outstanding questions. Seek a second reader when an interpretation, such as who may see a ballot, is genuinely unsettled. The approval count is zero so a solo maintainer or workers sharing one GitHub identity can land routine changes.
 
+### Editing the rulebook
+
+For an editorial change to docs/rules.md, compare the old and new passages side by side. Check who acts, what each seat can see, which choices are legal, and when the outcome takes effect. In the PR, map each substantive restatement to its old passage and a worked turn or referee test. Choose a case where a plausible misreading would give a different result, such as a tied movement ballot with the builder voting No. List any material moved out of the rulebook and where it can be found. If the two texts could decide a case differently, keep the established wording and raise the question as a rule change.
+
 ## Check test coverage
 
 Run the suite and inspect missing branches from the repository root using the locked shell.
