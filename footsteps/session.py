@@ -156,6 +156,7 @@ class Session:
         self.summary = ""
         self.last_read = 0
         self.near_capacity = False
+        self.format_failures = 0
         self.refresh()
         self.reset()
 
@@ -170,6 +171,8 @@ class Session:
             snap["can_speak"],
             snap["pieces"],
         )
+        if self.stamp is None or self.stamp[0] != snap["revision"] or snap["choices"] is None:
+            self.format_failures = 0
         if stamp != self.stamp:
             self.cursor += 1
             self.stamp = stamp
@@ -572,6 +575,15 @@ class Session:
             notice["context_request"] = (
                 "Call compact with a short private note about evidence or a plan. Your current state is restored automatically."
             )
+        repair = self.format_failures >= 2 and notice["owe_action"] and not compact_required
+        if repair:
+            # The complete private projection replaces the need to reread it on this retry.
+            action_names = {t["function"]["name"] for t in build_tools(self.snap, self.hand_mode)}
+            offered = [t for t in offered if t["function"]["name"] in action_names | {"wait"}]
+            notice["decision_retry"] = (
+                "Two replies did not supply a usable tool call. Call one offered tool now."
+            )
+            notice["state"] = self.state()
         if notice["owe_action"]:
             notice["private_objective"] = self.private_objective()
             notice.update(self.movement_results())
@@ -650,6 +662,14 @@ class Session:
                 raise
             self.refresh()
             result = {"error": str(exc), "current": self.opportunity()}
+            if (
+                name is None
+                and notice["owe_action"]
+                and not compact_required
+                and self.snap["revision"] == revision
+                and self.snap["choices"] is not None
+            ):
+                self.format_failures += 1
             if isinstance(exc, UnavailableTool):
                 # A reply can arrive after a remark, ballot opening or change of turn.
                 # Report the tools for the same snapshot as current, never execute the old call.
@@ -667,6 +687,8 @@ class Session:
                     and not compact_required
                 ):
                     result["pending_ballot"] = self.ballot_guidance()
+        if repair and "error" not in result:
+            self.format_failures = 0
         if name != "compact" or "error" in result:
             if name is None or not isinstance(args, dict):
                 self.messages.append({"role": "user", "content": json.dumps(result)})
@@ -685,6 +707,7 @@ class Session:
         return {
             "revision": revision,
             "forced_compaction": force_compact,
+            **({"decision_retry": True} if repair else {}),
             "num_ctx": self.context,
             "num_predict": body["options"]["num_predict"],
             "opportunity": {
