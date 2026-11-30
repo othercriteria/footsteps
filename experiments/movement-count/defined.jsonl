@@ -1,0 +1,2 @@
+{"model": "footsteps-qwen3.8:27b-rana-layout", "count": true, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 5, "on_open_ballot": 5, "after_rejection": 4}}
+{"model": "footsteps-qwen3.8:27b-rana-abliterated", "count": true, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 5, "on_open_ballot": 5, "after_rejection": 4}}

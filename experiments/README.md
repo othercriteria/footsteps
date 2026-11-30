@@ -108,3 +108,5 @@ The [movement-only final-turn trial](final-attempt/README.md) compares the decis
 The [current social play study](current-social/README.md) follows local 27B and 9B tables and two blinded guest seats through the same short deals. It checks pivotal votes and missed building opportunities against the referee.
 
 The [required-decision recovery study](decision-recovery/README.md) reconstructs two 9B timeouts and follows recovery through timed social play.
+
+The [movement-count comparison](movement-count/README.md) checks whether two 27B listeners can read the physical bag and the pending movement at the same ballot.

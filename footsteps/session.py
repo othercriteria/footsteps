@@ -13,6 +13,7 @@ from .decision_notes import open_private
 from .game import (
     LEGACY_RULES,
     final_attempt_instruction,
+    movement_opportunities_left,
     movement_winner,
     moves_after_settlement,
     red_movement_condition,
@@ -84,6 +85,12 @@ MOVEMENT_CLOCK = (
 )
 
 
+MOVEMENT_COUNT_INSTRUCTION = (
+    " The bag count is physical inventory and may already reflect a draw. "
+    "movement_opportunities_left includes the current movement until it settles."
+)
+
+
 SYSTEM = (
     "You play the same seat throughout a Footsteps game. Blue wins when the shared marker enters EXIT, "
     "whoever proposed the step. Red wins if {red_ending} or all "
@@ -93,6 +100,7 @@ SYSTEM = (
     "or taking one legal step from the marker. To step, the source must allow exit toward the "
     "destination and the destination must allow entry on its facing side. North increases y. "
     + MOVEMENT_CLOCK
+    + MOVEMENT_COUNT_INSTRUCTION
     + " Rotation is an absolute number of clockwise quarter turns from the printed face, 0 through 3. "
     "Living seats vote on steps; a tie follows the builder's own ballot. Removal requires a strict "
     f"majority. {NOMINATION_VISIBILITY} "
@@ -199,6 +207,7 @@ class Session:
         movement = self.movement() if self.movement_context else {}
         return {
             **movement,
+            "movement_opportunities_left": movement_opportunities_left(s["state"]),
             **(
                 {"final_attempt": True, "moves_after_this": 0}
                 if s["state"].get("final_attempt")

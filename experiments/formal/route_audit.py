@@ -6,23 +6,9 @@ from collections import Counter
 from pathlib import Path
 
 from footsteps.board import distance, moves, optimistic_length
-from footsteps.game import moves_after_settlement
+from footsteps.game import movement_opportunities_left as opportunities
 from footsteps.record import read, starting_game
 from footsteps.solo import sealed
-
-
-def opportunities(view):
-    stage = view["stage"]
-    bag = view["store_count"]
-    if stage in ("draw", "nominate", "eliminate_vote", "final_attempt"):
-        return bag
-    if stage == "place":
-        return bag + view["draw_count"]
-    if stage == "discard":
-        return bag + 2
-    if stage in ("propose", "move_vote"):
-        return 1 + moves_after_settlement(view)
-    raise ValueError(f"No movement budget for {stage}")
 
 
 def certificate(view):
