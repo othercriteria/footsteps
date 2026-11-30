@@ -22,6 +22,10 @@ DEALS = {18101: (3, 1, 5, "blue"), 18102: (4, 2, 6, "red")}
 
 def deal(seed):
     seats, hand, bag, _ = DEALS[seed]
+    return make_deal(seed, seats, hand, bag)
+
+
+def make_deal(seed, seats, hand, bag):
     setup = paper_setup(Random(seed), seats)
     setup.update(
         goal=[2, 1], hands=[tiles[:hand] for tiles in setup["hands"]], store=setup["store"][:bag]
@@ -31,7 +35,6 @@ def deal(seed):
 
 def run(seed, model, root, private, exchange):
     setup = deal(seed)
-    table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
     guest = None
     if exchange is not None:
         exchange.mkdir(mode=0o700, exist_ok=False)
@@ -40,6 +43,11 @@ def run(seed, model, root, private, exchange):
         shutil.copyfile(here.parent / "docs/rules.md", exchange / "rules.md")
         guest_team = DEALS[seed][3]
         guest = LiveGuest(exchange, setup["roles"].index(guest_team), private / "debrief.md")
+    play_social(seed, setup, model, root, private, guest)
+
+
+def play_social(seed, setup, model, root, private, guest=None):
+    table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
     play(
         root,
         private,

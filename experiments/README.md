@@ -114,3 +114,5 @@ The [movement-count comparison](movement-count/README.md) checks whether two 27B
 The [movement-ballot legality study](ballot-legality/README.md) tests whether reminding a voter that the step is legal changes its actual vote on a dead end or on EXIT.
 
 The [dead-end ballot study](dead-end-ballot/README.md) compares a seat’s independent route reading and team preference with its submitted vote, then checks two fresh floors with opposite incentives.
+
+The [fresh social tables](social-scout/README.md) follow two 9B deals and a matched 27B game, with referee continuations for a misoriented opening and a Blue listener’s pivotal rejection.

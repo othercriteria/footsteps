@@ -1,0 +1,260 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        107
+      ],
+      [
+        44
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      153,
+      234,
+      74,
+      45,
+      41,
+      91
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        153
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 74,
+      "rotation": 1
+    },
+    {
+      "kind": "discard",
+      "tile": 107
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 44,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        45,
+        107
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -2
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        153,
+        45
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 153,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 91
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "42a0c849e2b4d6d9423e2b2cb2713e77",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is still at (-2, -1). This move doesn't reach EXIT yet, but it's a solid step forward. Let's see how the others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P0 proposed moving to (-2, 0). I'll vote Yes to support this move."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I'm voting Yes on P0's proposal to move to (-2, 0). This is a safe step toward the goal at (0,0) and doesn't risk Red's win condition. Let's get this accepted."
+    },
+    {
+      "after_event": 13,
+      "seat": 2,
+      "text": "I'm voting Yes on removing P0. P1 is staying, which risks Red's win condition if we don't act. Removing a Blue player might seem counterintuitive, but it could be necessary to prevent Red from winning by distance. Let's get this done."
+    },
+    {
+      "after_event": 13,
+      "seat": 0,
+      "text": "P2 nominated me for removal. I'm P0 on Blue. This is a serious accusation. Let's see how everyone votes."
+    },
+    {
+      "after_event": 13,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P2 nominated P0 for removal. I'll vote No to keep P0 alive."
+    }
+  ]
+}
