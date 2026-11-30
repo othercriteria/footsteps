@@ -112,6 +112,22 @@ class SeatTools(unittest.TestCase):
                     call.call_args.args[2]["messages"][-1]["tool_name"], "inspect_rotations"
                 )
 
+    def test_landing_report_ends_at_the_actual_rules_boundary(self):
+        state = self.snap["state"]
+        state.update(rules="base-2", alive=[0, 2], actor=0)
+        stay, advance = query(self.snap, "compare_landings", {})["landings"]
+        self.assertEqual(stay, {"to": None, "distance": 2, "at_exit": False, "winner": "red"})
+        self.assertIsNone(advance["winner"])  # One step left, one tile in the bag.
+        self.assertEqual(advance["next_builder_if_all_survive"], 2)
+        self.assertIn("own_hand_immediate_block", advance)
+        state.update(marker=[1, 0], pending=[2, 0], store_count=0)
+        final = query(self.snap, "compare_landings", {})
+        self.assertNotIn("search_horizon", final)
+        stay, enter = final["landings"]
+        self.assertEqual((stay["winner"], enter["winner"]), ("red", "blue"))
+        self.assertNotIn("optimistic_steps", enter)
+        self.assertNotIn("next_builder_if_all_survive", enter)
+
     def test_checked_geometry_and_illegal_tool_input(self):
         report = query(self.snap, "compare_landings", {})
         self.assertEqual([o["optimistic_steps"] for o in report["landings"]], [None, 1])

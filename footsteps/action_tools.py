@@ -88,7 +88,7 @@ def build_tools(snapshot, mode):
             function(
                 "propose_step", "Propose that the marker step to these literal coordinates.", square
             ),
-            function("stay", "Keep the marker here.", {}),
+            function("stay", "End movement here without a ballot.", {}),
         ]
     if stage == "nominate":
         return [
@@ -105,7 +105,7 @@ def build_tools(snapshot, mode):
     return [
         function(
             BALLOT_TOOLS[stage],
-            "Cast a public ballot. True approves the pending step."
+            "Cast a public ballot on the step. True favors moving to the proposed square. False favors staying here."
             if movement
             else "Cast a public ballot. True removes the nominee.",
             {"approve": "boolean"},

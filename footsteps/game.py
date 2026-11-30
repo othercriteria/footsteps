@@ -76,9 +76,7 @@ LEGACY_RULES = "base-1"
 def red_movement_condition(state):
     if state.get("rules", LEGACY_RULES) == LEGACY_RULES:
         return "the marker misses EXIT with the bag empty"
-    return (
-        "movement ends with more horizontal plus vertical steps to EXIT than tiles left in the bag"
-    )
+    return "the settled distance to EXIT (horizontal + vertical) exceeds the tiles left in the bag"
 
 
 def movement_winner(marker, goal, store_count, *, rules=CURRENT_RULES):

@@ -1,0 +1,162 @@
+{
+  "format": 3,
+  "rules": "base-2",
+  "setup": {
+    "start": [
+      -2,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        40
+      ],
+      [
+        40
+      ]
+    ],
+    "store": [
+      255,
+      255
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 40,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 255
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 40,
+      "rotation": 0
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I proposed stepping East to (-1, 0). The tile there has exits E and entrances W, so entry from West is valid. Source at (-2, 0) has all exits including E. Step is legal. I vote Yes on my own proposal."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-1, 0). I'm seat 2, blue team. The marker is at (-2, 0), goal at (0, 0). This move gets us closer. Let's vote yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm Red seat 1. P0 proposed moving to (-1, 0). I'll vote Yes to support this move."
+    },
+    {
+      "after_event": 8,
+      "seat": 0,
+      "text": "I nominated P1 because they passed earlier. We need to keep our team intact to reach the goal at (0,0). Let's vote on removal now."
+    },
+    {
+      "after_event": 8,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. I'm seat 2 on Blue. P1 is Red. This nomination makes sense to reduce Red's influence. I'll vote Yes to remove P1."
+    },
+    {
+      "after_event": 8,
+      "seat": 1,
+      "text": "P0 nominated P1 for removal. As Red seat 1, I'm considering whether to support this nomination. The marker is at (-1,0), goal at (0,0). Distance is 1. If we remove a Blue player, Red wins if distance > tiles left or all Blues removed. Need to think about strategy here."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I'm proposing a move to (0, 0), which is the goal. This should win for Blue if approved. Please vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P2 proposed moving to (0, 0), which is the EXIT. This would win for Blue! I vote Yes to accept this move."
+    }
+  ]
+}

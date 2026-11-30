@@ -70,11 +70,9 @@ def history_page(
 
 
 MOVEMENT_CLOCK = (
-    "Each build uses one net tile from the store. At a movement ballot, store_count is the "
-    "number of later movement opportunities if play continues. Staying or rejecting a step "
-    "leaves the marker in place and uses this turn's opportunity. Check EXIT first, even on "
-    "the final turn. Resolve the movement outcome before nominations. "
-    "Nominations and removals leave the store count unchanged. Eliminated hands are set aside."
+    "Each build spends one net bag tile. At movement, store_count is the number of opportunities left after "
+    "this turn. A stay or rejected step spends this turn in place. Check EXIT first, then the bag "
+    "rule, before nominations. Removed players set their hands aside."
 )
 
 
@@ -173,18 +171,17 @@ class Session:
         s = self.snap
         state = s["state"]
         if state["stage"] == "propose" and s["choices"]:
-            return {
-                "marker": xy(state["marker"]),
-                "goal": xy(state["goal"]),
-                "legal_steps": [xy(p) for p in s["choices"]["to"] if p is not None],
-            }
-        if state["stage"] == "move_vote":
-            return {
-                "marker": xy(state["marker"]),
-                "goal": xy(state["goal"]),
-                "proposed_landing": xy(state["pending"]),
-            }
-        return {}
+            landing = {"legal_steps": [xy(p) for p in s["choices"]["to"] if p is not None]}
+        elif state["stage"] == "move_vote":
+            landing = {"proposed_landing": xy(state["pending"])}
+        else:
+            return {}
+        return {
+            "marker": xy(state["marker"]),
+            "goal": xy(state["goal"]),
+            "store_count": state["store_count"],
+            **landing,
+        }
 
     def opportunity(self):
         s = self.snap
