@@ -46,7 +46,7 @@ def run(seed, model, root, private, exchange):
     play_social(seed, setup, model, root, private, guest)
 
 
-def play_social(seed, setup, model, root, private, guest=None):
+def play_social(seed, setup, model, root, private, guest=None, *, allowance=384):
     table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
     play(
         root,
@@ -57,7 +57,7 @@ def play_social(seed, setup, model, root, private, guest=None):
         35,
         table=table,
         guest=guest,
-        session_class=partial(BallotSession, allowance=384, private=private),
+        session_class=partial(BallotSession, allowance=allowance, private=private),
     )
     share_usage(root, private)
 

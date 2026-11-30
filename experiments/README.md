@@ -116,3 +116,5 @@ The [movement-ballot legality study](ballot-legality/README.md) tests whether re
 The [dead-end ballot study](dead-end-ballot/README.md) compares a seat’s independent route reading and team preference with its submitted vote, then checks two fresh floors with opposite incentives.
 
 The [fresh social tables](social-scout/README.md) follow two 9B deals and a matched 27B game, with referee continuations for a misoriented opening and a Blue listener’s pivotal rejection.
+
+The [pivotal ballot study](pivotal-ballot/README.md) follows a Blue voter from public commitment to private submission, with separate comparisons for thinking time, draft recovery and quoted table talk.
