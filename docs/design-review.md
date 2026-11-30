@@ -2,6 +2,8 @@
 
 **Use base-1 for the first four-person paper session. Prepare one comparison: delay nominations until the end of the first circuit of builders.** Early removal has the largest demonstrated cost to participation. The evidence for changing the floor, clock, or movement vote is weaker. This is a decision about what to test next. We have measured what several policies can do on these boards; we still need people to tell us when suspicion, an irreversible move, or sitting out makes the game more or less enjoyable.
 
+For the subsequent review of dead turns and forced choices, see the [ending-rule comparison](../experiments/formal/ending-options.md). Test its distance rule separately from delayed nominations so the table can attribute any change in experience.
+
 ## 1. Give early elimination the first comparison
 
 On deal 8101, P2 voted against the opening step toward EXIT. P0 nominated P1, who had supported the step. P0 and P2 removed P1. P1 never built and missed the nine remaining group turns. With the same deal and a more cautious observer, P1 stayed and the team reached EXIT on turn eight. Across an earlier panel all 16 games saw someone removed on turn one. At the other extreme, the two fully model-played receipt games produced 54 passes in 54 nomination windows. These are examples of the outcomes the procedure admits. Model prompts can move between those extremes, so their frequency at a human table is open. [Early removal](../experiments/social/fresh-base/8101-red2.json) · [Matched deal](../experiments/social/fresh-ledger/8101-red2.json) · [Earlier panel](../experiments/model-panel/results.csv) · [Receipt games](../experiments/social/README.md)
