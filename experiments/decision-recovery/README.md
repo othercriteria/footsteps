@@ -19,6 +19,10 @@ All tables use the same 18101 deal, Qwen3.5 9B Q8, a 16k context, one shared inf
 
 The first repair completed all 30 required choices in 300.41 seconds. The original table took 445.16 seconds with two timeouts in 30 choices. On the new opening return, P0 alternated state reads with eight calls to tools from the wrong phase. It could see a future step while it still owed a tile. It eventually returned a tile, but this was another path around format-only recovery. The second change counts unavailable names towards the same retry and reports the actual reduced list on rejection. Scripted tests cover read and compaction between malformed replies, a valid orientation followed by placement, an explicitly forced wait and expiry into an ordinary new decision. [First repair game](format-retry/record.json) · [First builder](format-retry/seat-0.jsonl)
 
+The expanded repair completed all 30 choices in 253.51 seconds. On the opening discard, the board, hand and eventual tile return matched the first repair. The builder used seven requests there, down from 26, and attempted two unavailable tools, down from eight. Across the whole game tool errors fell from 39/174 requests to 24/156. With only one live run per version, wall-time changes include queueing, discussion and different later decisions. Both repairs eliminated the two observed timeouts on this deal. [Expanded repair game](stage-retry/record.json) · [First builder](stage-retry/seat-0.jsonl)
+
+Red actually submitted the T3/18 build that put EXIT out of reach in the final table. The original run reached that condition through a timeout fallback. A legal submission lets us investigate the choice, even when its geometry alone cannot tell us what the player understood.
+
 ## Reproduce
 
 Run these from the repository root. The optional owner directory supplies the original local seat JSONL files for the two saved summaries. Omitting it tests a fresh seat on the same floor. Use fresh output paths. The baseline and first repair correspond to the commits in the table.
