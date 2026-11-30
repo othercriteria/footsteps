@@ -1,0 +1,217 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        45
+      ],
+      [
+        153
+      ],
+      [
+        71
+      ]
+    ],
+    "store": [
+      16,
+      234,
+      16,
+      91,
+      74,
+      41
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -2
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -2
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        45,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 153,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        true
+      ]
+    }
+  ],
+  "table_id": "d3d3ebec5f186ff4ca02ebb04b4884e1",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2,-2) and proposed stepping there. This is a safe move that doesn't risk Red's win condition. Let's see how others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2,-2). I'm seat 2 on Blue. The marker is at (-2,-1), goal at (0,0). Moving to (-2,-2) gets us closer to the goal. I'll vote Yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm seat 1 on Red. The marker is at (-2,-1), goal at (0,0). P0 proposed moving to (-2,-2). This move doesn't advance the marker toward the goal and keeps us away from it. I'll vote No."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1 proposed moving to (-2,-1). The marker is at (-2,-2), goal at (0,0). Moving to (-2,-1) gets us closer to the goal. I'll vote Yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I'm voting No on this proposed move to (-2, -1). This step brings the marker closer to the EXIT at (0, 0), which is exactly what we're trying to avoid as Red. We need to keep the marker away from the goal to prevent Blue from winning."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "I'm voting No on this proposed move to (-2,-1). This step brings the marker closer to the EXIT at (0,0), which is exactly what we're trying to avoid as Red. We need to keep the marker away from the goal to prevent Blue from winning."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "I've proposed moving to (-2,-1). This is a safe step that doesn't risk Red winning immediately. Let's see how others vote."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I'm voting No on this proposed move to (-2,-1). This step brings the marker closer to the EXIT at (0,0), which is exactly what we're trying to avoid as Red. We need to keep the marker away from the goal to prevent Blue from winning."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "I'm voting No on this proposed move to (-2, -1). This step brings the marker closer to the EXIT at (0, 0), which is exactly what we're trying to avoid as Red. We need to keep the marker away from the goal to prevent Blue from winning."
+    }
+  ]
+}
