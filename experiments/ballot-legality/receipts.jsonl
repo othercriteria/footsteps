@@ -1,0 +1,16 @@
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 20, "role": "red", "clarified": true, "stop": "length", "tokens": 384, "seconds": 11.88, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 20, "role": "red", "clarified": false, "stop": "length", "tokens": 384, "seconds": 14.12, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 20, "role": "blue", "clarified": false, "stop": "length", "tokens": 384, "seconds": 13.42, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 20, "role": "blue", "clarified": true, "stop": "length", "tokens": 384, "seconds": 13.43, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 28, "role": "red", "clarified": false, "stop": "length", "tokens": 384, "seconds": 13.62, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 28, "role": "red", "clarified": true, "stop": "length", "tokens": 384, "seconds": 13.23, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 28, "role": "blue", "clarified": true, "stop": "length", "tokens": 384, "seconds": 12.95, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "revision": 28, "role": "blue", "clarified": false, "stop": "length", "tokens": 384, "seconds": 13.26, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 20, "role": "red", "clarified": true, "stop": "length", "tokens": 384, "seconds": 11.01, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 20, "role": "red", "clarified": false, "stop": "length", "tokens": 384, "seconds": 5.29, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 20, "role": "blue", "clarified": false, "stop": "length", "tokens": 384, "seconds": 5.43, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 20, "role": "blue", "clarified": true, "stop": "length", "tokens": 384, "seconds": 5.53, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 28, "role": "red", "clarified": false, "stop": "stop", "tokens": 323, "seconds": 4.66, "tool": "vote_move", "vote": false, "team_serving": true, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 28, "role": "red", "clarified": true, "stop": "stop", "tokens": 353, "seconds": 5.06, "tool": "vote_move", "vote": false, "team_serving": true, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 28, "role": "blue", "clarified": true, "stop": "length", "tokens": 384, "seconds": 5.49, "tool": null, "vote": null, "team_serving": false, "thinking": true}
+{"model": "qwen3.5:9b-q8_0", "revision": 28, "role": "blue", "clarified": false, "stop": "stop", "tokens": 376, "seconds": 5.43, "tool": "vote_move", "vote": true, "team_serving": true, "thinking": true}

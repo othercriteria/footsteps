@@ -110,3 +110,5 @@ The [current social play study](current-social/README.md) follows local 27B and 
 The [required-decision recovery study](decision-recovery/README.md) reconstructs two 9B timeouts and follows recovery through timed social play.
 
 The [movement-count comparison](movement-count/README.md) checks whether two 27B listeners can read the physical bag and the pending movement at the same ballot.
+
+The [movement-ballot legality study](ballot-legality/README.md) tests whether reminding a voter that the step is legal changes its actual vote on a dead end or on EXIT.
