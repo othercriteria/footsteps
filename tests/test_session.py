@@ -613,6 +613,87 @@ class PersistentSeat(unittest.TestCase):
         self.assertGreater(response["result"]["cursor"], first)
         self.assertEqual(response["result"]["latest"][0]["speaker"], 1)
 
+    def test_required_choice_recovers_across_a_read_and_voluntary_compaction(self):
+        from experiments.persistent_proposals import FixtureSeat
+        from experiments.persistent_runtime import public_call
+
+        table = Table(
+            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0, 0]}, Random(1)
+        )
+        s = Session(FixtureSeat(table))
+        requests = []
+
+        def step(name=None, **arguments):
+            def infer(_port, _path, body, _timeout):
+                requests.append(body)
+                if name is None:
+                    return {"done_reason": "length", "message": {"content": "unfinished reply"}}
+                return {
+                    "message": {
+                        "tool_calls": [{"function": {"name": name, "arguments": arguments}}]
+                    }
+                }
+
+            return s.step("fixture", infer=infer)
+
+        step()
+        step("compact", summary="Check the tile at the marker.")
+        step("get_state")
+        self.assertIn("compact", [t["function"]["name"] for t in requests[-1]["tools"]])
+        step()
+        row = step("orient_tile", piece="H1", rotation=1)
+        retry = requests[-1]
+        offered = {t["function"]["name"] for t in retry["tools"]}
+        self.assertIn("wait", offered)
+        self.assertIn("place_tile", offered)
+        self.assertNotIn("compact", offered)
+        self.assertNotIn("get_state", offered)
+        state = json.loads(retry["messages"][-1]["content"])["state"]
+        self.assertIn("held", state)
+        self.assertIn("empty_build_squares", state)
+        self.assertTrue(public_call(row, "fixture", False)["decision_retry"])
+        self.assertNotIn("error", row["result"])
+        self.assertTrue(step("place_tile", piece="H1", x=1, y=0)["result"]["accepted"])
+        self.assertNotIn("decision_retry", json.loads(requests[-1]["messages"][-1]["content"]))
+        self.assertTrue(step("return_tile", piece="H2")["result"]["accepted"])
+        self.assertNotIn("state", json.loads(requests[-1]["messages"][-1]["content"]))
+
+    def test_wrong_phase_calls_offer_the_pending_discard_and_preserve_forced_wait(self):
+        from experiments.persistent_proposals import FixtureSeat
+
+        table = Table(
+            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0, 0]}, Random(1)
+        )
+        peer = FixtureSeat(table)
+        table.commit({"kind": "place", "tile": 255, "at": [1, 0], "rotation": 0})
+        table.open_decision(0)
+        s = Session(peer, sleep=peer.expire)
+        wrong = {
+            "message": {
+                "tool_calls": [
+                    {"function": {"name": "propose_step", "arguments": {"x": 1, "y": 0}}}
+                ]
+            }
+        }
+        for _ in range(2):
+            row = s.step("fixture", infer=lambda *_: wrong)
+        self.assertEqual(set(row["result"]["available_tools"]), {"wait", "return_tile"})
+
+        def force(_port, _path, body, _timeout):
+            self.assertEqual(
+                {t["function"]["name"] for t in body["tools"]}, {"wait", "return_tile"}
+            )
+            return {
+                "message": {
+                    "tool_calls": [{"function": {"name": "wait", "arguments": {"force": True}}}]
+                }
+            }
+
+        s.step("fixture", infer=force)
+        self.assertTrue(table.record["events"][-1]["timeout"])
+        self.assertEqual(table.game.stage, "propose")
+        self.assertIn("compact", [t["function"]["name"] for t in s.request_tools(False)])
+
     def test_failed_compactions_restore_last_private_note_and_release_the_decision(self):
         from footsteps.ollama import ServiceError
 

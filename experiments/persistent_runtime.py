@@ -146,6 +146,7 @@ def public_call(row, model, force):
         {
             k: row[k]
             for k in (
+                "decision_retry",
                 "num_ctx",
                 "num_predict",
                 "prefill_seconds",
