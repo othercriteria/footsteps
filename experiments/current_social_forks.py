@@ -19,9 +19,9 @@ ROOT = Path(__file__).parent / "current-social"
 CASES = (("short-base", 18101, 11, "propose"), ("four-abliterated-guest", 18102, 10, "place"))
 
 
-def prepare(record, seed, revision, stage):
+def prepare(record, seed, revision, stage, *, seat=1):
     table = Table(record["setup"], Random(f"draw/{seed}"), 100, 35, rules=record["rules"])
-    peer = FixtureSeat(table, 1)
+    peer = FixtureSeat(table, seat)
     for i in range(len(table.game.roles)):
         table.join(i, 0)
     assert table.record["events"] == record["events"][:1]
