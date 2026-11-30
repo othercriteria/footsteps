@@ -40,7 +40,7 @@ This is an exhaustive safety check within those bounds. It establishes no genera
 
 ## Follow-up results
 
-The [paired ballot study, general route proof and replay audit](followups.md) implement the two directions proposed below.
+The [paired ballot study, general route proof and replay audit](followups.md) implement the two directions proposed below. The [epistemic experiment](epistemic.md) checks which roles survivors can deduce from a public continuation.
 
 ## Directions proposed after the pilot
 
