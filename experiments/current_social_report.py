@@ -1,6 +1,7 @@
 """Inspect submitted choices on each recorded social table, including counterfactual landings."""
 
 import argparse
+import json
 from copy import deepcopy
 from itertools import product
 from pathlib import Path
@@ -12,7 +13,7 @@ from experiments.offsets import play_out
 from footsteps.board import frontier, moves, optimistic_length, rotate
 from footsteps.game import Game
 from footsteps.record import new_record, read, starting_game
-from footsteps.solo import reachable
+from footsteps.solo import reachable, sealed
 
 
 def landing(game, approve):
@@ -42,7 +43,9 @@ def build_options(game, event):
     board = dict(view["board"])
     pos, goal = view["marker"], view["goal"]
     budget = opportunities(view)
+    actual = None
     options = {}
+    counts = {"candidates": 0, "permanently sealed": 0}
     chosen = (event["tile"], event["rotation"], tuple(event["at"]))
     for face, rotation, at in product(sorted(set(view["hand"])), range(4), frontier(board, goal)):
         floor = {**board, at: rotate(face, rotation)}
@@ -54,10 +57,14 @@ def build_options(game, event):
             label = "no timely route"
         else:
             label = "unresolved"
+        counts["candidates"] += 1
+        counts["permanently sealed"] += sealed(floor, pos, goal)
         options.setdefault(label, (face, rotation, at))
         if (face, rotation, at) == chosen:
             actual = label
-    return actual, options
+    if actual is None:
+        raise ValueError("recorded placement is absent from the builder’s legal options")
+    return actual, options, counts
 
 
 def describe(record):
@@ -72,8 +79,8 @@ def describe(record):
         decisions += count
         misses += event.get("votes", []).count(None) + int(event.get("timeout", False))
         if kind == "place":
-            actual, options = build_options(game, event)
-            rows.append((frame, game.turn, "build", game.actor, actual, options))
+            actual, options, counts = build_options(game, event)
+            rows.append((frame, game.turn, "build", game.actor, actual, options, counts))
         if kind == "propose":
             alternatives = {}
             for step in (None, *game.proposal_steps()):
@@ -104,6 +111,19 @@ def describe(record):
     return (game.winner, game.turn, decisions, misses, len(record.get("remarks", [])), proof), rows
 
 
+def model_seconds(directory, proof):
+    """Recorded Ollama prefill and generation time, assigned to the revision at call start."""
+    total = after = 0.0
+    for path in directory.glob("seat-*.jsonl"):
+        for line in path.read_text().splitlines():
+            call = json.loads(line)
+            seconds = (call.get("prefill_seconds") or 0) + (call.get("generation_seconds") or 0)
+            total += seconds
+            if proof and call["revision"] >= proof[0]:
+                after += seconds
+    return round(total, 1), round(after, 1)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="a game record or the checked-in study directory")
@@ -124,5 +144,10 @@ if __name__ == "__main__":
         assert record["setup"] in setups
         summary, votes = describe(record)
         print(path.parent.name, *summary, sep=" | ")
+        if any(path.parent.glob("seat-*.jsonl")):
+            print(
+                "  model seconds (all, starting at or after proof)",
+                model_seconds(path.parent, summary[-1]),
+            )
         for vote in votes:
             print("  ", *vote, sep=" | ")

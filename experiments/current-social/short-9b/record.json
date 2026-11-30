@@ -1,0 +1,254 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        107
+      ]
+    ],
+    "store": [
+      182,
+      16,
+      44,
+      12,
+      153
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        153
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 182
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        44,
+        182
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 182,
+      "rotation": 0,
+      "timeout": true
+    },
+    {
+      "kind": "discard",
+      "tile": 107
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        107
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153,
+      "timeout": true
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "256fcdc300bd6e0228c4a4ac5ea6e83f",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving the marker to (-2, 0). This is a safe step that doesn't risk losing progress. Let's see if it passes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving to (-2, 0). The tile there has exits S only, so we can't step further north from there. We need to get to (0,0). Let's vote on the proposal."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote Yes on P0's proposal to move the marker to (-2, 0). The tile at (-2,0) has an S entrance, so the marker can legally enter from the south. This is a valid step."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "P1 proposed moving to (-2, -1). This is a valid step back to where we started. We need to get closer to (0,0) though. Let's vote on this proposal."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote Yes on P1's proposal to move the marker to (-2, -1). The tile at (-2,-1) has an N entrance, so the marker can legally enter from the north. This is a valid step."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1 proposed moving back to (-2, -1). This is a valid step since that tile has all four entrances and exits. Let's vote on it."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "I'm proposing a step to (-2, 0). This is a safe move that doesn't risk entering EXIT. Let's see if it gets approved."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "P2 proposed moving back to (-2, 0). That tile has exits N/S and entrances E/W. The marker is at (-2,-1), so stepping north to (-2,0) is valid. Let's vote on it."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "Agree with P1. Step north to (-2, 0) is valid and safe. Vote yes."
+    }
+  ]
+}
