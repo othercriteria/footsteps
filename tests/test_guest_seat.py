@@ -63,7 +63,7 @@ class GuestSeat(unittest.TestCase):
 
     def test_guest_receives_only_private_seat_and_incremental_history_even_at_reveal(self):
         for seat in (0, 3):
-            table = Table(CROSSING["setup"], Random(0))
+            table = Table(CROSSING["setup"], Random(0), rules=CROSSING["rules"])
             with self.subTest(seat=seat), tempfile.TemporaryDirectory() as tmp:
                 exchange = Path(tmp)
                 guest = Guest(exchange, seat, exchange / "debrief.md")

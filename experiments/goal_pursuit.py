@@ -350,7 +350,7 @@ def run(root, private, case, seed, arm, model, *, max_reply=140, removal_policy=
         )
         initial = social_deal(seed, roles, fixed_kit(Random(8700), 16, 29, 29))
         initial["goal"] = [2, 2]
-    t = Table(with_exit_origin(initial), Random(f"draw/{seed}"), discussion=1)
+    t = Table(with_exit_origin(initial), Random(f"draw/{seed}"), discussion=1, rules="base-2")
     t.record["table_id"] = secrets.token_hex(16)
     for seat in range(len(t.game.roles)):
         t.join(seat, 0)

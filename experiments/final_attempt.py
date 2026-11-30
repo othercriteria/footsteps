@@ -6,7 +6,7 @@ from pathlib import Path
 from experiments.nomination_publicity import majority_witness
 from experiments.offsets import trial
 from footsteps.board import moves
-from footsteps.game import FINAL_ATTEMPT_RULES, Game
+from footsteps.game import Game
 from footsteps.record import read, replay
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +18,7 @@ def compare(record):
     if not original.winner:
         return None
     base = Game(record["setup"], rules="base-2")
-    trial = Game(record["setup"], rules=FINAL_ATTEMPT_RULES)
+    trial = Game(record["setup"], rules="base-2-final-attempt")
     builders = set()
     tally = Counter(games=1)
     final = False

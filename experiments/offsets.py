@@ -47,8 +47,8 @@ def deal(seed, goal, kit=KIT):
 
 def trial(goal, seed, policy, *, kit=KIT, rotations=range(4)):
     initial = deal(seed, goal, kit)
-    game = Game(initial)
-    record = new_record(initial)
+    game = Game(initial, rules="base-2")
+    record = new_record(initial, rules="base-2")
     draw_rng = Random(f"draw/{seed}")
     choice_rng = Random(f"choices/{seed}")
 

@@ -14,6 +14,8 @@ Eight configurations cross exit (6, 0) or (4, 2), hand size 2 or 4, and 6 or 10 
 
 All intentional players discard as greedy does. When intentional placement has no usable candidate, it falls back to the random placement rule. Ties are sampled. Setup, bag draws and policy choices have separate random streams. Paired starts give policies identical private deals. Later discards may change the bag, so two policies that diverge can draw different faces. The same seed across configurations does not hold the entire future constant.
 
+The [final-turn study](final-choice/README.md) covers the current ending, its verification and matched social games. This pilot used the original ending.
+
 ## Results
 
 With ten turns available, exits won 789 of 800 games, all in six turns. Greedy won 62, also all in six. Route won 792, including 258 that finished in seven to ten turns. The fraction finishing on the last turn was 4/800 for route. In the six-turn diagonal configuration with a two-tile hand, exits won 189/200 while route won 59/200. An explicit search can spend movement on approaches that the tight budget cannot afford. Inspecting more board positions alone does not establish policy strength.

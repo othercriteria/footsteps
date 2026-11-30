@@ -6,7 +6,7 @@ from functools import cache
 from pathlib import Path
 
 from .board import distance, rotate
-from .game import CURRENT_RULES, FINAL_ATTEMPT_RULES, LEGACY_RULES, Game, require
+from .game import CURRENT_RULES, LEGACY_RULES, Game, require
 
 FORMAT = 3
 FENCE = "\n```json footsteps-record\n"
@@ -140,9 +140,9 @@ def replay(record, *, lines=None, seat=None):
                 ),
             ]
         )
-        if game.rules == FINAL_ATTEMPT_RULES:
+        if game.rules == CURRENT_RULES:
             lines.append(
-                "Final-attempt trial: leave the last tile in the bag and use the existing EXIT edge."
+                "Final attempt: leave the last tile in the bag and use the existing EXIT edge."
             )
         if seat is not None:
             v = game.view(seat)

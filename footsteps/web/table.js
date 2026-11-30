@@ -171,7 +171,7 @@ function render(d) {
     s.winner ? name(s.winner) + " team wins" : "Turn " + s.turn + " · P" + s.actor + (s.final_attempt ? " has the final attempt" : " builds");
   byId("facts").textContent = d.phase === "lobby" ? d.ready_count + " of " + s.player_count + " ready" :
     "Living seats: " + s.alive.map(i => "P" + i).join(", ") + " · Tiles in store: " + s.store_count;
-  if (s.rules === "base-2-final-attempt") byId("facts").textContent += " · Final-attempt trial: with one tile left, skip the build. Reach EXIT this turn or Red wins.";
+  if (s.rules === "base-2-final-attempt") byId("facts").textContent += " · Final attempt: with one tile left, skip the build. Reach EXIT this turn or Red wins.";
   byId("positions").textContent = "Marker " + point(s.marker) + " · Exit " + point(s.goal);
   byId("identity").textContent = "Team: " + name(s.role) + " · " + s.red_count + " " + name("red") + " at setup" +
     (s.teammates?.length ? " · Teammates: " + s.teammates.map(i => "P" + i).join(", ") : "") +

@@ -1,0 +1,125 @@
+{
+  "format": 3,
+  "rules": "base-2",
+  "setup": {
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -2,
+      -1
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      255,
+      255,
+      255
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 255,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 40
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        40,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 17,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 40
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-1,-1) and proposed moving there. The marker is still at (-2,-1). We're building toward (0,0). Let's see how the vote goes."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-1, -1). I'm seat 2 on Red. The marker is at (-2, -1), goal at (0, 0). This move gets us closer. I'll vote Yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm voting Yes on P0's proposal to move to (-1, -1). This is a safe step toward the goal without exiting yet."
+    }
+  ]
+}

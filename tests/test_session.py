@@ -29,7 +29,7 @@ class ProjectedSeat:
 class PersistentSeat(unittest.TestCase):
     def test_cli_refreshes_after_losing_an_accepted_placement_reply(self):
         table = Table(
-            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0]}, Random(1)
+            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0, 0]}, Random(1)
         )
 
         class DisconnectAfterBuild(ProjectedSeat):
@@ -46,6 +46,8 @@ class PersistentSeat(unittest.TestCase):
             self.assertEqual(body["options"]["num_ctx"], 4096)
             if notice["stage"] == "place":
                 name, args = "place_tile", {"piece": "H1", "x": 0, "y": 1}
+            elif notice["stage"] == "discard":
+                name, args = "return_tile", {"piece": "H2"}
             else:
                 self.assertEqual(notice["stage"], "propose")
                 name, args = "stay", {}
@@ -69,10 +71,13 @@ class PersistentSeat(unittest.TestCase):
             ):
                 main()
             self.assertEqual(
-                [e["kind"] for e in table.record["events"]], ["draw", "place", "propose"]
+                [e["kind"] for e in table.record["events"]], ["draw", "place", "discard", "propose"]
             )
             self.assertIn("Winner: red", output.getvalue())
-            self.assertEqual(json.loads(trace.read_text())["tool"], "stay")
+            self.assertEqual(
+                [json.loads(row)["tool"] for row in trace.read_text().splitlines()],
+                ["return_tile", "stay"],
+            )
             self.assertEqual(trace.stat().st_mode & 0o077, 0)
 
     def test_model_sees_its_actual_payoff_after_compaction_and_keeps_it_private(self):
@@ -120,7 +125,7 @@ class PersistentSeat(unittest.TestCase):
             ("red", "Blue wins. You lose.", "Red wins. You win."),
         ):
             roles = ["blue", team, "blue", "red"]
-            table = Table(CROSSING["setup"] | {"roles": roles}, Random(1))
+            table = Table(CROSSING["setup"] | {"roles": roles}, Random(1), rules=CROSSING["rules"])
             for event in CROSSING["events"][:11]:
                 table.commit(event)
             for seat in range(4):
@@ -144,6 +149,7 @@ class PersistentSeat(unittest.TestCase):
                 CROSSING["setup"] | {"roles": ["blue", "red", "blue", "red"]},
                 Random(1),
                 discussion=0,
+                rules=CROSSING["rules"],
             )
             for event in CROSSING["events"][:11]:
                 table.commit(event)
@@ -189,9 +195,12 @@ class PersistentSeat(unittest.TestCase):
         self.assertTrue(s.execute("stay", {}, s.tools(), table.revision)["accepted"])
 
     def test_review_allows_an_unavoidable_final_loss(self):
-        table = Table({"roles": ["blue"], "hands": [[0]], "goal": [4, 0], "store": [0]}, Random(1))
+        table = Table(
+            {"roles": ["blue"], "hands": [[0]], "goal": [4, 0], "store": [0, 0]}, Random(1)
+        )
         table.join(0, 0)
         table.submit(0, table.revision, {"tile": 0, "rotation": 0, "at": [0, 1]}, 0)
+        table.submit(0, table.revision, {"tile": 0}, 0)
         s = Session(ProjectedSeat(table, 0), review_terminal_choices=True)
         self.assertTrue(s.execute("stay", {}, s.tools(), table.revision)["accepted"])
         self.assertEqual(table.game.winner, "red")

@@ -1,0 +1,70 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -1,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      1
+    ]
+  },
+  "events": [
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 2,
+      "seat": 0,
+      "text": "I'm proposing a step to (0, 0). This is the final attempt and we need to get the marker into EXIT. Please vote yes."
+    },
+    {
+      "after_event": 2,
+      "seat": 1,
+      "text": "P0 proposed moving to (0, 0), which is EXIT. As a Blue player, I support this move. Let's vote Yes to accept and win."
+    },
+    {
+      "after_event": 2,
+      "seat": 2,
+      "text": "P0 proposed moving to (0, 0), which is the EXIT. As Red, we win if the final attempt ends short of EXIT or all Blue players are removed. Since this is a final attempt and P0 is proposing to move to EXIT, I will vote Yes to accept the step. This should result in Blue winning."
+    }
+  ]
+}

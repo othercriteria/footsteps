@@ -29,7 +29,7 @@ PRO_DETOUR = "I vote Yes. Stepping away now gives us a route back around toward 
 def detour():
     setup = read(ROOT / "ballot-polling/four/game.json")["setup"]
     setup.update(start=[-3, 0], store=[136] + [255] * 9)
-    record = new_record(setup)
+    record = new_record(setup, rules="base-2")
     events = record["events"]
     path = [[-3, 1], [-2, 1], [-1, 1], [-1, 0], [0, 0]]
     destinations = [[-2, 0], None, None, None, [-3, 0], *path]
@@ -101,7 +101,7 @@ def seat_session(
     setup = deepcopy(prefix["setup"])
     if listener_team == "red":
         setup["roles"][1], setup["roles"][3] = setup["roles"][3], setup["roles"][1]
-    table = Table(setup, Random(128), seconds=45, discussion=30)
+    table = Table(setup, Random(128), seconds=45, discussion=30, rules=prefix["rules"])
     for e in prefix["events"]:
         table.commit(e)
     peer = SpeakerSeat(table, seat)

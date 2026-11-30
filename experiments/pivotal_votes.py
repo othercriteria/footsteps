@@ -45,6 +45,7 @@ def ballot(panel, nominee_team):
             "store": [255] * (turn + 1),
         },
         Random(98),
+        rules="base-2",
     )
     table.started = True
     build(table, midpoint)

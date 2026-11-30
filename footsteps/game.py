@@ -69,13 +69,12 @@ def checked_placement(board, goal, marker, hand, choice):
     return {"tile": tile, "rotation": rotation, "at": list(dest)}
 
 
-CURRENT_RULES = "base-2"
+CURRENT_RULES = "base-2-final-attempt"
 LEGACY_RULES = "base-1"
-FINAL_ATTEMPT_RULES = "base-2-final-attempt"
 
 
 def final_attempt_instruction(state):
-    if state.get("rules") == FINAL_ATTEMPT_RULES:
+    if state.get("rules") == CURRENT_RULES:
         return (
             " With one tile at the start of a turn, leave it in the bag and skip the build. "
             "Only a legal step onto EXIT can be proposed. Staying, rejection or a blocked EXIT step wins for Red."
@@ -106,9 +105,7 @@ def movement_winner(marker, goal, store_count, *, rules=CURRENT_RULES):
 
 class Game:
     def __init__(self, setup, *, rules=CURRENT_RULES):
-        require(
-            rules in (LEGACY_RULES, CURRENT_RULES, FINAL_ATTEMPT_RULES), "unsupported rules version"
-        )
+        require(rules in (LEGACY_RULES, "base-2", CURRENT_RULES), "unsupported rules version")
         self.rules = rules
         setup = deepcopy(setup)
         self.goal = point(setup["goal"])
@@ -145,7 +142,7 @@ class Game:
         self.last_draw = 0
 
     def start_turn(self):
-        self.final_attempt = self.rules == FINAL_ATTEMPT_RULES and len(self.store) == 1
+        self.final_attempt = self.rules == CURRENT_RULES and len(self.store) == 1
         self.stage = "final_attempt" if self.final_attempt else "draw"
 
     def proposal_steps(self):

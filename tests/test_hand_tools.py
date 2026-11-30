@@ -232,6 +232,7 @@ class PrivateHand(unittest.TestCase):
                 t = Table(
                     {"roles": ["blue"], "hands": [[40]], "store": [40] * count, "goal": [2, 0]},
                     Random(1),
+                    rules="base-2",
                 )
                 t.join(0, 0)
                 snap = t.view(0, 0)
