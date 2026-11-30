@@ -6,7 +6,7 @@ from functools import cache
 from pathlib import Path
 
 from .board import distance, rotate
-from .game import CURRENT_RULES, Game, require
+from .game import CURRENT_RULES, FINAL_ATTEMPT_RULES, LEGACY_RULES, Game, require
 
 FORMAT = 3
 FENCE = "\n```json footsteps-record\n"
@@ -66,6 +66,10 @@ def describe(game, event, seat=None):
     timed = " (timed out)" if event.get("timeout") else ""
     if timed and kind in ("place", "discard"):
         timed = " (random choice after timeout)"
+    if kind == "final_attempt":
+        if game.proposal_steps():
+            return f"Final attempt. {player} leaves the last tile in the bag and may propose EXIT or stay."
+        return "Final attempt. There is no legal step from the marker to EXIT. Red wins."
     if kind == "draw":
         cards = event["tiles"]
         detail = f" {cards}" if seat == game.actor else ""
@@ -101,10 +105,12 @@ def describe(game, event, seat=None):
 def distance_ending(game, event):
     """Explain an early settlement using only facts visible to every seat."""
     if (
-        game.rules == CURRENT_RULES
+        game.rules != LEGACY_RULES
         and game.winner == "red"
         and event["kind"] in ("propose", "move_vote")
     ):
+        if game.final_attempt:
+            return "The final attempt ended short of EXIT. Red wins."
         return f"Minimum steps to EXIT: {distance(game.marker, game.goal)}. Tiles left in the bag: {len(game.store)}. Red wins."
     return ""
 
@@ -134,6 +140,10 @@ def replay(record, *, lines=None, seat=None):
                 ),
             ]
         )
+        if game.rules == FINAL_ATTEMPT_RULES:
+            lines.append(
+                "Final-attempt trial: leave the last tile in the bag and use the existing EXIT edge."
+            )
         if seat is not None:
             v = game.view(seat)
             lines += ["", f"P{seat} is {v['role'].capitalize()} and holds {v['hand']}."]
@@ -142,7 +152,7 @@ def replay(record, *, lines=None, seat=None):
     for index, event in enumerate(record["events"]):
         try:
             if lines is not None:
-                if game.stage == "draw":
+                if game.stage in ("draw", "final_attempt"):
                     lines += ["", f"## Turn {game.turn}", ""]
                 statement = describe(game, event, seat)
                 previous_alive = game.alive.copy()

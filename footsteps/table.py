@@ -149,6 +149,8 @@ class Table:
             if handle is None:
                 handle = next(h for h, (face, _) in pieces.items() if face == event["tile"])
             del pieces[handle]
+        if kind == "final_attempt":
+            self.placed_at = None
         if kind == "place":
             self.placed_at = tuple(event["at"])
         if kind == "move_vote" or (kind == "propose" and event["to"] is None):
@@ -187,7 +189,9 @@ class Table:
 
     def open_decision(self, now):
         game = self.game
-        if game.stage == "draw":
+        if game.stage == "final_attempt":
+            self.commit({"kind": "final_attempt"})
+        elif game.stage == "draw":
             self.commit(
                 {"kind": "draw", "tiles": self.rng.sample(game.store, min(2, len(game.store)))}
             )
@@ -224,7 +228,7 @@ class Table:
         if seat != game.actor:
             return None
         if game.stage == "propose":
-            return {"to": [None, *moves(game.board, game.marker)]}
+            return {"to": [None, *game.proposal_steps()]}
         fields = {"tile": sorted(set(game.hands[seat]))}
         if game.stage == "place":
             fields.update(at=frontier(game.board, game.goal), rotation=list(range(4)))

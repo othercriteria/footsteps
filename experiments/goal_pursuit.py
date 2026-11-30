@@ -14,7 +14,7 @@ from footsteps.action_language import ballot_names
 from footsteps.action_tools import native_decision
 from footsteps.board import distance, moves, neighbors, optimistic_length, rotate
 from footsteps.decision_notes import save_note
-from footsteps.game import LEGACY_RULES, movement_winner, with_exit_origin
+from footsteps.game import LEGACY_RULES, movement_winner, moves_after_settlement, with_exit_origin
 from footsteps.ollama import request
 from footsteps.seat_tools import rotations_of
 from footsteps.solo import sealed, setup
@@ -117,7 +117,7 @@ def public_ballot(state, ctx, names, arm, schema):
         winner = movement_winner(
             landing,
             tuple(state["goal"]),
-            state["store_count"],
+            moves_after_settlement(state),
             rules=state.get("rules", LEGACY_RULES),
         )
         ctx["candidates"][label] = {

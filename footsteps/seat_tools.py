@@ -1,7 +1,7 @@
 """Read-only queries against a single pending seat view."""
 
 from .board import distance, frontier, moves, neighbors, optimistic_length, rotate
-from .game import LEGACY_RULES, movement_winner
+from .game import FINAL_ATTEMPT_RULES, LEGACY_RULES, movement_winner, moves_after_settlement
 from .solo import sealed
 
 
@@ -100,7 +100,7 @@ def query(snapshot, name, arguments):
             "marker_permanently_sealed": sealed(board, marker, goal),
         }
     options = snapshot["choices"]["to"] if state["stage"] == "propose" else [None, state["pending"]]
-    remaining = state["store_count"]
+    remaining = moves_after_settlement(state)
     horizon = min(16, remaining)
     alive = state.get("alive")
     next_builder = alive[(alive.index(state["actor"]) + 1) % len(alive)] if alive else None
@@ -119,7 +119,13 @@ def query(snapshot, name, arguments):
             continue
         row["permanently_sealed"] = sealed(board, pos, goal)
         row["optimistic_steps"] = optimistic_length(board, pos, goal, horizon)
-        if next_builder is not None:
+        if (
+            next_builder is not None
+            and state.get("rules") == FINAL_ATTEMPT_RULES
+            and remaining == 1
+        ):
+            row["final_proposer_if_all_survive"] = next_builder
+        elif next_builder is not None:
             row["next_builder_if_all_survive"] = next_builder
             if next_builder == snapshot["seat"]:
                 row["own_hand_immediate_block"] = blocking_tile(board, pos, goal, state["hand"])

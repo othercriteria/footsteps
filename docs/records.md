@@ -11,6 +11,7 @@ An optional top-level `placement_check` records the builder interface used at a 
 | draw | tiles | Realized faces in draw order, with multiplicity |
 | place | tile, at, rotation | True face, [x,y], 0–3 clockwise quarter turns |
 | discard | tile | Returned face |
+| final_attempt | no fields beyond kind, automatic turn opening under `base-2-final-attempt` |
 | propose | to | Coordinate or null to stay |
 | move_vote | votes | Boolean or null per living seat, in ascending seat order |
 | nominate | target | Seat index or null to pass |
@@ -26,5 +27,7 @@ The full Markdown export ends in a labeled JSON block. Import replays that block
 python -m footsteps replay examples/crossing.json --full > /tmp/crossing.full.md
 python -m footsteps replay /tmp/crossing.full.md --seat 1
 ```
+
+The opt-in `base-2-final-attempt` rules use the same wire format. The automatic `{"kind":"final_attempt"}` event is due when a turn starts with one bag tile. Replay derives the directed EXIT check from the public floor. A blocked final attempt ends on this event. An open final attempt accepts only a stay or an EXIT proposal and its ordinary ballot. The tile remains in the bag and no private draw occurs.
 
 Change the rules ID when a legal history would acquire different semantics. Change the format version when its encoded fields or meanings change. Keep versioned examples and regression tests when adding readers.

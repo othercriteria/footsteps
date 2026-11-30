@@ -1,0 +1,130 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "start": [
+      -2,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        40
+      ],
+      [
+        40
+      ]
+    ],
+    "store": [
+      255,
+      255
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 255,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 40
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving the marker to (-1, 0). This is a safe step toward the goal at (0, 0). Let's see if it gets approved."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving the marker from (-2,0) to (-1,0). This is a valid step toward the goal at (0,0). The board tile at (-1,0) has entrances NESW and exits NESW, so entry from the west is allowed. I support this move as it advances us closer to the exit."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I support P0's proposal to move the marker to (-1, 0). It's a direct step toward the goal at (0, 0) and seems safe. Let's approve it."
+    },
+    {
+      "after_event": 8,
+      "seat": 0,
+      "text": "I nominated P1 because they passed earlier. We need to keep pressure on nominations to protect our position. Let's see how others vote."
+    },
+    {
+      "after_event": 8,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. I'm voting no on this nomination. We need all Blue players alive to win."
+    },
+    {
+      "after_event": 8,
+      "seat": 1,
+      "text": "I'm being nominated for removal. As Red, I want to prevent Blue from reaching EXIT. The marker is at (-1,0) and goal is (0,0). Distance is 1. Store_count is 1. If we remove a player, we need strict majority. Let's see how others vote."
+    }
+  ]
+}

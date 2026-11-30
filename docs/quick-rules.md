@@ -14,4 +14,6 @@ Everyone moves one marker. Blue wants to reach EXIT. Red wants the expedition to
 
 The next player clockwise still in play builds. At game end, reveal roles. Removed teammates share the win, so Red can still win from the sidelines.
 
+**Trying the final-attempt variant?** Agree before dealing. With one tile in the bag at the start of a turn, leave it there and skip the build. If the marker can step onto EXIT, the builder may propose that step or stay. Vote as usual on a proposed step. Blue wins only by reaching EXIT this turn. A blocked step, a stay or a rejected proposal gives Red the win.
+
 [Printable kit](../playtest/kit.pdf) · [Full rules, other setups and solitaire](rules.md)

@@ -4,7 +4,7 @@ from collections import deque
 from random import Random
 
 from .board import connects, distance, frontier, moves, neighbors, rotate
-from .game import Game
+from .game import CURRENT_RULES, Game
 from .record import new_record
 
 POLICIES = ("random", "greedy", "exits", "switch", "route")
@@ -147,13 +147,13 @@ def sealed(board, marker, goal):
     return True
 
 
-def simulate(initial, seed, policy, capture=False):
+def simulate(initial, seed, policy, capture=False, *, rules=CURRENT_RULES):
     if policy not in POLICIES:
         raise ValueError(f"unknown policy {policy}")
     draw_rng = Random(f"draw/{seed}")
     rng = Random(f"choices/{seed}")
-    game = Game(initial)
-    rec = new_record(initial) if capture else None
+    game = Game(initial, rules=rules)
+    rec = new_record(initial, rules=rules) if capture else None
 
     def act(kind, **fields):
         e = dict(kind=kind, **fields)
@@ -165,6 +165,14 @@ def simulate(initial, seed, policy, capture=False):
     while not game.winner:
         if near is None and distance(game.marker, game.goal) <= 2:
             near = game.turn
+        if game.stage == "final_attempt":
+            act("final_attempt")
+            if not game.winner:
+                dest = rng.choice([None, game.goal]) if policy == "random" else game.goal
+                act("propose", to=list(dest) if dest is not None else None)
+                if game.stage == "move_vote":
+                    act("move_vote", votes=[True])
+            continue
         current = policy
         if policy == "switch":
             current = "greedy" if near is None else "exits"

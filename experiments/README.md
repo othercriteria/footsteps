@@ -100,3 +100,5 @@ The [proposer and voter comparison](exit-interest/README.md) crosses private tea
 The [native thinking-budget study](ballot-thinking/README.md) measures whether time spent thinking changes an actual movement ballot and preserves full local traces in an owner-only board viewer.
 
 The [base-2 agent trial](distance-seats/README.md) compares persistent seats on matched solitaire and social deals at the distance boundary.
+
+The [movement-only final-turn trial](final-attempt/README.md) compares the decisions saved after the distance ending with the placements players lose. It includes playable paper and digital rules.

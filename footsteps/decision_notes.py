@@ -146,7 +146,7 @@ def applied_note(game, event, row):
         actual = {"vote": event["votes"][game.alive.index(seat)]}
     else:
         actor = game.queue[0] if stage == "nominate" else game.actor
-        if stage == "draw" or actor != seat:
+        if stage in ("draw", "final_attempt") or actor != seat:
             raise ValueError("decision note does not match the acting seat")
         actual = {k: v for k, v in event.items() if k not in ("kind", "timeout")}
     # Only project the tool receipt fields. Sidecars can have additional private metadata.
