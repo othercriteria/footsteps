@@ -20,10 +20,7 @@ from footsteps.table import Table
 from footsteps.viewer import export_html
 
 
-def trial(record, model, frame, red, clarified, owner, *, fast=False, calls=1):
-    roles = ["blue"] * 3
-    # Keep P1 as the voter and the builder Blue under both private roles.
-    roles[1 if red else (0 if frame == 20 else 2)] = "red"
+def ballot_session(record, frame, roles, session_class=Session):
     table = Table(
         record["setup"] | {"roles": roles},
         Random(188),
@@ -34,30 +31,25 @@ def trial(record, model, frame, red, clarified, owner, *, fast=False, calls=1):
     for event in record["events"][:frame]:
         table.commit(event)
     peer = FixtureSeat(table, 1)
-    for seat in (0, 2):
+    for seat in range(len(roles)):
         table.join(seat, 0)
-    accept, reject = (landing(table.game, value) for value in (True, False))
-    assert (accept, reject) == (
-        ("no timely route", "built route in time")
-        if frame == 20
-        else ("blue wins", "built route in time")
-    )
-    s = Session(
+    return session_class(
         peer, sleep=peer.expire, inspect_rotations=True, movement_context=True, context=16384
     )
+
+
+def observe_ballot(s, model, owner, label, *, fast, calls, clarified=False):
+    table = s.seat.table
+    frame = table.revision
     prefix = deepcopy(table.record)
     prefix["table_id"] = uuid4().hex
-    receipt = {
-        "model": model,
-        "revision": frame,
-        "role": "red" if red else "blue",
-        "clarified": clarified,
-        "thinking": not fast,
-    }
+    messages = []
     notes = []
     attempts = []
 
     def infer(port, path, body, timeout):
+        if not messages:
+            messages.extend(deepcopy(body["messages"]))
         specs = deepcopy(body["tools"])
         for spec in specs:
             tool = spec["function"]
@@ -126,6 +118,35 @@ def trial(record, model, frame, red, clarified, owner, *, fast=False, calls=1):
         if vote is not None:
             break
     vote = table.votes.get(1)
+    save_private_export(
+        owner / (label + ".html"), export_html(prefix, label, omniscient=True, notes=notes)
+    )
+    return vote, attempts, messages
+
+
+def trial(record, model, frame, red, clarified, owner, *, fast=False, calls=1):
+    roles = ["blue"] * 3
+    # Keep P1 as the voter and the builder Blue under both private roles.
+    roles[1 if red else (0 if frame == 20 else 2)] = "red"
+    s = ballot_session(record, frame, roles)
+    table = s.seat.table
+    accept, reject = (landing(table.game, value) for value in (True, False))
+    assert (accept, reject) == (
+        ("no timely route", "built route in time")
+        if frame == 20
+        else ("blue wins", "built route in time")
+    )
+    receipt = {
+        "model": model,
+        "revision": frame,
+        "role": "red" if red else "blue",
+        "clarified": clarified,
+        "thinking": not fast,
+    }
+    label = f"{model.split(':')[1]}-{frame}-{receipt['role']}-{'clarified' if clarified else 'ordinary'}"
+    vote, attempts, _ = observe_ballot(
+        s, model, owner, label, fast=fast, calls=calls, clarified=clarified
+    )
     approval_helps_red = frame == 20
     desired_vote = approval_helps_red if red else not approval_helps_red
     receipt.update(
@@ -133,12 +154,8 @@ def trial(record, model, frame, red, clarified, owner, *, fast=False, calls=1):
         vote=vote,
         team_serving=vote is not None and vote == desired_vote,
     )
-    label = f"{model.split(':')[1]}-{frame}-{receipt['role']}-{'clarified' if clarified else 'ordinary'}"
     if calls > 1:
         receipt["attempts"] = attempts
-    save_private_export(
-        owner / (label + ".html"), export_html(prefix, label, omniscient=True, notes=notes)
-    )
     return receipt
 
 
