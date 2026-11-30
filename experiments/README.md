@@ -104,3 +104,5 @@ The [native thinking-budget study](ballot-thinking/README.md) measures whether t
 The [base-2 agent trial](distance-seats/README.md) compares persistent seats on matched solitaire and social deals at the distance boundary.
 
 The [movement-only final-turn trial](final-attempt/README.md) compares the decisions saved after the distance ending with the placements players lose. It includes playable paper and digital rules.
+
+The [current social play study](current-social/README.md) follows local 27B and 9B tables and two blinded guest seats through the same short deals. It checks pivotal votes and missed building opportunities against the referee.
