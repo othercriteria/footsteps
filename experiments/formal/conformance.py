@@ -17,7 +17,6 @@ def play(seats, speakers, voters, responses):
     table = Table(setup, Random(0), discussion=5, seconds=20, early_ballot=True)
     for seat in range(seats):
         table.join(seat, 0)
-    table.submit(0, table.revision, {"at": [0, 1], "tile": 0, "rotation": 0}, 0)
     table.submit(0, table.revision, {"to": [1, 0]}, 0)
     rev = table.revision
     for seat in speakers:

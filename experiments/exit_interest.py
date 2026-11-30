@@ -40,7 +40,8 @@ def trap():
             "roles": ["blue", "red", "blue", "red", "blue"],
             "hands": [[255] for _ in range(5)],
             "store": [8, 255, 255],
-        }
+        },
+        rules="base-2",
     )
     events = record["events"]
     for turn, (draw, at, step, approve) in enumerate(

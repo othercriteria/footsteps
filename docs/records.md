@@ -1,6 +1,6 @@
 # Recording a game
 
-The full JSON has a numeric `format` (currently 3), a `rules` identifier (`base-2` for new games), a realized `setup`, and an ordered `events` array. For reproducible setup, record the realized seating, deal and bag. Seat indices start at zero. Setup contains the goal coordinate, roles and starting hands in seat order, and the bag as an array of face numbers with multiplicity. Seat 0 builds first. Face IDs preserve true orientation. The referee rotates a face only when applying the placement.
+The full JSON has a numeric `format` (currently 3), a `rules` identifier (`base-2-final-attempt` for new games), a realized `setup`, and an ordered `events` array. For reproducible setup, record the realized seating, deal and bag. Seat indices start at zero. Setup contains the goal coordinate, roles and starting hands in seat order, and the bag as an array of face numbers with multiplicity. Seat 0 builds first. Face IDs preserve true orientation. The referee rotates a face only when applying the placement.
 
 Format 3 stores team IDs as `"blue"` and `"red"` and requires an explicit START. For example, `"start":[-4,-2],"goal":[0,0]` gives the paper layout. The importer upgrades format 1 with START at (0, 0) and format 2 with its recorded START. It maps historical role IDs once on import. Exports use format 3. Events, coordinates, table IDs, remarks and private sidecar associations survive the upgrade. Replays honor the rules identifier. Under `base-1`, missing EXIT ended movement in a Red win only when the bag was empty. Under `base-2`, Red wins at movement settlement as soon as the distance to EXIT exceeds the bag count. Both rules give Blue the final step onto EXIT.
 
@@ -28,6 +28,6 @@ python -m footsteps replay examples/crossing.json --full > /tmp/crossing.full.md
 python -m footsteps replay /tmp/crossing.full.md --seat 1
 ```
 
-The opt-in `base-2-final-attempt` rules use the same wire format. The automatic `{"kind":"final_attempt"}` event is due when a turn starts with one bag tile. Replay derives the directed EXIT check from the public floor. A blocked final attempt ends on this event. An open final attempt accepts only a stay or an EXIT proposal and its ordinary ballot. The tile remains in the bag and no private draw occurs.
+The current `base-2-final-attempt` rules use the same wire format. The automatic `{"kind":"final_attempt"}` event is due when a turn starts with one bag tile. Replay derives the directed EXIT check from the public floor. A blocked final attempt ends on this event. An open final attempt accepts only a stay or an EXIT proposal and its ordinary ballot. The tile remains in the bag and no private draw occurs.
 
 Change the rules ID when a legal history would acquire different semantics. Change the format version when its encoded fields or meanings change. Keep versioned examples and regression tests when adding readers.

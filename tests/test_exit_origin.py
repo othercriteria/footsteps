@@ -15,7 +15,7 @@ CROSSING = Path(__file__).resolve().parents[1] / "examples/crossing.json"
 class ExitOrigin(unittest.TestCase):
     def test_shared_frame_from_setup_to_final_vote(self):
         crossing = read(CROSSING)
-        table = Table(with_exit_origin(crossing["setup"]), Random(0))
+        table = Table(with_exit_origin(crossing["setup"]), Random(0), rules=crossing["rules"])
         self.assertEqual(table.record["format"], 3)
         table.started = True
         for event in crossing["events"]:

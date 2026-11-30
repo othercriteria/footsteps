@@ -29,6 +29,7 @@ class PersistentRuntime(unittest.TestCase):
                 reply(secret),  # Unknown tool names are also free-form model text.
                 reply("history", kind="draw", turn=1),
                 reply("place_tile", piece="H1", x=0, y=1),
+                reply("return_tile", piece="H2"),
                 reply("stay"),
             ]
         )
@@ -38,7 +39,7 @@ class PersistentRuntime(unittest.TestCase):
                 return super().step(model, infer=lambda *_: next(calls), **kwargs)
 
         table = Table(
-            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0]}, Random(1)
+            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0, 0]}, Random(1)
         )
         with TemporaryDirectory() as tmp, patch.object(runtime, "request") as warmup:
             root, trace = Path(tmp) / "run", Path(tmp) / "owner.jsonl"

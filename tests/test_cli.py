@@ -47,7 +47,7 @@ class Commands(unittest.TestCase):
     def test_human_game_from_menus_to_replay(self):
         path = self.tmp / "game.json"
         # Two open tiles in the bag. Rotate the first and bridge east, then move into EXIT.
-        answers = ["oops", "0", "1", "2", "4", "1", "2", "1", "1", "1", "2"]
+        answers = ["oops", "0", "1", "2", "4", "1", "2", "2"]
         output = self.ok(
             "solo",
             "--policy",
@@ -76,7 +76,7 @@ class Commands(unittest.TestCase):
         self.assertEqual(replay(r).winner, "blue")
         self.assertTrue(output.endswith(self.ok("replay", path)))
 
-    def test_human_stays_and_store_runs_out(self):
+    def test_closed_final_attempt_needs_no_input(self):
         path = self.tmp / "closed.json"
         output = self.ok(
             "solo",
@@ -90,11 +90,9 @@ class Commands(unittest.TestCase):
             0,
             "--save",
             path,
-            stdin="1\n1\n1\n1\n",
         )
-        self.assertIn("in –, out –", output)
         self.assertIn("Winner: **Red**", output)
-        self.assertEqual(read(path)["events"][-1], {"kind": "propose", "to": None})
+        self.assertEqual(read(path)["events"], [{"kind": "final_attempt"}])
 
     def test_policy_game_account_import_and_view(self):
         path = self.tmp / "solo.json"

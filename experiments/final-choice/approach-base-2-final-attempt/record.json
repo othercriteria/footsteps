@@ -1,0 +1,126 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -2,
+      -1
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      255,
+      255,
+      255
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 255,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 255
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 17,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 255,
+      "timeout": true
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving the marker from (-2,-1) to (-1,-1). This is a safe step that doesn't risk Red's win condition. Let's see if it gets approved."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-1, -1). As a Red player, I support this move. Let's vote Yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I propose moving the marker from (-2,-1) to (-1,-1). This is a safe step toward the goal at (0,0). The board tile at (-1,-1) has exits on all sides, so entry is allowed. I'm confident this move will be accepted."
+    }
+  ]
+}

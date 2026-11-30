@@ -54,7 +54,7 @@ class DistanceEnding(unittest.TestCase):
 
     def test_no_adjudication_until_first_movement_settles(self):
         record = new_record(CROSSING["setup"] | {"goal": [7, 2]})
-        self.assertEqual(record["rules"], "base-2")
+        self.assertEqual(record["rules"], "base-2-final-attempt")
         record["events"].extend(CROSSING["events"][:3])
         self.assertEqual(replay(record).stage, "propose")
         for timeout in (False, True):

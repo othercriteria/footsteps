@@ -1,0 +1,77 @@
+{
+  "format": 3,
+  "rules": "base-2",
+  "setup": {
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -1,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        1
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 40,
+      "rotation": 0
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 3,
+      "seat": 0,
+      "text": "I propose moving to (0, 0). This is the EXIT. If approved, Blue wins immediately."
+    },
+    {
+      "after_event": 3,
+      "seat": 1,
+      "text": "I support moving to (0, 0). This completes the path to the goal and wins for Blue."
+    }
+  ]
+}

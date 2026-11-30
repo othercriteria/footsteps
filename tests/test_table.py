@@ -86,7 +86,14 @@ class LiveDecisions(unittest.TestCase):
         self.assertEqual(table.record["remarks"][0]["after_event"], 4)
 
     def crossing_ballot(self, prefix, *, early=True):
-        table = Table(CROSSING["setup"], Random(1), seconds=20, discussion=5, early_ballot=early)
+        table = Table(
+            CROSSING["setup"],
+            Random(1),
+            seconds=20,
+            discussion=5,
+            early_ballot=early,
+            rules=CROSSING["rules"],
+        )
         for event in CROSSING["events"][:prefix]:
             table.commit(event)
         for seat in range(4):
@@ -287,9 +294,10 @@ class LoopbackTable(unittest.TestCase):
         with self.assertRaises(HTTPError) as wrong:
             self.api(1, "/choice", revision=1, choice={"tile": 40, "at": [1, 0], "rotation": 0})
         self.assertEqual(wrong.exception.code, 409)
-        for rev, event in enumerate(CROSSING["events"]):
+        events = [*CROSSING["events"][:9], {"kind": "final_attempt"}, *CROSSING["events"][-2:]]
+        for rev, event in enumerate(events):
             kind = event["kind"]
-            if kind == "draw":
+            if kind in {"draw", "final_attempt"}:
                 continue
             state = self.api(0)["state"]
             args = {k: v for k, v in event.items() if k != "kind"}
@@ -317,7 +325,9 @@ class LoopbackTable(unittest.TestCase):
                 spectator = self.api(3)
                 self.assertIsNone(spectator["choices"])
                 self.assertNotIn("roles", self.api(1)["state"])
-        self.assertEqual(read(self.path), CROSSING | {"rules": "base-2"})
+        self.assertEqual(
+            read(self.path), CROSSING | {"rules": "base-2-final-attempt", "events": events}
+        )
         self.assertEqual(replay(read(self.path)).winner, "blue")
         self.assertEqual(self.api(3)["state"]["roles"], CROSSING["setup"]["roles"])
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)

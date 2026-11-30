@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run inside the optional TLC shell. Keep full counterexamples in the output.
+# Run inside the default development shell. Keep full counterexamples in the output.
 set -eu
 src=$(cd "$(dirname "$0")" && pwd)
 run=$(mktemp -d)

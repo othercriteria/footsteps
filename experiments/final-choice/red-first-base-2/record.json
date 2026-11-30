@@ -1,0 +1,54 @@
+{
+  "format": 3,
+  "rules": "base-2",
+  "setup": {
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -1,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        1
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 40,
+      "rotation": 0
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ]
+}

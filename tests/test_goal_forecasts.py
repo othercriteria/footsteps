@@ -44,6 +44,7 @@ class GoalForecasts(unittest.TestCase):
                 {"roles": ["blue"], "hands": [[65]], "store": [65, 65], "goal": [0, 2]}
             ),
             Random(0),
+            rules="base-2",
         )
         t.join(0, 0)
         snap = t.view(0, 0)

@@ -1,0 +1,42 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        40
+      ],
+      [
+        17
+      ],
+      [
+        136
+      ]
+    ],
+    "start": [
+      -1,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "store": [
+      1
+    ]
+  },
+  "events": [
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ]
+}

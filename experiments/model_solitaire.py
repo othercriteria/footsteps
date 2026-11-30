@@ -263,6 +263,7 @@ def detour_table(sx, sy, store):
     table = Table(
         {"goal": goal, "roles": ["blue"], "hands": [[trap, detour]], "store": [255] * store},
         Random(0),
+        rules="base-2",
     )
     for pos, face in [([sx, 0], trap), ([0, sy], detour)]:
         table.commit({"kind": "draw", "tiles": [255, 255]})

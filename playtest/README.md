@@ -2,7 +2,7 @@
 
 Print [the three-page kit](kit.pdf) at actual size on Letter or A4. The PDF has a 200 × 255 mm page and a 32 mm calibration square. Bring scissors, an opaque bag, and screens for four hands. The PDF includes cut pieces, a turn reference and an observer form. [Quick rules for four](../docs/quick-rules.md) · [Full rules](../docs/rules.md)
 
-Use the base-2 rules with three Blue seats and one Red seat. Deal two tiles to each player from a supply of sixteen, leaving up to eight turns for EXIT six steps away at (0, 0), with START at (−4, −2). The trial gives the group two movement opportunities beyond the shortest path. This is a starting point for observing handling and deduction. Its balance at a social table is unmeasured.
+Use the quick rules with three Blue seats and one Red seat. Deal two tiles to each player from a supply of sixteen, leaving up to eight turns for EXIT six steps away at (0, 0), with START at (−4, −2). The trial gives the group two movement opportunities beyond the shortest path. This is a starting point for observing handling and deduction. Its balance at a social table is unmeasured.
 
 Mark the origin on the observer sheet before the first turn so spoken coordinates and written observations agree.
 
@@ -16,4 +16,4 @@ The procedural instructions and tile art are game materials under CC BY 4.0. The
 
 Record what the players misunderstood, where hidden information became visible, and when they first considered a nomination. Share observations under [the paper trial](https://github.com/othercriteria/footsteps/issues/8). The [virtual tabletop comparison](https://github.com/othercriteria/footsteps/issues/7) uses the same questions for evaluating human play.
 
-For the paired final-turn trial, announce the ending before players see their hands. Use the [final-attempt kit](final-attempt.pdf) for the variant and the [usual kit](kit.pdf) for the control. The floor tiles on page 1 are reusable. Pages 2 and 3 identify the variant and give the turn reference and observer question. Build the variant with `typst compile --input ending=final-attempt --creation-timestamp 0 playtest/kit.typ playtest/final-attempt.pdf`. [Trial protocol](../experiments/final-attempt/README.md)
+On the final turn, record whether its proposer got to place a tile earlier and what they still wanted to do. [Final-turn decision and evidence](../experiments/final-choice/README.md)

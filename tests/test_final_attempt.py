@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 from experiments.final_attempt import compare
 from experiments.nomination_publicity import majority_witness
-from footsteps.game import FINAL_ATTEMPT_RULES
+from footsteps.game import CURRENT_RULES
 from footsteps.record import render, replay
 from footsteps.seat_tools import query
 from footsteps.session import Session
@@ -21,7 +21,7 @@ class FinalAttempt(unittest.TestCase):
             "store": [87],
             "goal": list(goal),
         }
-        table = Table(setup, Random(3), rules=FINAL_ATTEMPT_RULES, seconds=2, discussion=1)
+        table = Table(setup, Random(3), seconds=2, discussion=1)
         for seat in range(seats):
             table.join(seat, 0)
         return table
@@ -82,7 +82,7 @@ class FinalAttempt(unittest.TestCase):
 
     def test_previous_turn_keeps_nominations_and_a_blocked_edge_ends_next_turn(self):
         setup = {"goal": [2, 0], "roles": ["blue", "red"], "hands": [[8], [1]], "store": [0, 0]}
-        table = Table(setup, Random(0), rules=FINAL_ATTEMPT_RULES)
+        table = Table(setup, Random(0))
         for event in (
             {"kind": "draw", "tiles": [0, 0]},
             {"kind": "place", "at": [1, 0], "tile": 8, "rotation": 0},
@@ -107,7 +107,7 @@ class FinalAttempt(unittest.TestCase):
         r["setup"]["hands"][0] = [255]
         r["events"][1]["tile"] = 255
         final = r["events"][:9] + [{"kind": "final_attempt"}]
-        r = r | {"rules": FINAL_ATTEMPT_RULES, "events": final}
+        r = r | {"rules": CURRENT_RULES, "events": final}
         g = replay(r)
         self.assertEqual(g.proposal_steps(), [g.goal])
         for event in ({"kind": "propose", "to": [0, 0]}, {"kind": "draw", "tiles": [18]}):

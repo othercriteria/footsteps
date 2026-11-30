@@ -1,15 +1,17 @@
 # The final step as a finite model
 
-Suppose two living players are voting on a legal step into EXIT on the last draw. The builder says Yes and the other voter says No. The builder breaks the tie, the marker reaches EXIT, and Blue wins with an empty bag. More generally, with exactly two living seats, the builder decides **every proposed movement ballot**. Agreement is unanimous and disagreement is the builder's tie to break. A builder timeout counts as No. The other seat still gets a public ballot, can speak before the vote, and can become the next builder if play continues. With three living seats any two Yes votes suffice.
+Suppose two living players are voting on a legal step into EXIT on the last movement opportunity. The builder says Yes and the other voter says No. The builder breaks the tie, the marker reaches EXIT, and Blue wins. The current rule leaves one tile in the bag. More generally, with exactly two living seats, the builder decides **every proposed movement ballot**. Agreement is unanimous and disagreement is the builder's tie to break. A builder timeout counts as No. The other seat still gets a public ballot, can speak before the vote, and can become the next builder if play continues. With three living seats any two Yes votes suffice.
 
 The pilot checks this adjudication and one independent promise made by the live table. When a seat can first vote, its snapshot must include every accepted discussion remark in order, including the last word that opened voting early. [Base rules](../../docs/rules.md) · [Original formalization question](https://github.com/othercriteria/footsteps/issues/123)
 
+The [final-turn decision](../final-choice/README.md) extends this pilot with a Lean proof of coalition guarantees, a temporal model of nominations and a concrete signaling counterexample.
+
 ## Run the comparison
 
-From the repository root, with the repository's locked nixpkgs and Python 3.13+:
+Enter the default development shell with `nix develop`. The shell includes Lean, TLC and Python. From the repository root:
 
 ```sh
-nix shell --inputs-from . nixpkgs#tlaplus -c bash experiments/formal/check.sh
+bash experiments/formal/check.sh
 python -m experiments.formal.conformance
 ```
 

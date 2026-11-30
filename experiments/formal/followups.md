@@ -51,12 +51,12 @@ For a paper session, pause the named-23 replay at event 15, conceal later events
 
 ## Reproduce from the repository root
 
-These use optional tools from the project's locked nixpkgs. The Python endpoint comparison needs loopback access.
+Enter the default development shell with `nix develop` for Lean and TLC. The Python endpoint comparison needs loopback access.
 
 ```sh
-nix shell --inputs-from . nixpkgs#tlaplus -c bash experiments/formal/check.sh
+bash experiments/formal/check.sh
 python -m experiments.formal.sealed
-nix shell --inputs-from . nixpkgs#lean4 -c lean experiments/formal/Route.lean
+lean experiments/formal/Route.lean
 python -m experiments.formal.route_audit examples/crossing.json experiments
 python -m footsteps view experiments/ballots/named-23/game.json -o /tmp/named-23.html
 ```

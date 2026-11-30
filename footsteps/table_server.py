@@ -165,7 +165,6 @@ def serve(args):
         rng,
         args.seconds,
         args.discussion,
-        rules=args.rules,
         placement_check=args.placement_check,
         early_ballot=args.early_ballot,
     )

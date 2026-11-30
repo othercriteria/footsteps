@@ -1,6 +1,6 @@
-# Footsteps · base rules 2
+# Footsteps
 
-A group explores a tiled floor with one shared marker. **Blue wins** when the marker enters EXIT, whoever built the tile, proposed the step or voted for it. **Red wins** if, after movement, the marker needs more horizontal and vertical steps to reach EXIT than there are tiles left in the bag. Red also wins if all Blue players are eliminated. The win conditions and starting team sizes are public from setup. A player can make a move that helps the other team.
+A group explores a tiled floor with one shared marker. **Blue wins** when the marker enters EXIT, whoever built the tile, proposed the step or voted for it. **Red wins** if, after movement, the marker needs more horizontal and vertical steps to reach EXIT than there are tiles left in the bag. Red also wins if the final attempt fails or all Blue players are eliminated. The win conditions and starting team sizes are public from setup. A player can make a move that helps the other team.
 
 For a four-player paper game, use the [quick rules](quick-rules.md).
 
@@ -18,11 +18,19 @@ Use the same coordinates throughout the game. North increases y and east increas
 - Every Red player knows the identities of **all** Red players from setup and therefore knows the alignment of every seat. A Red player with no Red teammates knows everyone else is Blue.
 - Everyone sees which seat is eliminated. Its role stays hidden from the public until game end. Red players retain their original knowledge of both teams.
 
-## Build
+## Final attempt
 
-1. Draw two tiles privately and uniformly from the bag without replacement. If it contains one tile, draw it.
+At the **start** of any turn with one tile in the bag, including the first turn, leave that tile in the bag. Skip the build.
+
+Check whether the marker can step directly onto EXIT along an existing directed edge. If it cannot, Red wins immediately. If it can, the player due to build may stay, giving Red the win, or propose the step onto EXIT. Use the ordinary discussion, movement ballot and builder’s tie-break. Approval gives Blue the win. Rejection gives Red the win. A missed proposal still means stay and a missed ballot still counts as No. The tile left in the bag buys this final opportunity. There are zero later opportunities.
+
+For example, suppose the marker is one square west of EXIT with an eastward exit and one bag tile left after a build and move. Complete nominations, even if the player due to take the final turn could be removed. The next living player then chooses whether to propose EXIT. If instead the marker’s tile has no eastward exit, Red wins at the start of that next turn.
+
+## Ordinary build
+
+1. Draw two tiles privately and uniformly from the bag without replacement.
 2. Place one tile from your hand, either newly drawn or previously held. Choose any quarter-turn rotation. The square must be empty and share an edge with the start or an ordinary placed tile. The exit alone gives no placement rights. The arrows along adjacent edges can disagree. Once placed, a tile keeps its position and rotation.
-3. If you drew two, privately choose one remaining tile from your hand and return it to the bag. Returning it makes it eligible on the very next draw. If you drew one, skip this step.
+3. Privately choose one remaining tile from your hand and return it to the bag. Returning it makes it eligible on the very next draw.
 
 A placement changes the floor. The marker remains on its current square throughout the build. Tile arrows restrict the marker's later step. They impose no matching requirement on placement.
 
@@ -32,7 +40,7 @@ The builder proposes either staying put or moving one square. For a move east, t
 
 The destination may be an older tile or the one just placed. Staying skips the movement vote. For a proposed step, all living players, including the builder, vote simultaneously to **move the marker** to the named square or **keep the marker here**. Reveal ballots by name. A majority Yes moves the marker. On a tie, use the builder’s ballot, which may be No. A rejected step leaves the marker where it was and the new tile on the floor.
 
-Check the outcome only when movement has settled. Use the marker’s square after an approved step, a rejected step or a stay.
+On an ordinary turn, check the outcome only when movement has settled. Use the marker’s square after an approved step, a rejected step or a stay.
 
 1. If the marker is on EXIT, Blue wins.
 2. Add the horizontal and vertical distances from the marker to EXIT. With EXIT at (0, 0), a marker at (x, y) needs at least |x| + |y| steps. If the sum **exceeds** the number of tiles left in the bag, Red wins, even if every Red player has been eliminated.
@@ -40,7 +48,7 @@ Check the outcome only when movement has settled. Use the marker’s square afte
 
 For example, with EXIT at (0, 0), the marker at (−2, −1) and two tiles left after the build, the builder proposes stepping east to (−1, −1). Approval leaves two steps and two tiles, so play continues. Rejection leaves three steps and two tiles, so Red wins before anyone can nominate. Arrows and missing tiles can lengthen the route or close it entirely. Use the coordinate distance for this check.
 
-At a movement ballot the build is complete. Count the tiles left in the bag to find how many movement opportunities come **after** this one if play continues to depletion. Staying or rejecting the step uses the current opportunity. The bag count stays the same through nominations and removals.
+At an ordinary movement ballot the build is complete. Count the tiles left in the bag to find how many movement opportunities come **after** this one if play continues to depletion. Staying or rejecting the step uses the current opportunity. The bag count stays the same through nominations and removals.
 
 ## Nominate
 
@@ -64,15 +72,7 @@ For timed play announce deadlines before decisions. As an optional table convent
 
 Mark a missing ballot publicly as timed out and count it as no, including the builder's tie-break. A missed proposal means stay and a missed nomination means pass. A missed required placement or discard triggers a public report of a random choice, with the discarded face still private. The referee samples uniformly among distinct legal commands. A command identifies a face value, and a placement also identifies a square and one of four rotations.
 
-In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits at most S movement opportunities. Each build uses one net tile. The start-to-exit Manhattan distance is a lower bound on winning time.
-
-## Final-attempt trial
-
-Announce this variant before dealing. Apply the usual distance check and nominations through the penultimate turn. At the **start** of any turn with one tile in the bag, including the first turn, leave that tile in the bag. Skip construction. Ordinary builds always draw two, place one and return one.
-
-Check whether the marker can step directly onto EXIT along an existing directed edge. If it cannot, Red wins immediately. If it can, the player due to build may stay, giving Red the win, or propose the step onto EXIT. Use the ordinary discussion, movement ballot and builder’s tie-break. Approval gives Blue the win. Rejection gives Red the win. A missed proposal still means stay and a missed ballot still counts as No. The tile left in the bag buys this final opportunity. There are zero later opportunities.
-
-For example, suppose the marker is one square west of EXIT with an eastward exit and one bag tile left after a build and move. Complete nominations, even if the player due to take the final turn could be removed. The next living player then chooses whether to propose EXIT. If instead the marker’s tile has no eastward exit, Red wins at the start of that next turn.
+In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits at most S movement opportunities. Each ordinary build uses one net tile. The last tile buys one final attempt. The start-to-exit Manhattan distance is a lower bound on winning time.
 
 ## Optional placement check
 

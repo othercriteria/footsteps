@@ -21,7 +21,7 @@ def main():
             for seed in range(args.seeds):
                 initial = setup(seed, goal, hand, store, 0.55)
                 for policy in POLICIES:
-                    r, _ = simulate(initial, seed, policy)
+                    r, _ = simulate(initial, seed, policy, rules="base-1")
                     row = dict(
                         goal_x=goal[0], goal_y=goal[1], store=store, hand=hand, density=0.55, **r
                     )

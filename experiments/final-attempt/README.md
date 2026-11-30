@@ -1,6 +1,8 @@
 # Does the last tile need to be placed?
 
-**Keep the movement-only final turn available for a paper trial.** The rule simplifies every ordinary build to “draw two, place one, return one.” The distance ending already removes most of the dead turns that originally motivated the change. The remaining question is what people value about making the last placement. [Trial rules](../../docs/rules.md#final-attempt-trial) · [Printable kit](../../playtest/final-attempt.pdf)
+This is the original paired trial. The [adoption decision and further verification](../final-choice/README.md) supersede its pending paper decision.
+
+**Keep the movement-only final turn available for a paper trial.** The rule simplifies every ordinary build to “draw two, place one, return one.” The distance ending already removes most of the dead turns that originally motivated the change. The remaining question is what people value about making the last placement. [Trial rules](https://github.com/othercriteria/footsteps/blob/1431709/docs/rules.md#final-attempt-trial) · [Printable kit](https://github.com/othercriteria/footsteps/blob/1431709/playtest/final-attempt.pdf)
 
 ## What can the last build change?
 

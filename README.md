@@ -1,6 +1,6 @@
 # Footsteps
 
-Footsteps is a turn-based game of laying floor tiles and deciding whom to trust. One player expands the floor, everyone votes on where to step, and the exit gets harder to reach as the tile bag empties. Blue wins by reaching EXIT. Red wins when the marker finishes movement farther from EXIT than the remaining tiles can carry it, or when the last Blue player is eliminated.
+Footsteps is a turn-based game of laying floor tiles and deciding whom to trust. One player expands the floor, everyone votes on where to step, and the exit gets harder to reach as the tile bag empties. Blue wins by reaching EXIT. Red wins when the marker finishes movement farther from EXIT than the remaining tiles can carry it, when the final attempt fails, or when the last Blue player is eliminated.
 
 The first playable model includes a deterministic multiplayer referee, replayable public and private game accounts, a terminal solitaire game, and five automated solitaire players. A localhost referee hosts private browser seats and exposes the same decisions to automated players.
 
@@ -20,7 +20,7 @@ python -m footsteps replay /tmp/game.full.md
 python -m unittest discover -s tests -v
 ```
 
-Read the two-turn example to see a tied vote, an elimination and a win on the final draw. Its JSON is an editable scenario. A full Markdown account embeds the secret referee record and can be imported again. [Rulebook](docs/rules.md) · [Worked game](examples/crossing.md) · [JSON](examples/crossing.json) · [Record format](docs/records.md)
+Read the archived two-turn example to see a tied vote, an elimination and a win on the final draw. Its JSON is an editable scenario. A full Markdown account embeds the secret referee record and can be imported again. [Rulebook](docs/rules.md) · [Worked game](examples/crossing.md) · [JSON](examples/crossing.json) · [Record format](docs/records.md)
 
 ## Host a local table
 
@@ -28,7 +28,7 @@ Read the two-turn example to see a tied vote, an elimination and a win on the fi
 python -m footsteps table --save /tmp/footsteps-game.json
 ```
 
-Add `--final-attempt` to `table` or `solo` to trial a movement-only last turn. [Final-attempt rule](docs/rules.md#final-attempt-trial) · [Printable variant kit](playtest/final-attempt.pdf)
+With one tile left at the start of a turn, skip the build and make the final attempt on EXIT. [Final attempt](docs/rules.md#final-attempt)
 
 New tables and solitaire games put EXIT at (0, 0). The usual layout starts at (−4, −2). Use `--start-origin` for historical coordinates. For solitaire, `--goal 4 2` specifies four squares east and two north from START in either convention.
 
@@ -65,6 +65,8 @@ Across 800 ten-turn games per policy, the player that checked onward exits reach
 A [four-seat exit-offset study](experiments/exit-offsets.md) holds the printed kit fixed and varies the goal. It includes a matched deal where a one-tile bridge works diagonally and a straight exit takes four moves.
 
 ## Development
+
+The default shell includes Lean 4, the TLC model checker and Typst. Check the final-turn proofs with `bash experiments/formal/check_final.sh` and the turn order with `bash experiments/formal/check_opening.sh`. [Model assumptions and referee comparisons](experiments/final-choice/README.md)
 
 With Nix, nix-direnv, and the Codex CLI installed, run these commands in a host terminal at the project root:
 

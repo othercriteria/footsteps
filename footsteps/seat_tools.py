@@ -1,7 +1,7 @@
 """Read-only queries against a single pending seat view."""
 
 from .board import distance, frontier, moves, neighbors, optimistic_length, rotate
-from .game import FINAL_ATTEMPT_RULES, LEGACY_RULES, movement_winner, moves_after_settlement
+from .game import CURRENT_RULES, LEGACY_RULES, movement_winner, moves_after_settlement
 from .solo import sealed
 
 
@@ -119,11 +119,7 @@ def query(snapshot, name, arguments):
             continue
         row["permanently_sealed"] = sealed(board, pos, goal)
         row["optimistic_steps"] = optimistic_length(board, pos, goal, horizon)
-        if (
-            next_builder is not None
-            and state.get("rules") == FINAL_ATTEMPT_RULES
-            and remaining == 1
-        ):
+        if next_builder is not None and state.get("rules") == CURRENT_RULES and remaining == 1:
             row["final_proposer_if_all_survive"] = next_builder
         elif next_builder is not None:
             row["next_builder_if_all_survive"] = next_builder

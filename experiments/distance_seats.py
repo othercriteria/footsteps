@@ -5,11 +5,10 @@ from pathlib import Path
 from random import Random
 
 from experiments.persistent_table import play
-from footsteps.game import CURRENT_RULES, FINAL_ATTEMPT_RULES
 from footsteps.table import Table
 
 
-def run(deal, root, private, *, rules=CURRENT_RULES):
+def run(deal, root, private, *, rules="base-2"):
     roles = ["blue"] if deal == "solo" else ["blue", "red", "blue"]
     setup = {
         "start": [-2, 0],
@@ -38,8 +37,8 @@ if __name__ == "__main__":
         "--final-attempt",
         action="store_const",
         dest="rules",
-        const=FINAL_ATTEMPT_RULES,
-        default=CURRENT_RULES,
+        const="base-2-final-attempt",
+        default="base-2",
     )
     args = parser.parse_args()
     run(args.deal, args.root, args.private, rules=args.rules)
