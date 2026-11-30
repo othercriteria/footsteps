@@ -151,7 +151,7 @@ def report(root):
                     windows[seat].append(revision)
                 owed[seat] += 1
                 missed[seat] += vote is None
-        elif kind != "draw":
+        elif kind not in ("draw", "final_attempt"):
             seat = g.queue[0] if kind == "nominate" else g.actor
             owed[seat] += 1
             missed[seat] += bool(e.get("timeout"))

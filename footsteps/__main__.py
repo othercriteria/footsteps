@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .action_tools import native_decision
 from .decision_notes import open_private, read_notes, save_private_export
-from .game import with_exit_origin
+from .game import CURRENT_RULES, FINAL_ATTEMPT_RULES, with_exit_origin
 from .ollama import Seat, infer, play_seat
 from .record import read, render
 from .solo import POLICIES, setup, simulate
@@ -82,6 +82,14 @@ def main():
         "--crossing", action="store_true", help="use the public two-turn demo setup"
     )
     for command in (solo, table):
+        command.add_argument(
+            "--final-attempt",
+            dest="rules",
+            action="store_const",
+            const=FINAL_ATTEMPT_RULES,
+            default=CURRENT_RULES,
+            help="trial a movement-only final turn with one bag tile remaining",
+        )
         origins = command.add_mutually_exclusive_group()
         origins.add_argument(
             "--exit-origin",
@@ -211,9 +219,9 @@ def main():
             if args.exit_origin:
                 initial = with_exit_origin(initial)
             if args.policy == "human":
-                rec = play(initial, args.seed)
+                rec = play(initial, args.seed, rules=args.rules)
             else:
-                _, rec = simulate(initial, args.seed, args.policy, capture=True)
+                _, rec = simulate(initial, args.seed, args.policy, capture=True, rules=args.rules)
             if args.save:
                 args.save.write_text(json.dumps(rec, indent=2) + "\n")
             print(render(rec), end="")

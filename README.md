@@ -28,6 +28,8 @@ Read the two-turn example to see a tied vote, an elimination and a win on the fi
 python -m footsteps table --save /tmp/footsteps-game.json
 ```
 
+Add `--final-attempt` to `table` or `solo` to trial a movement-only last turn. [Final-attempt rule](docs/rules.md#final-attempt-trial) · [Printable variant kit](playtest/final-attempt.pdf)
+
 New tables and solitaire games put EXIT at (0, 0). The usual layout starts at (−4, −2). Use `--start-origin` for historical coordinates. For solitaire, `--goal 4 2` specifies four squares east and two north from START in either convention.
 
 For the experimental placement interface, add `--placement-check edge-and-marker` to the table command. Builders identify a neighboring tile, read the directed edge into the new tile and say whether the marker occupies the chosen origin. `--placement-check edge` asks only about the edge. [Worked positions and results](experiments/placement-check/README.md)

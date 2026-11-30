@@ -66,6 +66,14 @@ Mark a missing ballot publicly as timed out and count it as no, including the bu
 
 In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits at most S movement opportunities. Each build uses one net tile. The start-to-exit Manhattan distance is a lower bound on winning time.
 
+## Final-attempt trial
+
+Announce this variant before dealing. Apply the usual distance check and nominations through the penultimate turn. At the **start** of any turn with one tile in the bag, including the first turn, leave that tile in the bag. Skip construction. Ordinary builds always draw two, place one and return one.
+
+Check whether the marker can step directly onto EXIT along an existing directed edge. If it cannot, Red wins immediately. If it can, the player due to build may stay, giving Red the win, or propose the step onto EXIT. Use the ordinary discussion, movement ballot and builder’s tie-break. Approval gives Blue the win. Rejection gives Red the win. A missed proposal still means stay and a missed ballot still counts as No. The tile left in the bag buys this final opportunity. There are zero later opportunities.
+
+For example, suppose the marker is one square west of EXIT with an eastward exit and one bag tile left after a build and move. Complete nominations, even if the player due to take the final turn could be removed. The next living player then chooses whether to propose EXIT. If instead the marker’s tile has no eastward exit, Red wins at the start of that next turn.
+
 ## Optional placement check
 
 The builder privately names an existing START or ordinary tile O sharing an edge with the new square N. With the chosen tile rotated as submitted, answer “could a marker on O step directly onto N?” Check the outgoing side at O and the facing entrance at N. Some tables also ask “is the actual marker on O now?” Both a blocked edge and a remote origin can be correct answers. If a check fails, the builder gets a private explanation and can retry within the original decision window. An accepted build places only the tile. Movement still requires its later proposal and ballot.

@@ -10,7 +10,14 @@ from pathlib import Path
 
 from .action_tools import BALLOT_TOOLS, PREPARATIONS, apply_call, build_tools, function, receipt
 from .decision_notes import open_private
-from .game import LEGACY_RULES, movement_winner, red_movement_condition, require
+from .game import (
+    LEGACY_RULES,
+    final_attempt_instruction,
+    movement_winner,
+    moves_after_settlement,
+    red_movement_condition,
+    require,
+)
 from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
 from .role_knowledge import NOMINATION_VISIBILITY
 from .seat_tools import tile
@@ -18,6 +25,7 @@ from .seat_tools import tile
 CONTEXT_WINDOWS = (4096, 8192, 16384, 32768)
 
 HISTORY_KINDS = (
+    "final_attempt",
     "draw",
     "place",
     "discard",
@@ -70,7 +78,7 @@ def history_page(
 
 
 MOVEMENT_CLOCK = (
-    "Each build spends one net bag tile. At movement, store_count is the number of opportunities left after "
+    "Each build spends one net bag tile. After a build, store_count is the number of opportunities left after "
     "this turn. A stay or rejected step spends this turn in place. Check EXIT first, then the bag "
     "rule, before nominations. Removed players set their hands aside."
 )
@@ -189,6 +197,11 @@ class Session:
         return {
             **movement,
             **(
+                {"final_attempt": True, "moves_after_this": 0}
+                if s["state"].get("final_attempt")
+                else {}
+            ),
+            **(
                 {"nominee": s["state"]["pending"]}
                 if s["state"]["stage"] == "eliminate_vote"
                 else {}
@@ -242,7 +255,7 @@ class Session:
             tuple(p): movement_winner(
                 tuple(p),
                 tuple(state["goal"]),
-                state["store_count"],
+                moves_after_settlement(state),
                 rules=state.get("rules", LEGACY_RULES),
             )
             for p in landings
@@ -343,7 +356,8 @@ class Session:
         self.messages = [
             {
                 "role": "system",
-                "content": SYSTEM.format(red_ending=red_movement_condition(self.snap["state"])),
+                "content": SYSTEM.format(red_ending=red_movement_condition(self.snap["state"]))
+                + final_attempt_instruction(self.snap["state"]),
             },
             {
                 "role": "user",

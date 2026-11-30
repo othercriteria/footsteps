@@ -71,26 +71,44 @@ def checked_placement(board, goal, marker, hand, choice):
 
 CURRENT_RULES = "base-2"
 LEGACY_RULES = "base-1"
+FINAL_ATTEMPT_RULES = "base-2-final-attempt"
+
+
+def final_attempt_instruction(state):
+    if state.get("rules") == FINAL_ATTEMPT_RULES:
+        return (
+            " With one tile at the start of a turn, leave it in the bag and skip the build. "
+            "Only a legal step onto EXIT can be proposed. Staying, rejection or a blocked EXIT step wins for Red."
+        )
+    return ""
+
+
+def moves_after_settlement(state):
+    return 0 if state.get("final_attempt") else state["store_count"]
 
 
 def red_movement_condition(state):
+    if state.get("final_attempt"):
+        return "the final attempt ends short of EXIT"
     if state.get("rules", LEGACY_RULES) == LEGACY_RULES:
         return "the marker misses EXIT with the bag empty"
     return "the settled distance to EXIT (horizontal + vertical) exceeds the tiles left in the bag"
 
 
 def movement_winner(marker, goal, store_count, *, rules=CURRENT_RULES):
-    """The public result once the shared marker's landing is known."""
+    """Settle a landing against its future move budget (zero on a final attempt)."""
     if marker == goal:
         return "blue"
-    if store_count == 0 or (rules == CURRENT_RULES and distance(marker, goal) > store_count):
+    if store_count == 0 or (rules != LEGACY_RULES and distance(marker, goal) > store_count):
         return "red"
     return None
 
 
 class Game:
     def __init__(self, setup, *, rules=CURRENT_RULES):
-        require(rules in (LEGACY_RULES, CURRENT_RULES), "unsupported rules version")
+        require(
+            rules in (LEGACY_RULES, CURRENT_RULES, FINAL_ATTEMPT_RULES), "unsupported rules version"
+        )
         self.rules = rules
         setup = deepcopy(setup)
         self.goal = point(setup["goal"])
@@ -120,17 +138,26 @@ class Game:
         self.alive = list(range(len(self.roles)))
         self.actor = 0
         self.turn = 1
-        self.stage = "draw"
+        self.start_turn()
         self.winner = None
         self.pending = None
         self.queue = []
         self.last_draw = 0
+
+    def start_turn(self):
+        self.final_attempt = self.rules == FINAL_ATTEMPT_RULES and len(self.store) == 1
+        self.stage = "final_attempt" if self.final_attempt else "draw"
+
+    def proposal_steps(self):
+        steps = moves(self.board, self.marker)
+        return [p for p in steps if p == self.goal] if self.final_attempt else steps
 
     def apply(self, event):
         """Validate a realized event before committing its effects."""
         require(self.stage != "over" and event["kind"] == self.stage, "unexpected event")
         kind = self.stage
         fields = {
+            "final_attempt": set(),
             "draw": {"tiles"},
             "place": {"tile", "at", "rotation"},
             "discard": {"tile"},
@@ -146,7 +173,12 @@ class Game:
         )
         require(type(event.get("timeout", False)) is bool, "invalid timeout marker")
         hand = self.hands[self.actor]
-        if kind == "draw":
+        if kind == "final_attempt":
+            if self.proposal_steps():
+                self.stage = "propose"
+            else:
+                self.finish("red")
+        elif kind == "draw":
             drawn = event["tiles"]
             faces(drawn)
             require(
@@ -183,7 +215,7 @@ class Game:
             else:
                 dest = point(dest)
                 require(
-                    not event.get("timeout") and dest in moves(self.board, self.marker),
+                    not event.get("timeout") and dest in self.proposal_steps(),
                     "illegal proposed movement",
                 )
                 self.pending = dest
@@ -235,7 +267,7 @@ class Game:
 
     def upcoming_builders(self):
         """At most one lap of future builders if nobody is removed and play continues."""
-        if self.winner:
+        if self.winner or self.final_attempt:
             return []
         later_turns = len(self.store)
         if self.stage == "draw":
@@ -245,7 +277,9 @@ class Game:
         return self.seats_after_builder()[:later_turns]
 
     def after_movement(self):
-        winner = movement_winner(self.marker, self.goal, len(self.store), rules=self.rules)
+        winner = movement_winner(
+            self.marker, self.goal, 0 if self.final_attempt else len(self.store), rules=self.rules
+        )
         if winner is not None:
             self.finish(winner)
         else:
@@ -260,7 +294,7 @@ class Game:
             self.queue = []
             self.actor = self.seats_after_builder()[0]
             self.turn += 1
-            self.stage = "draw"
+            self.start_turn()
 
     def finish(self, winner):
         self.winner = winner
@@ -287,6 +321,8 @@ class Game:
             "board": sorted(self.board.items()),
             "placements": sorted(self.placements.items()),
         }
+        if self.final_attempt:
+            v["final_attempt"] = True
         if self.stage in ("nominate", "eliminate_vote"):
             v["remaining_nominators"] = self.queue.copy()
         if self.stage == "place":

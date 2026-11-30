@@ -12,6 +12,8 @@ def action_brief(state):
         return f"Place one floor tile. The marker remains at {marker}. You may later propose a step onto any connected adjacent tile, including an older one."
     if stage == "discard":
         return f"Return a hand tile to the bag. The placed tile stays on the floor and the marker remains at {marker}."
+    if stage == "propose" and state.get("final_attempt"):
+        return "Final attempt. Propose the step onto EXIT or stay here for a Red win."
     if stage == "propose":
         return f"The tile is already placed. Choose stay at {marker} or propose one step for the shared marker. Stay resolves now. A proposed step needs a movement ballot."
     if stage == "move_vote":

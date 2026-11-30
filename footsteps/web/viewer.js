@@ -9,7 +9,7 @@ const same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
 const directions = ["N", "E", "S", "W"];
 const permitted = (mask) => directions.filter((_, d) => mask & (1 << d)).join(", ") || "none";
 const titles = {
-  draw: "Draw", place: "Placement", discard: "Discard", propose: "Movement proposal",
+  final_attempt: "Final attempt", draw: "Draw", place: "Placement", discard: "Discard", propose: "Movement proposal",
   move_vote: "Movement vote", nominate: "Nomination", eliminate_vote: "Elimination vote",
 };
 const tiles = [
@@ -121,7 +121,7 @@ function decision(f) {
   if (f.stage === "move_vote") return "Vote on moving to " + coordinate(f.pending);
   if (f.stage === "eliminate_vote") return "Vote on eliminating P" + f.pending;
   if (f.stage === "nominate") return "P" + f.nominator + " may nominate";
-  const actions = {draw: "draws tiles", place: "places a tile", discard: "returns a tile", propose: "proposes movement"};
+  const actions = {final_attempt: "starts the final attempt", draw: "draws tiles", place: "places a tile", discard: "returns a tile", propose: "proposes movement"};
   return "P" + f.actor + " " + actions[f.stage];
 }
 
@@ -161,7 +161,7 @@ function showState(f) {
     const row = make("li");
     const tags = [];
     if (!f.alive.includes(i)) tags.push("Eliminated");
-    else if (!f.winner && i === f.actor) tags.push("Builder");
+    else if (!f.winner && i === f.actor) tags.push(f.final_attempt ? "Final proposer" : "Builder");
     else tags.push("Active");
     if (f.roles) tags.push(teamName(f.roles[i]));
     else if (i === data.seat) tags.push(teamName(f.role));

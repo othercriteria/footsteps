@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .decision_notes import applied_note, notes_for_record
-from .game import require
+from .game import final_attempt_instruction, require
 from .record import describe, distance_ending, replay, starting_game
 
 WEB = Path(__file__).with_name("web")
@@ -61,8 +61,15 @@ def transcript(record, seat=None, *, omniscient=False, notes=()):
         frames.append(frame)
         return frame
 
+    opening = (
+        "The final attempt opens immediately."
+        if game.final_attempt
+        else "The floor is ready for the first draw."
+    )
     capture(
-        "setup", 1, f"The marker starts at {game.start}. The floor is ready for the first draw."
+        "setup",
+        1,
+        f"The marker starts at {game.start}. {opening}{final_attempt_instruction(setup)}",
     )
     for revision, event in enumerate(record["events"]):
         attached = [

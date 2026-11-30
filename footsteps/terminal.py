@@ -2,8 +2,8 @@
 
 from random import Random
 
-from .board import frontier, moves, rotate
-from .game import Game
+from .board import frontier, rotate
+from .game import CURRENT_RULES, Game
 from .record import new_record
 
 
@@ -36,15 +36,18 @@ def show_floor(view):
         print(f"  {cell}  {edges(face)}")
 
 
-def play(initial, seed):
-    game = Game(initial)
-    record = new_record(initial)
+def play(initial, seed, *, rules=CURRENT_RULES):
+    game = Game(initial, rules=rules)
+    record = new_record(initial, rules=rules)
     bag = Random(f"draw/{seed}")
     while not game.winner:
         stage = game.stage
         view = game.view(0)
         e = {"kind": stage}
-        if stage == "draw":
+        if stage == "final_attempt":
+            show_floor(view)
+            print("Final attempt: leave the tile in the bag. Only a step onto EXIT wins.")
+        elif stage == "draw":
             show_floor(view)
             count = min(2, view["store_count"])
             e["tiles"] = bag.sample(game.store, count)
@@ -63,7 +66,7 @@ def play(initial, seed):
         elif stage == "propose":
             dest = choose(
                 "Marker movement",
-                [None, *moves(dict(view["board"]), view["marker"])],
+                [None, *game.proposal_steps()],
                 lambda p: "Stay" if p is None else str(p),
             )
             e["to"] = None if dest is None else list(dest)

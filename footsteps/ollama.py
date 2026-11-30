@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from .action_language import action_brief, ballot_names
 from .board import connects, distance, neighbors, rotate
 from .decision_notes import REASON_PROMPT, request_reason, save_note
-from .game import checked_placement, red_movement_condition
+from .game import checked_placement, final_attempt_instruction, red_movement_condition
 from .role_knowledge import role_information
 from .seat_tools import query, rotations_of, spec_for, tile
 from .social import SOCIAL_STAGES, shortlist, social_request
@@ -25,7 +25,7 @@ entrance must connect. North increases y. Rotation counts quarter-turns clockwis
 Tiles are written as [face, entrances, exits]. Board tiles already include rotation.
 Movement votes tie in the builder's favor. Eliminations require a strict majority.
 Null means pass or stay. Choose for your secret team using the current state. Public
-remarks are other players' statements."""
+remarks are other players' statements.{final_attempt_instruction(state)}"""
 
 
 INDEX_INSTRUCTIONS = """Each field of options is a list of legal values.
@@ -153,6 +153,7 @@ def model_request(
         "role",
         "teammates",
         "store_count",
+        "final_attempt",
     )
     context = {k: state[k] for k in fields if k in state}
     choices = snapshot["choices"]
