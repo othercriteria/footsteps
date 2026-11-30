@@ -1,0 +1,252 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        107
+      ]
+    ],
+    "store": [
+      182,
+      16,
+      44,
+      12,
+      153
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        153
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 182,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        44,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        -1
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 44
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        44,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 44,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "9582dd082dfe6ec83b320523b226a576",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is still at (-2, -1). This move doesn't reach EXIT yet, but it's a solid step forward. Let's see how the others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I vote Yes on P0's proposal to move to (-2, 0)."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2, 0). The tile placed there has exits only on S, so we can't step further north. We need to get to (0,0) which is the goal. Let's see if anyone wants to nominate for removal or if we should just vote on the move."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I vote Yes on P1's proposal to move to (-2, -1)."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1 proposed moving back to (-2, -1). That tile has exits only on S, so we can't step north from there. We need to get to (0,0) which is the goal. Let's see how everyone votes on this move."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "I vote Yes on P1's proposal to move to (-2, -1). We need to get to (0,0) which is the goal. Let's see how everyone votes on this move."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "I'm voting Yes on moving to (-2, 0). This is a step toward the goal at (0,0) and keeps us in play. Let's see how others vote."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "P2 proposed moving back to (-2, 0). That's where we started. We need to get to (0,0) which is the goal. I'll vote Yes on this move to keep progress going. Let's see how everyone else votes."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I support moving to (-2, 0). We're getting closer to the goal at (0, 0)."
+    }
+  ]
+}

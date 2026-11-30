@@ -156,6 +156,7 @@ class Session:
         self.summary = ""
         self.last_read = 0
         self.near_capacity = False
+        self.unusable_replies = 0
         self.refresh()
         self.reset()
 
@@ -170,6 +171,8 @@ class Session:
             snap["can_speak"],
             snap["pieces"],
         )
+        if self.stamp is None or self.stamp[0] != snap["revision"] or snap["choices"] is None:
+            self.unusable_replies = 0
         if stamp != self.stamp:
             self.cursor += 1
             self.stamp = stamp
@@ -426,6 +429,18 @@ class Session:
             specs.extend(build_tools(self.snap, self.hand_mode))
         return specs
 
+    def request_tools(self, compact_required):
+        offered = self.tools()
+        if compact_required:
+            return [t for t in offered if t["function"]["name"] == "compact"]
+        if self.unusable_replies >= 2 and self.snap["choices"] is not None:
+            stage_tools = {
+                "wait",
+                *(t["function"]["name"] for t in build_tools(self.snap, self.hand_mode)),
+            }
+            return [t for t in offered if t["function"]["name"] in stage_tools]
+        return offered
+
     def wait(self, after, *, force=False):
         require(0 <= after <= self.cursor, "use a cursor from this session")
         if after == self.cursor and self.snap["choices"] is not None and not force:
@@ -555,7 +570,6 @@ class Session:
             return None
         revision = self.snap["revision"]
         force_compact = force_compact or bool(compact_when and compact_when(self.snap))
-        offered = self.tools()
         notice = self.opportunity()
         recent = self.snap["history"][self.last_read :]
         if recent:
@@ -567,11 +581,18 @@ class Session:
             ]
             notice["new_observation_count"] = len(recent)
         compact_required = force_compact or self.near_capacity
+        offered = self.request_tools(compact_required)
         if compact_required:
-            offered = [t for t in offered if t["function"]["name"] == "compact"]
             notice["context_request"] = (
                 "Call compact with a short private note about evidence or a plan. Your current state is restored automatically."
             )
+        repair = self.unusable_replies >= 2 and notice["owe_action"] and not compact_required
+        if repair:
+            # The complete private projection replaces the need to reread it on this retry.
+            notice["decision_retry"] = (
+                "Two replies did not supply a usable tool call. Call one offered tool now."
+            )
+            notice["state"] = self.state()
         if notice["owe_action"]:
             notice["private_objective"] = self.private_objective()
             notice.update(self.movement_results())
@@ -650,10 +671,18 @@ class Session:
                 raise
             self.refresh()
             result = {"error": str(exc), "current": self.opportunity()}
+            if (
+                (name is None or isinstance(exc, UnavailableTool))
+                and notice["owe_action"]
+                and not compact_required
+                and self.snap["revision"] == revision
+                and self.snap["choices"] is not None
+            ):
+                self.unusable_replies += 1
             if isinstance(exc, UnavailableTool):
                 # A reply can arrive after a remark, ballot opening or change of turn.
                 # Report the tools for the same snapshot as current, never execute the old call.
-                available = offered if compact_required else self.tools()
+                available = self.request_tools(compact_required)
                 result["available_tools"] = (
                     [t["function"]["name"] for t in available]
                     if self.snap["phase"] != "over"
@@ -667,6 +696,8 @@ class Session:
                     and not compact_required
                 ):
                     result["pending_ballot"] = self.ballot_guidance()
+        if repair and "error" not in result:
+            self.unusable_replies = 0
         if name != "compact" or "error" in result:
             if name is None or not isinstance(args, dict):
                 self.messages.append({"role": "user", "content": json.dumps(result)})
@@ -685,6 +716,7 @@ class Session:
         return {
             "revision": revision,
             "forced_compaction": force_compact,
+            **({"decision_retry": True} if repair else {}),
             "num_ctx": self.context,
             "num_predict": body["options"]["num_predict"],
             "opportunity": {
