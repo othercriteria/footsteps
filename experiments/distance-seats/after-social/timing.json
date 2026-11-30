@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:9b-q8_0",
+  "num_ctx": 8192,
+  "decision_seconds": 60,
+  "discussion_seconds": 20,
+  "early_ballot": true,
+  "play_seconds": 141.96,
+  "resident": {
+    "size": 9252047420,
+    "size_vram": 9252047420,
+    "context_length": 8192,
+    "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a"
+  }
+}

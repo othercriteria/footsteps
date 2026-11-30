@@ -1,6 +1,7 @@
 """Read-only queries against a single pending seat view."""
 
 from .board import distance, frontier, moves, neighbors, optimistic_length, rotate
+from .game import LEGACY_RULES, movement_winner
 from .solo import sealed
 
 
@@ -34,7 +35,7 @@ def spec_for(stage, *, rotation_lookup=False):
         fields = {k: {"type": "integer"} for k in ("tile", "rotation", "x", "y")}
     elif stage in ("propose", "move_vote"):
         name = "compare_landings"
-        desc = "Compare staying and the available moves, including permanent traps and the optimistic number of moves to EXIT. If you build next, check whether a held tile can block the landing immediately."
+        desc = "Show the winner if a landing ends play. For continuing landings, check routes and any blocking tile you could play as next builder."
         fields = {}
     elif stage in ("nominate", "eliminate_vote"):
         name = "check_builder_turns"
@@ -99,35 +100,37 @@ def query(snapshot, name, arguments):
             "marker_permanently_sealed": sealed(board, marker, goal),
         }
     options = snapshot["choices"]["to"] if state["stage"] == "propose" else [None, state["pending"]]
-    horizon = min(16, state["store_count"])
+    remaining = state["store_count"]
+    horizon = min(16, remaining)
+    alive = state.get("alive")
+    next_builder = alive[(alive.index(state["actor"]) + 1) % len(alive)] if alive else None
     landings = []
     for dest in options:
         pos = marker if dest is None else tuple(dest)
-        landings.append(
-            {
-                "to": dest,
-                "distance": distance(pos, goal),
-                "at_exit": pos == goal,
-                "permanently_sealed": sealed(board, pos, goal),
-                "optimistic_steps": optimistic_length(board, pos, goal, horizon),
-            }
+        winner = movement_winner(pos, goal, remaining, rules=state.get("rules", LEGACY_RULES))
+        row = {
+            "to": dest,
+            "distance": distance(pos, goal),
+            "at_exit": pos == goal,
+            "winner": winner,
+        }
+        landings.append(row)
+        if winner:
+            continue
+        row["permanently_sealed"] = sealed(board, pos, goal)
+        row["optimistic_steps"] = optimistic_length(board, pos, goal, horizon)
+        if next_builder is not None:
+            row["next_builder_if_all_survive"] = next_builder
+            if next_builder == snapshot["seat"]:
+                row["own_hand_immediate_block"] = blocking_tile(board, pos, goal, state["hand"])
+    report = {"moves_after_this": remaining, "landings": landings}
+    if any(row["winner"] is None for row in landings):
+        report["search_horizon"] = horizon
+        report["assumption"] = (
+            "Assume future tiles connect in every direction. Null optimistic_steps means "
+            "no route within the search horizon."
         )
-    if state.get("alive") and state["store_count"] > 0:
-        alive = state["alive"]
-        next_builder = alive[(alive.index(state["actor"]) + 1) % len(alive)]
-        for landing in landings:
-            landing["next_builder_if_all_survive"] = next_builder
-            if next_builder == snapshot["seat"] and not landing["at_exit"]:
-                dest = marker if landing["to"] is None else tuple(landing["to"])
-                landing["own_hand_immediate_block"] = blocking_tile(
-                    board, dest, goal, state["hand"]
-                )
-    return {
-        "moves_after_this": state["store_count"],
-        "search_horizon": horizon,
-        "assumption": "All future tiles connect in every direction. Null means no route within the search horizon.",
-        "landings": landings,
-    }
+    return report
 
 
 def blocking_tile(board, pos, goal, hand):

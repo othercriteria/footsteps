@@ -561,7 +561,7 @@ class PersistentSeat(unittest.TestCase):
         self.assertEqual(peer.call("/session"), before)
 
     def test_movement_update_displays_the_actual_marker_and_older_legal_landing(self):
-        table = Table(CROSSING["setup"], Random(1), discussion=0)
+        table = Table(CROSSING["setup"], Random(1), discussion=5)
         for seat in range(4):
             table.join(seat, 0)
         for event in CROSSING["events"][1:3]:
@@ -570,12 +570,19 @@ class PersistentSeat(unittest.TestCase):
         notice = session.opportunity()
         self.assertEqual(notice["marker"], {"x": 0, "y": 0})
         self.assertEqual(notice["legal_steps"], [{"x": 1, "y": 0}])
+        self.assertEqual(notice["store_count"], 1)
         self.assertEqual(notice["goal"], {"x": 2, "y": 0})
         table.submit(0, table.revision, {"to": [1, 0]}, 0)
         session.refresh()
         self.assertEqual(session.opportunity()["proposed_landing"], {"x": 1, "y": 0})
+        self.assertEqual(session.opportunity()["store_count"], 1)
         self.assertEqual(session.opportunity()["marker"], {"x": 0, "y": 0})
         self.assertNotIn("legal_steps", session.opportunity())
+        listener = Session(ProjectedSeat(table, 1), movement_context=True)
+        notice = listener.opportunity()
+        self.assertEqual(notice["phase"], "discussion")
+        self.assertFalse(notice["owe_action"])
+        self.assertEqual((notice["proposed_landing"], notice["store_count"]), ({"x": 1, "y": 0}, 1))
 
     def test_no_argument_wait_keeps_cursor_from_before_inference(self):
         table = Table(CROSSING["setup"], Random(1), seconds=30, discussion=5)
