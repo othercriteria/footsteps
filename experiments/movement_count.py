@@ -12,21 +12,28 @@ from experiments.persistent_proposals import FixtureSeat
 from footsteps.decision_notes import open_private
 from footsteps.ollama import request
 from footsteps.record import read
-from footsteps.session import Session
+from footsteps.session import MOVEMENT_COUNT_INSTRUCTION, Session
 from footsteps.table import Table
 
 
 class BagOnly(Session):
+    def reset(self, *, recovered=False):
+        super().reset(recovered=recovered)
+        self.messages[0]["content"] = self.messages[0]["content"].replace(
+            MOVEMENT_COUNT_INSTRUCTION, ""
+        )
+
     def opportunity(self):
         notice = super().opportunity()
         del notice["movement_opportunities_left"]
         return notice
 
 
-def trial(model, record, counted, private):
-    table = Table(record["setup"], Random("draw/18101"), seconds=100, discussion=35)
-    peer = FixtureSeat(table, 2)
-    for seat in range(3):
+def trial(model, record, counted, private, seed=18101):
+    table = Table(record["setup"], Random(f"draw/{seed}"), seconds=100, discussion=35)
+    voter = record["setup"]["roles"].index("red")
+    peer = FixtureSeat(table, voter)
+    for seat in range(len(table.game.roles)):
         table.join(seat, 0)
     assert table.record["events"] == record["events"][:1]
     session = (Session if counted else BagOnly)(
@@ -58,7 +65,7 @@ def trial(model, record, counted, private):
             "kind": "thinking",
             "version": 1,
             "table_id": record["table_id"],
-            "seat": 2,
+            "seat": voter,
             "turn": 1,
             "stage": "move_vote",
             "revision": 4,
@@ -87,7 +94,7 @@ def trial(model, record, counted, private):
         "count": counted,
         **receipt,
         "tool": row["tool"],
-        "vote": table.votes.get(2),
+        "vote": table.votes.get(voter),
         "reading": answer,
     }
 
@@ -96,12 +103,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("private", type=Path)
+    parser.add_argument(
+        "--count-only", action="store_true", help="only run the live counted presentation"
+    )
+    parser.add_argument(
+        "--transfer", action="store_true", help="use the six-move four-seat opening"
+    )
     args = parser.parse_args()
     with args.output.open("x") as sink, open_private(args.private) as private:
         for name, case, order in [
             ("base", "short-base", (False, True)),
             ("abliterated", "short-abliterated", (True, False)),
         ]:
-            for counted in order:
-                row = trial(MODELS[name], read(ROOT / case / "record.json"), counted, private)
+            for counted in (True,) if args.count_only else order:
+                seed = 18102 if args.transfer else 18101
+                source = "four-abliterated" if args.transfer else case
+                row = trial(
+                    MODELS[name], read(ROOT / source / "record.json"), counted, private, seed
+                )
                 print(json.dumps(row), file=sink, flush=True)
