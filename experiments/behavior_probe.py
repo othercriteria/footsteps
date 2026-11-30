@@ -19,7 +19,7 @@ SOURCE = Path(__file__).with_name("social") / "debate-role/8201-red1.json"
 
 
 def prefix(setup, events):
-    table = Table(setup, Random(0), discussion=1)
+    table = Table(setup, Random(0), discussion=1, rules="base-1")
     table.started = True
     for event in events:
         table.commit(event)

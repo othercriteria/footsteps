@@ -17,7 +17,7 @@ def audit_game(path, make_plans=plans):
         json.loads(line) for line in (path.parent / f"plans-{seed}.jsonl").read_text().splitlines()
     )
     record = read(path)
-    table = Table(record["setup"], Random(0))
+    table = Table(record["setup"], Random(0), rules=record["rules"])
     table.started = True
     order = Random(f"plan-order/{seed}")
     selected = None

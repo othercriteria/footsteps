@@ -11,8 +11,7 @@ from experiments.native_probe import panel
 from experiments.native_transfer import transfer_panel
 from experiments.rotation_probe import success
 from footsteps.board import distance, moves
-from footsteps.game import Game
-from footsteps.record import read
+from footsteps.record import read, starting_game
 from footsteps.solo import sealed
 
 
@@ -92,7 +91,7 @@ def placement_diagnosis(paths):
 
 def game_results(path):
     record = read(path)
-    game = Game(record["setup"])
+    game = starting_game(record)
     decisions = rows(path.with_suffix(".calls.jsonl"))
     by_revision = defaultdict(list)
     for row in decisions:

@@ -19,7 +19,7 @@ def decisions(path):
     record = read(path)
     if record["setup"]["roles"] != ["blue"]:
         raise ValueError("expected a one-seat solitaire record")
-    table = Table(record["setup"], Random(0))
+    table = Table(record["setup"], Random(0), rules=record["rules"])
     table.started = True
     game = table.game
     for n, event in enumerate(record["events"], 1):

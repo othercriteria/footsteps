@@ -11,6 +11,6 @@ python -m unittest discover -s tests -v
 python -m footsteps replay examples/crossing.json
 ```
 
-The referee in footsteps/game.py is the sole authority on legality and termination. Keep rule changes there and in docs/rules.md. Policies in footsteps/solo.py may inspect only information available at their decision. Store an explicit chance result when a draw or timeout affects a replay. Test visibility and final-turn precedence when touching those paths. Never pass full referee JSON to a player.
+The referee in footsteps/game.py is the sole authority on legality and termination. Keep rule changes there and in docs/rules.md. For changes affecting the four-player paper table, update docs/quick-rules.md and the printed turn reference in playtest/kit.typ together. Policies in footsteps/solo.py may inspect only information available at their decision. Store an explicit chance result when a draw or timeout affects a replay. Test visibility and final-turn precedence when touching those paths. Never pass full referee JSON to a player.
 
 For a rule change, discuss the motivation on the issue, include a small worked history, and explain any version impact in the PR. For an experiment, follow experiments/README.md and docs/playtesting.md. Put the reproduction command, result, and uncertainty in the PR and link the relevant issue. Keep reproducible observations in the repository even after the issue closes.

@@ -10,8 +10,7 @@ from pathlib import Path
 
 from experiments.archive_rows import csv_rows
 from footsteps.board import connects, distance, moves, neighbors, rotate
-from footsteps.game import Game
-from footsteps.record import read, replay
+from footsteps.record import read, replay, starting_game
 
 
 def inventory(game):
@@ -60,7 +59,7 @@ def summarize(folder):
     calls = {(int(row["event"]), int(row["seat"])): row for row in rows}
     if len(calls) != len(rows):
         raise ValueError(f"{folder}: repeated inference for the same decision")
-    game = Game(record["setup"])
+    game = starting_game(record)
     supply = inventory(game)
     counts = Counter()
     times = []

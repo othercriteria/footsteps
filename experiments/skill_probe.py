@@ -96,7 +96,7 @@ def positions():
     found = 0
     for path in sorted((DATA / "test-edges").glob("game-*.json")):
         record = read(path)
-        table = Table(record["setup"], Random(0))
+        table = Table(record["setup"], Random(0), rules=record["rules"])
         table.started = True
         for n, event in enumerate(record["events"], 1):
             if event["kind"] == "propose" and event["to"] is None:

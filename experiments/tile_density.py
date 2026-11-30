@@ -9,7 +9,7 @@ from random import Random
 
 from experiments.offsets import POLICIES, trial
 from footsteps.board import connects, distance, moves, neighbors, rotate
-from footsteps.game import Game
+from footsteps.record import starting_game
 from footsteps.solo import exits, sealed, setup
 from footsteps.table import PAPER_KIT, fixed_kit
 
@@ -37,7 +37,7 @@ def build_options(state, rotations=range(4)):
 
 
 def observations(record):
-    g = Game(record["setup"])
+    g = starting_game(record)
     openings = needed = without = waits = 0
     for e in record["events"]:
         if g.stage == "place":

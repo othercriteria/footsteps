@@ -9,12 +9,12 @@ from random import Random
 from experiments.offsets import POLICIES, trial
 from experiments.tile_density import GOAL, build_options
 from footsteps.board import distance, moves, rotate
-from footsteps.game import Game
+from footsteps.record import starting_game
 from footsteps.table import PAPER_KIT
 
 
 def observations(record, fixed):
-    game = Game(record["setup"])
+    game = starting_game(record)
     needed = no_build = lost_to_fixed = 0
     first_miss = None
     for event in record["events"]:

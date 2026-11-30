@@ -10,7 +10,8 @@ from experiments.offsets import trial
 from experiments.rotation_probe import success
 from experiments.skill_probe import MODEL
 from footsteps.board import frontier
-from footsteps.game import Game, with_exit_origin
+from footsteps.game import with_exit_origin
+from footsteps.record import starting_game
 from footsteps.table import Table, fixed_kit
 
 
@@ -19,7 +20,7 @@ def transfer_panel(*, isolate_square=False, start_seed=9600):
     count = 0
     for seed in range(start_seed, start_seed + 100):
         _, record = trial((3, 2), seed, "route", kit=kit)
-        game = Game(record["setup"])
+        game = starting_game(record)
         for rev, event in enumerate(record["events"]):
             if game.stage == "place" and game.last_draw == 2:
                 view = game.view(game.actor)

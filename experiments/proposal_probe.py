@@ -14,7 +14,9 @@ from footsteps.table import Table
 
 def first_proposal(panel, seed):
     record = read(panel / f"qwen-guided-{seed}" / "game.json")
-    table = Table(record["setup"], Random(f"draw/{seed}"), seconds=15, discussion=0)
+    table = Table(
+        record["setup"], Random(f"draw/{seed}"), seconds=15, discussion=0, rules=record["rules"]
+    )
     for seat in range(4):
         table.join(seat, 0)
     for event in record["events"][1:3]:

@@ -1,6 +1,8 @@
-# Footsteps · base rules 1
+# Footsteps · base rules 2
 
-A group explores a tiled floor with one shared marker. **Blue wins** when the marker enters EXIT, whoever built the tile, proposed the step or voted for it. **Red wins** if the last movement opportunity ends short of EXIT or all Blue players are eliminated. The win conditions and starting team sizes are public from setup. A player can make a move that helps the other team.
+A group explores a tiled floor with one shared marker. **Blue wins** when the marker enters EXIT, whoever built the tile, proposed the step or voted for it. **Red wins** if, after movement, the marker needs more horizontal and vertical steps to reach EXIT than there are tiles left in the bag. Red also wins if all Blue players are eliminated. The win conditions and starting team sizes are public from setup. A player can make a move that helps the other team.
+
+For a four-player paper game, use the [quick rules](quick-rules.md).
 
 ## Setup
 
@@ -34,7 +36,9 @@ For example, suppose the marker is at (−2, −2) and O is the tile just north,
 
 The builder proposes either staying put or moving one square. For a move east, the current tile needs an outgoing east arrow and the destination an incoming west arrow. Apply the same rule in the other three directions. Movement requires a tile at both ends.
 
-The proposed destination may be an older tile or the one just placed. On a movement ballot, vote to **move the marker** to the named square or **keep the marker here**. A rejected step leaves the newly placed tile on the floor. Staying skips the movement vote. Otherwise all living players, including the builder, cast ballots simultaneously and then reveal them by name. Move on a majority yes. On a tie, use the builder's ballot, which may be no. Reaching the exit ends the game with a Blue-team win. Otherwise an empty bag at this point ends the game with a Red-team win, even if every Red player has been eliminated.
+The proposed destination may be an older tile or the one just placed. On a movement ballot, vote to **move the marker** to the named square or **keep the marker here**. A rejected step leaves the newly placed tile on the floor. Staying skips the movement vote. Otherwise all living players, including the builder, cast ballots simultaneously and then reveal them by name. Move on a majority yes. On a tie, use the builder's ballot, which may be no. Reaching the exit ends the game with a Blue-team win. After an approved step, a rejected step or a stay, count the horizontal and vertical squares from the marker to EXIT and add them together. If that distance **exceeds** the number of tiles left in the bag, Red wins immediately, even if every Red player has been eliminated. Otherwise proceed to nominations. Apply this check only when movement has settled.
+
+For example, with EXIT at (0, 0), the marker at (−2, −1) and two tiles left after the build, the builder proposes stepping east to (−1, −1). Approval leaves two steps and two tiles, so play continues. Rejection leaves three steps and two tiles, so Red wins before anyone can nominate. Arrows can make the actual journey longer. Count only the coordinate distance for this rule.
 
 At a movement ballot the build is complete. Count the tiles left in the bag to find how many movement opportunities come **after** this one if play continues to depletion. Staying or rejecting the step uses the current opportunity. The bag count stays the same through nominations and removals.
 
@@ -56,7 +60,7 @@ For timed play announce deadlines before decisions. As an optional table convent
 
 Mark a missing ballot publicly as timed out and count it as no, including the builder's tie-break. A missed proposal means stay and a missed nomination means pass. A missed required placement or discard triggers a public report of a random choice, with the discarded face still private. The referee samples uniformly among distinct legal commands. A command identifies a face value, and a placement also identifies a square and one of four rotations.
 
-In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits exactly S movement opportunities unless the exit is reached earlier. Each build uses one net tile. The start-to-exit Manhattan distance is a lower bound on winning time.
+In solitaire, use one Blue player, accept their legal movement proposals, and skip nomination. A store of S tiles **after dealing** permits at most S movement opportunities. Each build uses one net tile. The start-to-exit Manhattan distance is a lower bound on winning time.
 
 ## Reading a floor tile
 

@@ -72,7 +72,7 @@ def majority_witness(approve):
 
 def majority_ballot(seat):
     record = majority_witness(False)
-    table = Table(record["setup"], Random(1), seconds=60, discussion=0)
+    table = Table(record["setup"], Random(1), seconds=60, discussion=0, rules=record["rules"])
     for event in record["events"][:-1]:
         table.commit(event)
     peer = FixtureSeat(table, seat)

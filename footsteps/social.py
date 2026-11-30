@@ -6,6 +6,7 @@ import re
 from .action_language import action_brief, ballot_names
 from .board import distance
 from .decision_notes import REASON_PROMPT, request_reason
+from .game import LEGACY_RULES, movement_winner, red_movement_condition
 from .role_knowledge import role_information
 from .solo import sealed
 
@@ -65,12 +66,14 @@ def consequences(snap):
                 if stage == "move_vote"
                 else ("stay" if dest is None else f"propose_{at[0]}_{at[1]}")
             )
-            if at == goal:
-                winner = "blue"
-                immediate = True
-            elif distance(at, goal) > state["store_count"] or sealed(board, at, goal):
+            winner = movement_winner(
+                at, goal, state["store_count"], rules=state.get("rules", LEGACY_RULES)
+            )
+            immediate = winner is not None
+            if not immediate and (
+                distance(at, goal) > state["store_count"] or sealed(board, at, goal)
+            ):
                 winner = "red"
-                immediate = state["store_count"] == 0
         elif stage == "eliminate_vote":
             target = state["pending"]
             subject = "myself" if target == me else f"P{target}"
@@ -114,10 +117,11 @@ def social_request(body, snap, *, explain, trust=True, human=False, explicit_act
     role = state["role"]
     goal = tuple(state["goal"])
     marker = tuple(state["marker"])
+    ending = red_movement_condition(state)
     objective = (
-        "I win if the expedition runs out of tiles or eliminates every Blue player. Entering EXIT makes me lose."
+        f"I win if {ending} or every Blue player is eliminated. Entering EXIT makes me lose."
         if role == "red"
-        else "I win when the marker enters EXIT. Depletion or elimination of all Blue players makes me lose."
+        else f"I win when the marker enters EXIT. I lose if {ending} or all Blue players are eliminated."
     )
     system = f"You are P{me} on team {role.upper()}. Your private objective: {objective} Your team result counts even after removal."
     if trust:

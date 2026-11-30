@@ -14,7 +14,7 @@ from footsteps.table import Table
 
 
 def nomination(record, dissenter):
-    table = Table(record["setup"], Random(1), discussion=1)
+    table = Table(record["setup"], Random(1), discussion=1, rules=record["rules"])
     table.started = True
     for event in record["events"]:
         if event["kind"] == "move_vote":

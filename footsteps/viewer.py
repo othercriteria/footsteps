@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .decision_notes import applied_note, notes_for_record
 from .game import require
-from .record import describe, replay, starting_game
+from .record import describe, distance_ending, replay, starting_game
 
 WEB = Path(__file__).with_name("web")
 
@@ -81,6 +81,8 @@ def transcript(record, seat=None, *, omniscient=False, notes=()):
             message = (
                 f"P{nominee} was eliminated." if nominee not in game.alive else "Nomination failed."
             )
+        if detail := distance_ending(game, event):
+            message += " " + detail
         # A sidecar revision names the state the model saw before making this decision.
         attempts = frames[-1].pop("pending_thinking_traces", None)
         frame = capture(kind, turn, message)

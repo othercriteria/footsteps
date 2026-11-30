@@ -1,12 +1,12 @@
 # Footsteps
 
-Footsteps is a turn-based game of laying floor tiles and deciding whom to trust. One player expands the floor, everyone votes on where to step, and the exit gets harder to reach as the tile bag empties. Some players want the expedition to run out of time.
+Footsteps is a turn-based game of laying floor tiles and deciding whom to trust. One player expands the floor, everyone votes on where to step, and the exit gets harder to reach as the tile bag empties. Blue wins by reaching EXIT. Red wins when the marker finishes movement farther from EXIT than the remaining tiles can carry it, or when the last Blue player is eliminated.
 
 The first playable model includes a deterministic multiplayer referee, replayable public and private game accounts, a terminal solitaire game, and five automated solitaire players. A localhost referee hosts private browser seats and exposes the same decisions to automated players.
 
 ## Try a game
 
-For a four-person table, print the [three-page playtest kit](playtest/kit.pdf). It includes cut tiles, role cards, simultaneous ballots, and an observer sheet. [Paper setup and tile mix](playtest/README.md)
+For a four-person table, print the [three-page playtest kit](playtest/kit.pdf). It includes cut tiles, role cards, simultaneous ballots, and an observer sheet. [Quick rules for four](docs/quick-rules.md) · [Paper setup and tile mix](playtest/README.md)
 
 From this directory use Python 3.13+ or enter the pinned shell with `nix develop`.
 

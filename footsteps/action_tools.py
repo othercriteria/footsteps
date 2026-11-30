@@ -7,7 +7,7 @@ from http.client import HTTPException
 from .board import moves, optimistic_length, rotate
 from .decision_notes import save_note
 from .game import checked_placement, require
-from .ollama import RULES, forward_examples, model_request, request
+from .ollama import forward_examples, model_request, request, table_rules
 from .seat_tools import tile
 from .solo import sealed
 
@@ -239,7 +239,7 @@ def apply_call(name, args, state, choices, pieces, mode, orient):
 def action_request(snapshot, model, tools, *, guided=False, task=None, cue=False):
     state, choices, pieces = snapshot["state"], snapshot["choices"], snapshot["pieces"]
     body = model_request(snapshot, model)
-    body["messages"][0]["content"] = RULES
+    body["messages"][0]["content"] = table_rules(state)
     context = json.loads(body["messages"][1]["content"])
     del context["options"], context["hand"]
     context["held_pieces"] = [receipt(h, *piece) for h, piece in pieces.items()]

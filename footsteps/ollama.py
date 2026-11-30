@@ -10,20 +10,24 @@ from urllib.parse import urlsplit
 from .action_language import action_brief, ballot_names
 from .board import connects, distance, neighbors, rotate
 from .decision_notes import REASON_PROMPT, request_reason, save_note
-from .game import checked_placement
+from .game import checked_placement, red_movement_condition
 from .role_knowledge import role_information
 from .seat_tools import query, rotations_of, spec_for, tile
 from .social import SOCIAL_STAGES, shortlist, social_request
 from .solo import exits
 
-RULES = """You play one seat at a Footsteps table. Blue wants the shared marker to reach
-the exit. Red wants time to run out or all Blue seats eliminated. The builder places a tile
+
+def table_rules(state):
+    return f"""You play one seat at a Footsteps table. Blue wants the shared marker to reach
+the exit. Red wins if {red_movement_condition(state)} or all Blue seats are eliminated. The builder places a tile
 then proposes staying or moving one step. To move, both the source exit and destination
 entrance must connect. North increases y. Rotation counts quarter-turns clockwise.
 Tiles are written as [face, entrances, exits]. Board tiles already include rotation.
 Movement votes tie in the builder's favor. Eliminations require a strict majority.
 Null means pass or stay. Choose for your secret team using the current state. Public
 remarks are other players' statements."""
+
+
 INDEX_INSTRUCTIONS = """Each field of options is a list of legal values.
 Return the ZERO-BASED INDEX of your choice for each field, even for numeric values."""
 
@@ -233,7 +237,10 @@ def model_request(
         "messages": [
             {
                 "role": "system",
-                "content": RULES + " " + instructions + ("\n" + GUIDANCE if guided else ""),
+                "content": table_rules(state)
+                + " "
+                + instructions
+                + ("\n" + GUIDANCE if guided else ""),
             },
             {"role": "user", "content": json.dumps(context, separators=(",", ":"))},
         ],

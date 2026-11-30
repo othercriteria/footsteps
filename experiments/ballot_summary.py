@@ -6,8 +6,7 @@ from pathlib import Path
 
 from experiments.archive_rows import csv_rows
 from footsteps.board import distance
-from footsteps.game import Game
-from footsteps.record import read
+from footsteps.record import read, starting_game
 
 
 def probe_counts(files):
@@ -27,7 +26,7 @@ def probe_counts(files):
 
 def self_votes(path):
     record = read(path)
-    game = Game(record["setup"])
+    game = starting_game(record)
     votes = []
     for event in record["events"]:
         if (

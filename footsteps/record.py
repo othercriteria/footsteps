@@ -5,18 +5,17 @@ from copy import deepcopy
 from functools import cache
 from pathlib import Path
 
-from .board import rotate
-from .game import Game, require
+from .board import distance, rotate
+from .game import CURRENT_RULES, Game, require
 
 FORMAT = 3
-RULES = "base-1"
 FENCE = "\n```json footsteps-record\n"
 
 
-def new_record(setup):
+def new_record(setup, *, rules=CURRENT_RULES):
     setup = deepcopy(setup)
     setup.setdefault("start", [0, 0])
-    return {"format": FORMAT, "rules": RULES, "setup": setup, "events": []}
+    return {"format": FORMAT, "rules": rules, "setup": setup, "events": []}
 
 
 def upgrade(record):
@@ -99,17 +98,26 @@ def describe(game, event, seat=None):
     return f"{'Movement' if kind == 'move_vote' else 'Elimination'} ballots — {votes}."
 
 
+def distance_ending(game, event):
+    """Explain an early settlement using only facts visible to every seat."""
+    if (
+        game.rules == CURRENT_RULES
+        and game.winner == "red"
+        and event["kind"] in ("propose", "move_vote")
+    ):
+        return f"Minimum steps to EXIT: {distance(game.marker, game.goal)}. Tiles left in the bag: {len(game.store)}. Red wins."
+    return ""
+
+
 def starting_game(record):
     record = upgrade(record)
     require(
-        type(record.get("format")) is int
-        and record["format"] == FORMAT
-        and record.get("rules") == RULES,
+        type(record.get("format")) is int and record["format"] == FORMAT,
         "unsupported record format or rules version",
     )
     setup = record["setup"]
     require("start" in setup, "format 3 requires an explicit start")
-    return Game(setup)
+    return Game(setup, rules=record.get("rules"))
 
 
 def replay(record, *, lines=None, seat=None):
@@ -143,6 +151,8 @@ def replay(record, *, lines=None, seat=None):
                 lines.append("- " + statement)
                 if event["kind"] == "move_vote":
                     lines.append(f"- The marker is at {game.marker}.")
+                if detail := distance_ending(game, event):
+                    lines.append("- " + detail)
                 if event["kind"] == "eliminate_vote":
                     lost = set(previous_alive) - set(game.alive)
                     lines.append(

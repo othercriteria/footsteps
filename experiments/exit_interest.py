@@ -72,7 +72,7 @@ def prefix(case):
     assert replay(record).winner == "blue"
     # Use the actual event history, but omit speech in every condition.
     cut = 4 if case == "trap" else len(record["events"]) - 1
-    frozen = new_record(record["setup"])
+    frozen = new_record(record["setup"], rules=record["rules"])
     frozen["events"] = record["events"][:cut]
     g = replay(frozen)
     assert g.stage == "move_vote"
@@ -104,7 +104,13 @@ def conditions(case):
 
 def seat(case, voter, roles):
     frozen = prefix(case)
-    table = Table(frozen["setup"] | {"roles": roles}, Random(101), seconds=60, discussion=0)
+    table = Table(
+        frozen["setup"] | {"roles": roles},
+        Random(101),
+        seconds=60,
+        discussion=0,
+        rules=frozen["rules"],
+    )
     for e in frozen["events"]:
         table.commit(e)
     peer = FixtureSeat(table, voter)

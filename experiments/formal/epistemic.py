@@ -43,7 +43,8 @@ def removal_histories(size, removed):
                 "hands": [[0] for _ in range(size)],
                 "store": [0, 0],
                 "goal": [2, 0],
-            }
+            },
+            rules="base-1",
         )
         history = [game.view()]
         seat_history = {s: [game.view(s)] for s in survivors}

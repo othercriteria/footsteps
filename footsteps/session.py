@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .action_tools import BALLOT_TOOLS, PREPARATIONS, apply_call, build_tools, function, receipt
 from .decision_notes import open_private
-from .game import movement_winner, require
+from .game import LEGACY_RULES, movement_winner, red_movement_condition, require
 from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
 from .role_knowledge import NOMINATION_VISIBILITY
 from .seat_tools import tile
@@ -73,14 +73,14 @@ MOVEMENT_CLOCK = (
     "Each build uses one net tile from the store. At a movement ballot, store_count is the "
     "number of later movement opportunities if play continues. Staying or rejecting a step "
     "leaves the marker in place and uses this turn's opportunity. Check EXIT first, even on "
-    "the final turn. Otherwise an empty store wins for Red before nominations. "
+    "the final turn. Resolve the movement outcome before nominations. "
     "Nominations and removals leave the store count unchanged. Eliminated hands are set aside."
 )
 
 
 SYSTEM = (
     "You play the same seat throughout a Footsteps game. Blue wins when the shared marker enters EXIT, "
-    "whoever proposed the step. Red wins if the last movement opportunity ends short of EXIT or all "
+    "whoever proposed the step. Red wins if {red_ending} or all "
     "Blue players are removed. Removed players share the team's result. Both win conditions "
     "and the starting team sizes are public. Red knows the starting Red roster. Blue knows its own team. "
     "The builder places a held piece at an empty adjacent square, then separately proposes staying "
@@ -224,16 +224,12 @@ class Session:
     def private_objective(self):
         seat = self.snap["seat"]
         team = self.snap["state"]["role"]
-        if team == "red":
-            payoff = (
-                "You lose if the marker enters EXIT. You win if the last movement ends short "
-                "of EXIT or all Blue players are removed."
-            )
-        else:
-            payoff = (
-                "You win if the marker enters EXIT. You lose if the last movement ends short "
-                "of EXIT or all Blue players are removed."
-            )
+        at_exit, red_result = ("lose", "win") if team == "red" else ("win", "lose")
+        ending = red_movement_condition(self.snap["state"])
+        payoff = (
+            f"You {at_exit} if the marker enters EXIT. You {red_result} if {ending} "
+            "or all Blue players are removed."
+        )
         return f"You are P{seat} on {team.title()}. Your only objective is for your team to win. {payoff}"
 
     def movement_winners(self):
@@ -246,7 +242,12 @@ class Session:
             return {}
         landings = [state["marker"], *steps]
         return {
-            tuple(p): movement_winner(tuple(p), tuple(state["goal"]), state["store_count"])
+            tuple(p): movement_winner(
+                tuple(p),
+                tuple(state["goal"]),
+                state["store_count"],
+                rules=state.get("rules", LEGACY_RULES),
+            )
             for p in landings
         }
 
@@ -343,7 +344,10 @@ class Session:
         self.compact_failures = 0
         self.near_capacity = False
         self.messages = [
-            {"role": "system", "content": SYSTEM},
+            {
+                "role": "system",
+                "content": SYSTEM.format(red_ending=red_movement_condition(self.snap["state"])),
+            },
             {
                 "role": "user",
                 "content": json.dumps(

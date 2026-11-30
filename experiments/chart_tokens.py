@@ -16,7 +16,7 @@ from footsteps.table import Table
 
 def measurements(path, tokenizer, gguf):
     record = read(path)
-    table = Table(record["setup"], Random(0))
+    table = Table(record["setup"], Random(0), rules=record["rules"])
     table.started = True
     for n, event in enumerate(record["events"], 1):
         state = table.game.view(0)

@@ -30,7 +30,9 @@ def crossing(case, seat):
     if case == "proposal-blue":
         roles = record["setup"]["roles"]
         roles[1], roles[2] = roles[2], roles[1]
-    table = Table(record["setup"], Random("draw/14101"), seconds=60, discussion=30)
+    table = Table(
+        record["setup"], Random("draw/14101"), seconds=60, discussion=30, rules=record["rules"]
+    )
     peer = SpeakerSeat(table, seat)
     for i in range(4):
         table.join(i, 0)
