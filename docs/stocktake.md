@@ -17,6 +17,8 @@ The historical audit used to reject a final-attempt opening and count two availa
 
 The formalization umbrella already produced usable tools. Reuse the route proof for #169 and the paired sealed-ballot model for #28. An announced Red-majority ending changes what continuation reveals and needs its own comparison. The unsolicited browser PR remains held for the maintainer-policy decision. [Formal work #123](https://github.com/othercriteria/footsteps/issues/123) · [Majority playtest #142](https://github.com/othercriteria/footsteps/issues/142) · [Contribution policy #154](https://github.com/othercriteria/footsteps/issues/154)
 
+The paired study has since run. Its held-out cycle, votes, computed savings and printable cards are available in the [route ballot results](../experiments/route-ballots/README.md). The blind paper reading remains open.
+
 ## Earlier stocktake · November 22
 
 Reviewed against `main` at `7dde8f1` on November 22, 2026. The next model experiment I would run is a single removal ballot. The most useful independent game-design study can start from saved replays, and the next client migration test can run with scripted transport. None requires waiting for a new full-table game.

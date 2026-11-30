@@ -1,0 +1,119 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "start": [
+      -4,
+      0
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        42
+      ],
+      [
+        152
+      ],
+      [
+        255
+      ],
+      [
+        255
+      ]
+    ],
+    "store": [
+      255,
+      255,
+      255,
+      255,
+      255
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 42,
+      "rotation": 0,
+      "at": [
+        -3,
+        0
+      ]
+    },
+    {
+      "kind": "discard",
+      "tile": 255
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        255,
+        255
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 152,
+      "rotation": 0,
+      "at": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "discard",
+      "tile": 255
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -3,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        true,
+        false
+      ]
+    }
+  ]
+}

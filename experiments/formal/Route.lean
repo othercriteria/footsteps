@@ -89,6 +89,26 @@ theorem closed_component {edge : Cell → Cell → Prop} {g p n} {inside : Cell 
   | wait _ ih => exact ih
   | step edge _ ih => exact fun h => ih (closed _ _ h edge)
 
+-- A paper witness circles occupied squares. Trace every outgoing bar on
+-- each circled tile. It must face an occupied neighbor, and if the facing
+-- entrance is open, that neighbor must itself be circled.
+def SealedRegion (b : Board) (inside : Cell → Prop) :=
+  ∀ p, inside p → ∃ f, b p = some f ∧ ∀ d, f.sends d →
+    ∃ h, b (advance p d) = some h ∧ (h.admits (opposite d) → inside (advance p d))
+
+theorem sealed_region_loss {b p g n} {inside : Cell → Prop}
+    (witness : SealedRegion b inside) (marker : inside p) (exitOutside : ¬ inside g) :
+    ¬ CanArrive g b p n := by
+  apply certified_loss
+  intro path
+  apply exitOutside
+  apply closed_component (edge := OpenEdge b) (inside := inside) _ path marker
+  intro x y hx e
+  obtain ⟨d, rfl, sends, admits⟩ := e
+  obtain ⟨f, placed, check⟩ := witness x hx
+  obtain ⟨h, neighbor, within⟩ := check d (sends f placed)
+  exact within (admits h neighbor)
+
 -- Bag is the currently visible count. Distinguish a one- from a two-tile draw.
 inductive Phase where | draw | placeOne | placeTwo | discard | propose | vote | nominate | removeVote
 

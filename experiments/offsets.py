@@ -72,6 +72,12 @@ def play_out(game, record, policy, draw_rng, choice_rng, *, rotations=range(4)):
         record["events"].append(event)
 
     while not game.winner:
+        if game.stage == "final_attempt":
+            act("final_attempt")
+            if not game.winner:
+                act("propose", to=list(game.goal))
+                act("move_vote", votes=[True] * len(game.alive))
+            break
         act("draw", tiles=draw_rng.sample(game.store, min(2, len(game.store))))
         view = game.view(game.actor)
         board = dict(view["board"])
