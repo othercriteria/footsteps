@@ -86,6 +86,23 @@ def moves_after_settlement(state):
     return 0 if state.get("final_attempt") else state["store_count"]
 
 
+def movement_opportunities_left(view):
+    """Maximum unsettled movements, including this turn until its movement settles."""
+    stage = view["stage"]
+    if stage == "over":
+        return 0
+    bag = view["store_count"]
+    if stage in ("draw", "nominate", "eliminate_vote", "final_attempt"):
+        return bag
+    if stage == "place":
+        return bag + view["draw_count"]
+    if stage == "discard":
+        return bag + 2
+    if stage in ("propose", "move_vote"):
+        return 1 + moves_after_settlement(view)
+    raise ValueError(f"No movement budget for {stage}")
+
+
 def red_movement_condition(state):
     if state.get("final_attempt"):
         return "the final attempt ends short of EXIT"

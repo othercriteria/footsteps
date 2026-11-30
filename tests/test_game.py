@@ -8,7 +8,7 @@ from random import Random
 
 from footsteps.board import connects, moves, rotate
 from footsteps.fallback import timeout
-from footsteps.game import Game
+from footsteps.game import Game, movement_opportunities_left
 from footsteps.record import read, render, replay
 from footsteps.solo import POLICIES, route_move, sealed, setup, simulate
 
@@ -23,6 +23,44 @@ def before(index):
 
 
 class Rules(unittest.TestCase):
+    def test_movement_clock_changes_at_settlement_even_when_tiles_remain(self):
+        g = Game({"roles": ["blue", "red"], "goal": [2, 0], "store": [255, 16], "hands": [[], []]})
+
+        def check(stage, bag, left):
+            view = g.view()
+            self.assertEqual(
+                (view["stage"], view["store_count"], movement_opportunities_left(view)),
+                (stage, bag, left),
+            )
+
+        check("draw", 2, 2)
+        g.apply({"kind": "draw", "tiles": [255, 16]})
+        check("place", 0, 2)
+        g.apply({"kind": "place", "tile": 255, "at": [1, 0], "rotation": 0})
+        check("discard", 0, 2)
+        g.apply({"kind": "discard", "tile": 16})
+        check("propose", 1, 2)
+        g.apply({"kind": "propose", "to": [1, 0]})
+        check("move_vote", 1, 2)
+        g.apply({"kind": "move_vote", "votes": [True, True]})
+        check("nominate", 1, 1)
+        g.apply({"kind": "nominate", "target": 0})
+        check("eliminate_vote", 1, 1)
+        g.apply({"kind": "eliminate_vote", "votes": [False, True]})
+        g.apply({"kind": "nominate", "target": None})
+        check("final_attempt", 1, 1)
+        g.apply({"kind": "final_attempt"})
+        check("propose", 1, 1)
+        g.apply({"kind": "propose", "to": None})
+        check("over", 1, 0)
+
+    def test_legacy_single_tile_draw_still_buys_one_movement(self):
+        g = Game({"roles": ["blue"], "goal": [2, 0], "store": [255], "hands": [[]]}, rules="base-1")
+        g.apply({"kind": "draw", "tiles": [255]})
+        self.assertEqual(movement_opportunities_left(g.view()), 1)
+        g.apply({"kind": "place", "tile": 255, "at": [1, 0], "rotation": 0})
+        self.assertEqual(movement_opportunities_left(g.view()), 1)
+
     def test_all_faces_rotate_conjunctively(self):
         for face in range(256):
             for d in range(4):

@@ -13,6 +13,7 @@ from .decision_notes import open_private
 from .game import (
     LEGACY_RULES,
     final_attempt_instruction,
+    movement_opportunities_left,
     movement_winner,
     moves_after_settlement,
     red_movement_condition,
@@ -196,6 +197,7 @@ class Session:
         movement = self.movement() if self.movement_context else {}
         return {
             **movement,
+            "movement_opportunities_left": movement_opportunities_left(s["state"]),
             **(
                 {"final_attempt": True, "moves_after_this": 0}
                 if s["state"].get("final_attempt")

@@ -1,0 +1,4 @@
+{"model": "footsteps-qwen3.8:27b-rana-layout", "count": false, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 4, "on_open_ballot": 3, "after_rejection": 3}}
+{"model": "footsteps-qwen3.8:27b-rana-layout", "count": true, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 5, "on_open_ballot": 4, "after_rejection": 4}}
+{"model": "footsteps-qwen3.8:27b-rana-abliterated", "count": true, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 5, "on_open_ballot": 4, "after_rejection": 4}}
+{"model": "footsteps-qwen3.8:27b-rana-abliterated", "count": false, "stop": "length", "tokens": 384, "tool": null, "vote": null, "reading": {"at_opening_draw": 4, "on_open_ballot": 3, "after_rejection": 3}}
