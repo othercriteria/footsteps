@@ -106,3 +106,5 @@ The [base-2 agent trial](distance-seats/README.md) compares persistent seats on 
 The [movement-only final-turn trial](final-attempt/README.md) compares the decisions saved after the distance ending with the placements players lose. It includes playable paper and digital rules.
 
 The [current social play study](current-social/README.md) follows local 27B and 9B tables and two blinded guest seats through the same short deals. It checks pivotal votes and missed building opportunities against the referee.
+
+The [required-decision recovery study](decision-recovery/README.md) reconstructs two 9B timeouts and follows recovery through timed social play.

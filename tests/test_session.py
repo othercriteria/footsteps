@@ -658,6 +658,42 @@ class PersistentSeat(unittest.TestCase):
         self.assertTrue(step("return_tile", piece="H2")["result"]["accepted"])
         self.assertNotIn("state", json.loads(requests[-1]["messages"][-1]["content"]))
 
+    def test_wrong_phase_calls_offer_the_pending_discard_and_preserve_forced_wait(self):
+        from experiments.persistent_proposals import FixtureSeat
+
+        table = Table(
+            {"roles": ["blue"], "goal": [2, 0], "hands": [[255]], "store": [0, 0]}, Random(1)
+        )
+        peer = FixtureSeat(table)
+        table.commit({"kind": "place", "tile": 255, "at": [1, 0], "rotation": 0})
+        table.open_decision(0)
+        s = Session(peer, sleep=peer.expire)
+        wrong = {
+            "message": {
+                "tool_calls": [
+                    {"function": {"name": "propose_step", "arguments": {"x": 1, "y": 0}}}
+                ]
+            }
+        }
+        for _ in range(2):
+            row = s.step("fixture", infer=lambda *_: wrong)
+        self.assertEqual(set(row["result"]["available_tools"]), {"wait", "return_tile"})
+
+        def force(_port, _path, body, _timeout):
+            self.assertEqual(
+                {t["function"]["name"] for t in body["tools"]}, {"wait", "return_tile"}
+            )
+            return {
+                "message": {
+                    "tool_calls": [{"function": {"name": "wait", "arguments": {"force": True}}}]
+                }
+            }
+
+        s.step("fixture", infer=force)
+        self.assertTrue(table.record["events"][-1]["timeout"])
+        self.assertEqual(table.game.stage, "propose")
+        self.assertIn("compact", [t["function"]["name"] for t in s.request_tools(False)])
+
     def test_failed_compactions_restore_last_private_note_and_release_the_decision(self):
         from footsteps.ollama import ServiceError
 
