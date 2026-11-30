@@ -112,3 +112,5 @@ The [required-decision recovery study](decision-recovery/README.md) reconstructs
 The [movement-count comparison](movement-count/README.md) checks whether two 27B listeners can read the physical bag and the pending movement at the same ballot.
 
 The [movement-ballot legality study](ballot-legality/README.md) tests whether reminding a voter that the step is legal changes its actual vote on a dead end or on EXIT.
+
+The [dead-end ballot study](dead-end-ballot/README.md) compares a seat’s independent route reading and team preference with its submitted vote, then checks two fresh floors with opposite incentives.
