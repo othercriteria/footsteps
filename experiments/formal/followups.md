@@ -25,11 +25,12 @@ Count group movement opportunities **including the current one if still availabl
 
 | Phase | Opportunities left |
 |---|---:|
-| Before the draw, or during nominations and removal votes | b |
-| Placement after drawing one, proposal, or movement ballot | b + 1 |
+| Final attempt opening, proposal, or ballot | 1 |
+| Before the ordinary draw, or during nominations and removal votes | b |
+| Archived one-tile placement, ordinary proposal, or ordinary movement ballot | b + 1 |
 | Placement after drawing two, or waiting for the return | b + 2 |
 
-Lean checks the arithmetic for both draw paths, the required return, movement settlement and the handoff to the next builder. The [audit](route_audit.py) also compares this budget on every nonterminal frame with the original post-deal count minus movement rounds already settled. It uses only the public view to make a certificate. At a proposal or return the first step must already be on the board. At a pending ballot the only landings are the current square and the proposal. It checks each permitted landing with one fewer opportunity. The Lean corollary `no_timely_landing` covers this restriction. Unknown future tiles and votes always favor reachability.
+The original Lean model checks the arithmetic for both historical draw paths, the required return, movement settlement and the handoff to the next builder. The [audit](route_audit.py) also compares this budget on every nonterminal frame with the original post-deal count minus movement rounds already settled. It uses only the public view to make a certificate. At a proposal or return the first step must already be on the board. At a pending ballot the only landings are the current square and the proposal. It checks each permitted landing with one fewer opportunity. The Lean corollary `no_timely_landing` covers this restriction. Unknown future tiles and votes always favor reachability.
 
 The proof concerns the mathematical transition system. The Python search, replay decoder and their correspondence to the Lean definitions are exercised by the audit and remain outside the machine proof. In particular, a possible optimistic path may need tiles the builder cannot draw. An unmarked frame means these tests yielded no certificate. “First” below means the first nonterminal public frame satisfying one of the tests.
 
