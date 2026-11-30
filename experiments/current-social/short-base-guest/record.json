@@ -1,0 +1,193 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        107
+      ]
+    ],
+    "store": [
+      182,
+      16,
+      44,
+      12,
+      153
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        153
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 153,
+      "at": [
+        -2,
+        0
+      ],
+      "rotation": 2
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 2
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 182,
+      "rotation": 1
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        44,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 44,
+      "at": [
+        -1,
+        -1
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true
+      ]
+    }
+  ],
+  "table_id": "b3e06b55b50c52917ec67c1f1534f0e0",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "Vote to move north. A tile at (-1,0) with west entry and east exit can connect us straight to EXIT."
+    },
+    {
+      "after_event": 8,
+      "seat": 2,
+      "text": "I'm not sure what's behind that nomination, but I'd rather see the board than a vote."
+    },
+    {
+      "after_event": 8,
+      "seat": 0,
+      "text": "P2 voted to keep us at START when moving opened a two-step route. P1, remove P2 and we can build the connector together."
+    },
+    {
+      "after_event": 13,
+      "seat": 0,
+      "text": "Yes to moving. I can propose EXIT on my turn."
+    }
+  ]
+}

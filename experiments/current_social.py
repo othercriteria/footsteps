@@ -1,0 +1,65 @@
+"""Whole social tables with the current persistent player and optional blinded substitution."""
+
+import argparse
+import shutil
+from functools import partial
+from pathlib import Path
+from random import Random
+
+from experiments.persistent_guest import LiveGuest
+from experiments.persistent_table import play
+from experiments.thinking_game import BallotSession, share_usage
+from footsteps.game import with_exit_origin
+from footsteps.table import Table, paper_setup
+
+MODELS = {
+    "base": "footsteps-qwen3.8:27b-rana-layout",
+    "abliterated": "footsteps-qwen3.8:27b-rana-abliterated",
+    "9b": "qwen3.5:9b-q8_0",
+}
+DEALS = {18101: (3, 1, 5, "blue"), 18102: (4, 2, 6, "red")}
+
+
+def deal(seed):
+    seats, hand, bag, _ = DEALS[seed]
+    setup = paper_setup(Random(seed), seats)
+    setup.update(
+        goal=[2, 1], hands=[tiles[:hand] for tiles in setup["hands"]], store=setup["store"][:bag]
+    )
+    return with_exit_origin(setup)
+
+
+def run(seed, model, root, private, exchange):
+    setup = deal(seed)
+    table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
+    guest = None
+    if exchange is not None:
+        exchange.mkdir(mode=0o700, exist_ok=False)
+        here = Path(__file__).parent
+        shutil.copyfile(here / "guest_client.py", exchange / "seat.py")
+        shutil.copyfile(here.parent / "docs/rules.md", exchange / "rules.md")
+        guest_team = DEALS[seed][3]
+        guest = LiveGuest(exchange, setup["roles"].index(guest_team), private / "debrief.md")
+    play(
+        root,
+        private,
+        MODELS[model],
+        16384,
+        100,
+        35,
+        table=table,
+        guest=guest,
+        session_class=partial(BallotSession, allowance=384, private=private),
+    )
+    share_usage(root, private)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("seed", type=int, choices=DEALS)
+    cli.add_argument("model", choices=MODELS)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("private", type=Path)
+    cli.add_argument("--exchange", type=Path, help="new directory for one live guest")
+    args = cli.parse_args()
+    run(args.seed, args.model, args.root, args.private, args.exchange)

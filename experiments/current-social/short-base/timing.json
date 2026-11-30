@@ -1,0 +1,14 @@
+{
+  "model": "footsteps-qwen3.8:27b-rana-layout",
+  "num_ctx": 16384,
+  "decision_seconds": 100,
+  "discussion_seconds": 35,
+  "early_ballot": true,
+  "play_seconds": 540.97,
+  "resident": {
+    "size": 17217575976,
+    "size_vram": 17217575976,
+    "context_length": 16384,
+    "digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7"
+  }
+}

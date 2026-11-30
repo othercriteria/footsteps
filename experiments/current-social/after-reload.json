@@ -1,0 +1,26 @@
+{
+  "resident": {
+    "size": 17217575976,
+    "size_vram": 17217575976,
+    "context_length": 16384,
+    "digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7"
+  },
+  "requests": [
+    {
+      "done_reason": "length",
+      "prompt_eval_count": 33,
+      "prompt_eval_duration": 208008000,
+      "eval_count": 128,
+      "eval_duration": 2673343000,
+      "load_duration": 7043928041
+    },
+    {
+      "done_reason": "length",
+      "prompt_eval_count": 33,
+      "prompt_eval_duration": 174021000,
+      "eval_count": 128,
+      "eval_duration": 2661544000,
+      "load_duration": 894343
+    }
+  ]
+}
