@@ -5,8 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from experiments.archive_rows import csv_rows, current_id
-from footsteps.game import Game
-from footsteps.record import read, replay
+from footsteps.record import read, replay, starting_game
 
 
 def game_totals(root):
@@ -25,7 +24,7 @@ def game_totals(root):
         assert len(observed) == len(rows)
         debate = "seat" in rows[0]
         turns_out = []
-        game = Game(record["setup"])
+        game = starting_game(record)
         for event, action in enumerate(record["events"], 1):
             stage = game.stage
             alive = game.alive.copy()

@@ -159,7 +159,7 @@ class LiveDecisions(unittest.TestCase):
         for tick in range(1, 100):
             table.tick(tick)
         final = replay(table.record)
-        self.assertEqual((final.winner, final.turn), ("red", 10))
+        self.assertEqual((final.winner, final.turn), ("red", 5))
 
     def test_all_timeouts_terminate_and_replay(self):
         table = Table(paper_setup(Random(4)), Random(5), seconds=1, discussion=0)
@@ -168,7 +168,7 @@ class LiveDecisions(unittest.TestCase):
         for tick in range(1, 100):
             table.tick(tick)
         game = replay(table.record)
-        self.assertEqual((game.winner, game.turn), ("red", 8))
+        self.assertEqual((game.winner, game.turn), ("red", 3))
         self.assertTrue(any(e["kind"] == "place" and e["timeout"] for e in table.record["events"]))
         self.assertIn("random choice after timeout", str(table.view(1, 101)["history"]))
 
@@ -317,7 +317,7 @@ class LoopbackTable(unittest.TestCase):
                 spectator = self.api(3)
                 self.assertIsNone(spectator["choices"])
                 self.assertNotIn("roles", self.api(1)["state"])
-        self.assertEqual(read(self.path), CROSSING)
+        self.assertEqual(read(self.path), CROSSING | {"rules": "base-2"})
         self.assertEqual(replay(read(self.path)).winner, "blue")
         self.assertEqual(self.api(3)["state"]["roles"], CROSSING["setup"]["roles"])
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)

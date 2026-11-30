@@ -1,5 +1,7 @@
 # Which rules should change before the next paper game?
 
+This review describes base-1 play. The printed kit now uses the distance ending in the [current rules](rules.md#move).
+
 **Use base-1 for the first four-person paper session. Prepare one comparison: delay nominations until the end of the first circuit of builders.** Early removal has the largest demonstrated cost to participation. The evidence for changing the floor, clock, or movement vote is weaker. This is a decision about what to test next. We have measured what several policies can do on these boards; we still need people to tell us when suspicion, an irreversible move, or sitting out makes the game more or less enjoyable.
 
 For the subsequent review of dead turns and forced choices, see the [ending-rule comparison](../experiments/formal/ending-options.md). Test its distance rule separately from delayed nominations so the table can attribute any change in experience.

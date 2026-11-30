@@ -29,7 +29,7 @@ def view_before_vote(table, seat):
 
 def positions():
     record = read(SOURCE)
-    table = Table(record["setup"], Random(0))
+    table = Table(record["setup"], Random(0), rules=record["rules"])
     for n, event in enumerate(record["events"], 1):
         if n in (14, 25, 30, 35, 40, 44):
             yield f"record-e{n}", view_before_vote(table, 3), None

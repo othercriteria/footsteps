@@ -16,7 +16,7 @@ from footsteps.table import Table
 
 def seat_view(roles, seat):
     table = Table(
-        {"goal": [4, 2], "roles": roles, "hands": [[8] for _ in roles], "store": [16, 32]},
+        {"goal": [4, 2], "roles": roles, "hands": [[8] for _ in roles], "store": [16, 32] * 4},
         Random(0),
     )
     for event in (

@@ -15,7 +15,7 @@ class PrivateHand(unittest.TestCase):
                 "roles": ["blue", "red"],
                 "hands": [[33, 33], [40, 40]],
                 "store": [33, 33, 33],
-                "goal": [4, 2],
+                "goal": [0, -2],
             },
             Random(2),
         )
@@ -123,7 +123,7 @@ class PrivateHand(unittest.TestCase):
 
     def test_unplaced_piece_survives_and_returned_face_gets_a_fresh_handle(self):
         t = Table(
-            {"roles": ["blue"], "hands": [[33, 33]], "store": [33, 33, 33], "goal": [4, 2]},
+            {"roles": ["blue"], "hands": [[33, 33]], "store": [33, 33, 33], "goal": [0, -2]},
             Random(4),
         )
         t.join(0, 0)

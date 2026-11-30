@@ -13,7 +13,7 @@ CROSSING = read(Path(__file__).resolve().parents[1] / "examples/crossing.json")
 
 
 def crossing(events):
-    table = Table(CROSSING["setup"], Random(0))
+    table = Table(CROSSING["setup"], Random(0), rules=CROSSING["rules"])
     table.started = True
     table.opens = 0
     table.deadline = 120

@@ -6,8 +6,8 @@ from math import isfinite
 from .board import frontier, moves
 from .decision_notes import write_private_row
 from .fallback import timeout
-from .game import Game, checked_placement, require
-from .record import describe, new_record
+from .game import CURRENT_RULES, Game, checked_placement, require
+from .record import describe, distance_ending, new_record
 
 # Print order in playtest/kit.typ. Equal faces are separate physical pieces.
 PAPER_KIT = (188, 153, 16, 71, 45, 91, 121, 41, 234, 12, 44, 16, 74, 107, 41, 182)
@@ -49,13 +49,21 @@ class DecisionConflict(ValueError):
 
 class Table:
     def __init__(
-        self, setup, rng, seconds=60, discussion=15, *, placement_check=None, early_ballot=False
+        self,
+        setup,
+        rng,
+        seconds=60,
+        discussion=15,
+        *,
+        placement_check=None,
+        early_ballot=False,
+        rules=CURRENT_RULES,
     ):
         require(isfinite(seconds) and seconds > 0, "decision time must be positive")
         require(isfinite(discussion) and discussion >= 0, "discussion time must be nonnegative")
         require(placement_check in (None, "edge", "edge-and-marker"), "unknown placement check")
         self.placement_check = placement_check
-        self.game = Game(setup)
+        self.game = Game(setup, rules=rules)
         self.rotation_log = None
         self.pieces = [{} for _ in self.game.hands]
         self.next_handle = [1 for _ in self.game.hands]
@@ -65,7 +73,7 @@ class Table:
         self.seconds = seconds
         self.early_ballot = early_ballot
         self.discussion = discussion
-        self.record = new_record(setup)
+        self.record = new_record(setup, rules=rules)
         if placement_check:
             self.record["placement_check"] = placement_check
         self.history = [[] for _ in self.game.roles]
@@ -173,6 +181,8 @@ class Table:
                 )
             if event["kind"] == "move_vote":
                 message += f" Marker at {game.marker}."
+            if detail := distance_ending(game, event):
+                message += " " + detail
             log.append({"turn": before.turn, "event": self.revision, "text": message})
 
     def open_decision(self, now):

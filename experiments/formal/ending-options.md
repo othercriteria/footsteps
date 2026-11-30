@@ -1,5 +1,7 @@
 # Which dead turns are worth removing?
 
+The distance ending studied here was adopted in base-2. The comparison below uses base-1 records. [Current rules](../../docs/rules.md#move)
+
 **Try a public distance ending at the next paper comparison.** Once the marker has moved or stayed, award Blue its normal EXIT win. Otherwise, if the number of horizontal and vertical steps to EXIT exceeds the number of tiles left in the bag, award Red the win before nominations. Equality keeps play alive. One group move can close at most one square of distance and one bag tile pays for one group move. Even perfectly helpful draws, builders and voters cannot overcome a deficit.
 
 On the printed four-east, two-north layout, eight bag tiles give two spare steps. Moving closer spends none of this margin, staying spends one and moving farther away spends two. At zero margin the next step can still rescue the expedition by moving closer. At negative margin it cannot. A facilitator can track two spare steps on paper instead of recounting an opaque bag. Use the endpoint counts if a group loses track. This version checks only after movement. Reachable openings and the normal final-draw EXIT precedence are preserved.

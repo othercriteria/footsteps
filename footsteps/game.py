@@ -3,7 +3,7 @@
 from collections import Counter
 from copy import deepcopy
 
-from .board import OPEN, START, connects, frontier, moves, neighbors, rotate
+from .board import OPEN, START, connects, distance, frontier, moves, neighbors, rotate
 
 
 def require(condition, message):
@@ -69,17 +69,31 @@ def checked_placement(board, goal, marker, hand, choice):
     return {"tile": tile, "rotation": rotation, "at": list(dest)}
 
 
-def movement_winner(marker, goal, store_count):
+CURRENT_RULES = "base-2"
+LEGACY_RULES = "base-1"
+
+
+def red_movement_condition(state):
+    if state.get("rules", LEGACY_RULES) == LEGACY_RULES:
+        return "the marker misses EXIT with the bag empty"
+    return (
+        "movement ends with more horizontal plus vertical steps to EXIT than tiles left in the bag"
+    )
+
+
+def movement_winner(marker, goal, store_count, *, rules=CURRENT_RULES):
     """The public result once the shared marker's landing is known."""
     if marker == goal:
         return "blue"
-    if store_count == 0:
+    if store_count == 0 or (rules == CURRENT_RULES and distance(marker, goal) > store_count):
         return "red"
     return None
 
 
 class Game:
-    def __init__(self, setup):
+    def __init__(self, setup, *, rules=CURRENT_RULES):
+        require(rules in (LEGACY_RULES, CURRENT_RULES), "unsupported rules version")
+        self.rules = rules
         setup = deepcopy(setup)
         self.goal = point(setup["goal"])
         self.start = point(setup.get("start", START))
@@ -233,7 +247,7 @@ class Game:
         return self.seats_after_builder()[:later_turns]
 
     def after_movement(self):
-        winner = movement_winner(self.marker, self.goal, len(self.store))
+        winner = movement_winner(self.marker, self.goal, len(self.store), rules=self.rules)
         if winner is not None:
             self.finish(winner)
         else:
@@ -257,6 +271,7 @@ class Game:
     def view(self, seat=None):
         """Fresh public snapshot, optionally including one player's private information."""
         v = {
+            "rules": self.rules,
             "start": self.start,
             "goal": self.goal,
             "marker": self.marker,

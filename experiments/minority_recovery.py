@@ -6,8 +6,7 @@ from pathlib import Path
 from random import Random
 
 from experiments.offsets import POLICIES, play_out
-from footsteps.game import Game
-from footsteps.record import read, replay
+from footsteps.record import read, replay, starting_game
 
 
 def run(source, output):
@@ -21,7 +20,7 @@ def run(source, output):
                 "remarks": [r for r in record["remarks"] if r["after_event"] < 11],
             }
             branch.pop("table_id")
-            game = Game(branch["setup"])
+            game = starting_game(branch)
             draws = Random("draw/8602")
             for e in branch["events"]:
                 if e["kind"] == "draw":

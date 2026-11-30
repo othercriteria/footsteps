@@ -8,7 +8,7 @@ from pathlib import Path
 from random import Random
 
 from footsteps.board import connects, distance, neighbors, rotate
-from footsteps.ollama import RULES, model_request, request, tile
+from footsteps.ollama import model_request, request, table_rules, tile
 from footsteps.record import read
 from footsteps.solo import exits, sealed
 from footsteps.table import Table
@@ -41,7 +41,7 @@ def menu(state, choices):
 
 
 def snapshot_at(record, index, role):
-    builder = Table(record["setup"], Random(0))
+    builder = Table(record["setup"], Random(0), rules=record["rules"])
     for event in record["events"][:index]:
         builder.commit(event)
     seat = builder.game.actor
@@ -49,7 +49,7 @@ def snapshot_at(record, index, role):
     if roles[seat] != role:
         other = roles.index(role)
         roles[seat], roles[other] = roles[other], roles[seat]
-    table = Table({**record["setup"], "roles": roles}, Random(0))
+    table = Table({**record["setup"], "roles": roles}, Random(0), rules=record["rules"])
     table.started = True
     for event in record["events"][:index]:
         table.commit(event)
@@ -86,7 +86,7 @@ def decide(model, snapshot, actions, literal):
     context["options"] = options
     values = [o["id"] for o in options] if literal else list(range(len(options)))
     body["messages"][0]["content"] = (
-        RULES
+        table_rules(snapshot["state"])
         + " "
         + (
             "Consider these two complete legal placements. Assume the marker enters the chosen tile. "

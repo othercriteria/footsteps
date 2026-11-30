@@ -15,7 +15,14 @@ from footsteps.table import Table
 def probe(revision):
     source = Path(__file__).parent / "early-ballot/early/game.json"
     record = read(source)
-    table = Table(record["setup"], Random(11301), seconds=45, discussion=30, early_ballot=True)
+    table = Table(
+        record["setup"],
+        Random(11301),
+        seconds=45,
+        discussion=30,
+        early_ballot=True,
+        rules=record["rules"],
+    )
     for event in record["events"][:revision]:
         table.commit(event)
     peer = FixtureSeat(table, table.game.actor)

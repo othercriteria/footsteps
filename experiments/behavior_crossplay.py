@@ -15,9 +15,8 @@ from experiments.social_prompt import progress_ballots
 from experiments.turn_plans import plans, score
 from footsteps.board import distance
 from footsteps.decision_notes import open_private
-from footsteps.game import Game
 from footsteps.ollama import infer, request
-from footsteps.record import replay
+from footsteps.record import replay, starting_game
 from footsteps.table import BALLOTS, Table, paper_setup
 
 
@@ -117,7 +116,7 @@ def game(seed, seat, role, store, strategy, model, output, notes):
 
 
 def metrics(record, seat):
-    g = Game(record["setup"])
+    g = starting_game(record)
     no = None
     out = None
     builds = 0
