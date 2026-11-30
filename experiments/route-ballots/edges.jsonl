@@ -1,0 +1,4 @@
+{"case": "sealed", "team": "blue", "model": "qwen3.5:9b-q8_0", "edges": {"west_to_start": false, "east_to_existing": false, "east_to_hypothetical": true}}
+{"case": "sealed", "team": "red", "model": "qwen3.5:9b-q8_0", "edges": {"west_to_start": false, "east_to_existing": true, "east_to_hypothetical": true}}
+{"case": "open", "team": "blue", "model": "qwen3.5:9b-q8_0", "edges": {"west_to_start": false, "east_to_existing": true, "east_to_hypothetical": true}}
+{"case": "open", "team": "red", "model": "qwen3.5:9b-q8_0", "edges": {"west_to_start": false, "east_to_existing": true, "east_to_hypothetical": true}}
