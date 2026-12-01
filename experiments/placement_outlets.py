@@ -18,7 +18,7 @@ from experiments.persistent_runtime import resident_model
 from experiments.pivotal_ballot import scripted
 from experiments.social_scout_echo import NoteSeat
 from experiments.thinking_game import BallotSession, wall_and_openings
-from footsteps.board import moves, neighbors, rotate
+from footsteps.board import STEPS, moves, neighbors, rotate
 from footsteps.decision_notes import read_notes, save_private_export
 from footsteps.ollama import request
 from footsteps.record import new_record, read, replay, starting_game
@@ -37,6 +37,8 @@ CASES = {
     "north-state": (19902, 6, 9, 1),
     "mixed": (19702, 6, 16, 2),
     "bridge": (19819, 4, 16, 2),
+    "turn-four": (19302, 6, 25, 0),
+    "turn-four-read": (19302, 6, 25, 0),
     "quiet": (19701, 6, 1, 0),
 }
 
@@ -72,6 +74,28 @@ def square_fits(snapshot, at):
     return {"fits_allowing_marker_to_enter_this_square": rows}
 
 
+def vector_ports(row):
+    """Offsets point from this tile to the neighbor, including for incoming ports."""
+    row = row.copy()
+    for field, label in (("entrances", "entrances_from_dxdy"), ("exits", "exits_to_dxdy")):
+        ports = row.pop(field)
+        row[label] = [list(step) for side, step in zip("NESW", STEPS, strict=True) if side in ports]
+    return row
+
+
+def onward_preview(state, result):
+    at = (result["at"]["x"], result["at"]["y"])
+    board = {tuple(pos): face for pos, face in state["board"]}
+    face = rotate(result["face"], result["rotation"])
+    board[at] = face
+    return {
+        "legal_steps_from_placed_tile": [xy(p) for p in moves(board, at)],
+        "exits_from_placed_tile_to_empty_squares": [
+            xy(p) for d, p in enumerate(neighbors(at)) if face & (16 << d) and p not in board
+        ],
+    }
+
+
 class StudySession(BallotSession):
     def __init__(self, *args, mode, **kwargs):
         self.mode = mode
@@ -87,6 +111,13 @@ class StudySession(BallotSession):
             }.get(mode, "always"),
             **kwargs,
         )
+
+    def state(self):
+        state = super().state()
+        if self.mode in ("vectors", "onward-vectors"):
+            for group in ("board", "held"):
+                state[group] = [vector_ports(row) for row in state[group]]
+        return state
 
     def opportunity(self):
         notice = super().opportunity()
@@ -149,6 +180,13 @@ class StudySession(BallotSession):
             }
         if self.mode == "fits" and name in ("preview_placement", "inspect_rotations_at"):
             result.update(square_fits(self.snap, (args["x"], args["y"])))
+        if self.mode in ("onward", "onward-vectors") and name == "preview_placement":
+            result.update(onward_preview(self.snap["state"], result))
+        if self.mode in ("vectors", "onward-vectors"):
+            if name in ("orient_tile", "preview_placement"):
+                result = vector_ports(result)
+            elif name == "inspect_rotations_at":
+                result["orientations"] = [vector_ports(row) for row in result["orientations"]]
         return result
 
 
@@ -156,6 +194,8 @@ def source(case, team):
     seed, bag, rev, seat = CASES[case]
     if case in ("direct", "direct-state"):
         record = read(HERE / "placement-outlets/conditional-19302/record.json")
+    elif case in ("turn-four", "turn-four-read"):
+        record = read(HERE / "placement-outlets/wall-19302/record.json")
     elif case == "turn-three-fit":
         record = read(HERE / "placement-outlets/live-19302/record.json")
     elif case in ("east", "east-free"):
@@ -199,6 +239,12 @@ def position(case, team, mode, tokens, owner):
             assert preview["submitted"] is False and s.seat.table.revision == rev
         assert preview["face"] == 16 and not preview["can_step_here"]
         peer.now = 16
+        s.allowance = tokens
+    if case == "turn-four-read":
+        s.allowance = 0
+        scripted(s, "get_state", {})
+        preview = scripted(s, "preview_placement", {"piece": "H3", "x": -1, "y": 0})["result"]
+        assert preview["face"] == 91 and preview["rotation"] == 0 and preview["can_step_here"]
         s.allowance = tokens
     if case == "turn-three-fit":
         s.allowance = 0
@@ -341,6 +387,9 @@ def main():
             "implicit",
             "brief",
             "wall",
+            "onward",
+            "vectors",
+            "onward-vectors",
         ],
         default=["plain", "edges"],
     )
