@@ -32,7 +32,7 @@ def run(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("seed", type=int, choices=(19301, 19302))
+    parser.add_argument("seed", type=int, help="deal and draw seed")
     parser.add_argument("model", choices=("9b", "base"))
     parser.add_argument("root", type=Path)
     parser.add_argument("private", type=Path)

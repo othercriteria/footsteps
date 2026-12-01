@@ -43,6 +43,40 @@ class PlacementOutlets(unittest.TestCase):
             self.assertEqual(len(to_exit), 2)
             self.assertEqual(before, t.game.view(s.seat.seat))
 
+    def test_preview_separates_connected_neighbors_from_unbuilt_outlets_after_rotation(self):
+        for mode in ("onward", "onward-vectors"):
+            with self.subTest(mode=mode), TemporaryDirectory() as directory:
+                seat, _ = position("turn-four", "blue", mode, 0, Path(directory))
+                args = {"piece": "H3", "x": -1, "y": 0}
+                before = seat.seat.table.game.view(seat.seat.seat)
+                preview = scripted(seat, "preview_placement", args)["result"]
+                self.assertTrue(preview["can_step_here"])
+                self.assertEqual(preview["legal_steps_from_placed_tile"], [])
+                self.assertIn({"x": -1, "y": 1}, preview["exits_from_placed_tile_to_empty_squares"])
+                scripted(seat, "orient_tile", {"piece": "H3", "rotation": 3})
+                turned = scripted(seat, "preview_placement", args)["result"]
+                self.assertTrue(turned["can_step_here"])
+                self.assertIn({"x": 0, "y": 0}, turned["legal_steps_from_placed_tile"])
+                self.assertEqual(turned["exits_from_placed_tile_to_empty_squares"], [])
+                self.assertEqual(before, seat.seat.table.game.view(seat.seat.seat))
+
+    def test_vectors_name_source_neighbor_offsets_and_keep_positions_absolute(self):
+        with TemporaryDirectory() as directory:
+            seat, _ = position("turn-four", "red", "vectors", 0, Path(directory))
+            state = seat.state()
+            self.assertEqual(state["marker"], {"x": -2, "y": 0})
+            args = {"piece": "H3", "x": -1, "y": 0}
+            preview = scripted(seat, "preview_placement", args)["result"]
+            self.assertEqual(preview["at"], {"x": -1, "y": 0})
+            self.assertEqual(preview["entrances_from_dxdy"], [[0, 1], [1, 0], [-1, 0]])
+            self.assertEqual(preview["exits_to_dxdy"], [[0, 1], [0, -1]])
+            rotations = scripted(seat, "inspect_rotations_at", args)["result"]["orientations"]
+            turned = scripted(seat, "orient_tile", {"piece": "H3", "rotation": 3})["result"]
+            for row in [*state["board"], *state["held"], *rotations, turned]:
+                self.assertNotIn("entrances", row)
+                self.assertIn("exits_to_dxdy", row)
+            self.assertEqual(rotations[3]["exits_to_dxdy"], turned["exits_to_dxdy"])
+
     def test_parking_face_16_off_the_east_square_preserves_an_actual_win(self):
         with TemporaryDirectory() as directory:
             s, record = position("east", "blue", "edges", 0, Path(directory))
