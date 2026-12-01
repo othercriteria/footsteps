@@ -9,7 +9,13 @@ from pathlib import Path
 from random import Random
 from time import monotonic
 
-from experiments.persistent_runtime import live_table, measured_step, public_call, resident_model
+from experiments.persistent_runtime import (
+    live_table,
+    measured_step,
+    public_call,
+    resident_model,
+    warm_model,
+)
 from footsteps.decision_notes import open_private
 from footsteps.ollama import request
 from footsteps.record import read, starting_game
@@ -87,8 +93,8 @@ def play(
     table=None,
     session_class=Session,
     guest=None,
+    seat_models=None,
 ):
-    private.mkdir(exist_ok=False)
     if table is None:
         table = Table(
             {
@@ -102,6 +108,13 @@ def play(
             seconds=seconds,
             discussion=discussion_seconds,
         )
+    overrides = seat_models or {}
+    if any(seat not in table.game.alive or (guest and seat == guest.seat) for seat in overrides):
+        raise ValueError("Assign a model only to an active automated seat")
+    private.mkdir(exist_ok=False)
+    for tag in dict.fromkeys(overrides.values()):
+        if tag != model:
+            warm_model(tag, context)
     with (
         live_table(root, table, model, context=context) as (_, seats),
         ThreadPoolExecutor(1) as queue,
@@ -116,7 +129,16 @@ def play(
                 if guest is not None and i == guest.seat:
                     guest.play(seats[i], trace)
                     return
-                play_seat(seats[i], model, queue, log, trace, context, table.seconds, session_class)
+                play_seat(
+                    seats[i],
+                    overrides.get(i, model),
+                    queue,
+                    log,
+                    trace,
+                    context,
+                    table.seconds,
+                    session_class,
+                )
 
         with ThreadPoolExecutor(len(seats)) as clients:
             list(clients.map(run, seats))
@@ -131,6 +153,14 @@ def play(
         if guest is not None:
             timing["guest_seat"] = guest.seat
         timing["resident"] = resident_model(model)
+        if overrides:
+            timing["seat_models"] = {
+                i: overrides.get(i, model) for i in seats if guest is None or guest.seat != i
+            }
+            timing["resident_by_model"] = {
+                tag: timing["resident"] if tag == model else resident_model(tag)
+                for tag in dict.fromkeys(timing["seat_models"].values())
+            }
         (root / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
 
 
