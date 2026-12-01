@@ -51,7 +51,33 @@ def scripted(session, name, args):
 
 def position(case, commitment, allowance, directory, summary, *, omit_speaker=None):
     directory_of_record, revision, seat, seed = CASES[case]
-    record = read(directory_of_record / "record.json")
+    return frozen_position(
+        read(directory_of_record / "record.json"),
+        revision,
+        seat,
+        seed,
+        case,
+        commitment,
+        allowance,
+        directory,
+        summary,
+        omit_speaker=omit_speaker,
+    )
+
+
+def frozen_position(
+    record,
+    revision,
+    seat,
+    seed,
+    case,
+    commitment,
+    allowance,
+    directory,
+    summary,
+    *,
+    omit_speaker=None,
+):
     if case == "trap-red":
         assert record["setup"]["roles"] == ["blue", "blue", "red"]
         record["setup"]["roles"] = ["red", "blue", "blue"]

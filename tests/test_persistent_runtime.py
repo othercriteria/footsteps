@@ -106,16 +106,38 @@ class PersistentRuntime(unittest.TestCase):
         resident = {"name": "mock", "size": 100, "size_vram": 100, "context_length": 4096}
         with (
             TemporaryDirectory() as tmp,
-            patch.object(runtime, "request", side_effect=[{}, {"models": [resident]}]),
-            patch.object(persistent_table, "request", side_effect=infer),
+            patch.object(
+                runtime,
+                "request",
+                side_effect=[
+                    {},
+                    {},
+                    {"models": [resident]},
+                    {"models": [resident | {"name": "alternate"}]},
+                ],
+            ) as service,
+            patch.object(persistent_table, "request", side_effect=infer) as inference,
         ):
             root = Path(tmp) / "game"
-            persistent_table.play(root, Path(tmp) / "private", "mock", 4096, 10, 0)
+            persistent_table.play(
+                root, Path(tmp) / "private", "mock", 4096, 10, 0, seat_models={1: "alternate"}
+            )
+            self.assertEqual(
+                [c.args[2]["model"] for c in service.call_args_list[:2]], ["alternate", "mock"]
+            )
+            self.assertEqual(
+                {c.args[2]["model"] for c in inference.call_args_list}, {"alternate", "mock"}
+            )
+            for i, tag in enumerate(("mock", "alternate", "mock")):
+                calls = (root / f"seat-{i}.jsonl").read_text().splitlines()
+                self.assertEqual({json.loads(c)["model"] for c in calls}, {tag})
             record = read(root / "game.json")
             self.assertEqual(replay(record).winner, "blue")
             self.assertEqual(record["events"][-1]["votes"], [True, True, True])
             timing = json.loads((root / "timing.json").read_text())
             self.assertEqual(timing["resident"]["context_length"], 4096)
+            self.assertEqual(timing["seat_models"], {"0": "mock", "1": "alternate", "2": "mock"})
+            self.assertEqual(set(timing["resident_by_model"]), {"mock", "alternate"})
             report = io.StringIO()
             with redirect_stdout(report):
                 persistent_table.report(root)

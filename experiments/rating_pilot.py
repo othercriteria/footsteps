@@ -25,7 +25,7 @@ def triplet(seed):
     return setup, arms
 
 
-def run(seed, arm, root, private):
+def run(seed, arm, root, private, *, model="9b"):
     setup, arms = triplet(seed)
     focal = dict(arms)[arm]
     table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
@@ -36,7 +36,7 @@ def run(seed, arm, root, private):
             actor.allowance = 1536
         return actor
 
-    play(root, private, MODELS["9b"], 16384, 100, 35, table=table, session_class=session)
+    play(root, private, MODELS[model], 16384, 100, 35, table=table, session_class=session)
     share_usage(root, private)
     game = replay(read(root / "game.json"))
     assert game.winner

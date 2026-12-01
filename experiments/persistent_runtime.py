@@ -75,9 +75,7 @@ def resident_model(model):
     return None
 
 
-@contextmanager
-def live_table(root, table, model, *, context=8192):
-    root.mkdir(exist_ok=False)
+def warm_model(model, context):
     request(
         11434,
         "/api/chat",
@@ -90,6 +88,12 @@ def live_table(root, table, model, *, context=8192):
         },
         120,
     )
+
+
+@contextmanager
+def live_table(root, table, model, *, context=8192):
+    root.mkdir(exist_ok=False)
+    warm_model(model, context)
     with TableServer(table, root / "game.json") as host:
         seats = {
             i: Seat(f"http://127.0.0.1:{host.server_port}/#{token}")
