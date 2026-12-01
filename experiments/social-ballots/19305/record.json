@@ -1,0 +1,217 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        16
+      ],
+      [
+        41
+      ],
+      [
+        188
+      ]
+    ],
+    "store": [
+      91,
+      41,
+      121,
+      153,
+      182,
+      74
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        153,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        121
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -1
+      ],
+      "tile": 121,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -2
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 91
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    }
+  ],
+  "table_id": "b5e8e4726bd9db24985f5ca39067f04b",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving to (-1, -1). This is a safe step that doesn't block any exits and keeps us progressing toward the goal. Let's see how others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P0 proposed moving to (-1,-1). I'll vote Yes to support that move."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote Yes on P0's proposed move to (-1,-1). It's a legal step and advances us toward the goal."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P1 proposed moving to (0,-1). I'll vote Yes to support that move."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote Yes on P1's proposed move to (0,-1). It's a legal step and brings us closer to the goal at (0,0)."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "I vote Yes on P1's proposal to move to (0, -1). This is a solid step toward the goal at (0, 0)."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "I've proposed moving the marker to (0, 0), which is the EXIT. This should win for Blue. Let's see if it gets approved."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I vote Yes on P2's proposal to move to (0, 0). This is the goal! Let's get it done."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "P1: I'm voting Yes on P2's proposal to move to (0, 0). This is the EXIT and will win for Blue."
+    }
+  ]
+}

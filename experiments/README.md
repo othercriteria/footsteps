@@ -122,3 +122,5 @@ The [pivotal ballot study](pivotal-ballot/README.md) follows a Blue voter from p
 The [placement outlet study](placement-outlets/README.md) compares parking an impassable tile with permanently blocking a useful square. It tests both teams, a forced bridge and a budget for thinking about irreversible builds.
 
 The [second-edge comparison](second-edge/README.md) tests whether builders discover a through-route with a two-step placement preview, integer direction offsets, or both.
+
+The [three-seat social ballot study](social-ballots/README.md) follows public declarations, subsequent votes and opportunities for removal on the next two deals.

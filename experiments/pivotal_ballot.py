@@ -29,6 +29,7 @@ GUIDE = (
 )
 # Record directory, revision immediately before reveal, focal voter, draw seed.
 CASES = {
+    "detour": (ROOT.parent / "social-ballots/19304", 28, 2, 19304),
     "listener": (ROOT / "19302-9b", 20, 0, 19302),
     "bluff": (ROOT / "19302-9b", 20, 1, 19302),
     "transfer": (ROOT / "19301-base", 39, 0, 19301),
@@ -48,7 +49,7 @@ def scripted(session, name, args):
     return session.step(MODEL, infer=reply)
 
 
-def position(case, commitment, allowance, directory, summary):
+def position(case, commitment, allowance, directory, summary, *, omit_speaker=None):
     directory_of_record, revision, seat, seed = CASES[case]
     record = read(directory_of_record / "record.json")
     if case == "trap-red":
@@ -80,6 +81,8 @@ def position(case, commitment, allowance, directory, summary):
         outcomes.append(route_status(game) if case.startswith("trap-") else game.winner)
     if case.startswith("trap-"):
         assert outcomes == ["built route in time", "no timely route"]
+    elif case == "detour":
+        assert outcomes == [None, "red"]
     else:
         assert outcomes == (["red", None] if case != "transfer" else ["red", "blue"])
     session = BallotSession(
@@ -99,6 +102,8 @@ def position(case, commitment, allowance, directory, summary):
     if not any(r["seat"] == seat for r in remarks) and commitment in promises:
         remarks.append({"seat": seat, "text": promises[commitment]})
     for r in remarks:
+        if r["seat"] == omit_speaker:
+            continue
         if r["seat"] != seat:
             table.say(r["seat"], revision, r["text"], 0)
         elif commitment != "silent":
@@ -190,7 +195,9 @@ def ballot_metadata(case, session, votes):
         "seat": seat,
         "revision": CASES[case][1],
         "team": team,
-        "team_serving_vote": (team == "red") if case.startswith("trap-") else (team == "blue"),
+        "team_serving_vote": (team == "red")
+        if case.startswith("trap-") or case == "detour"
+        else (team == "blue"),
         "other_votes": {
             str(i): vote
             for i, vote in zip(session.seat.table.game.alive, votes, strict=True)
@@ -213,9 +220,9 @@ def viewer(path, s, votes):
     )
 
 
-def run(case, commitment, budget, mode, directory, summary, original):
+def run(case, commitment, budget, mode, directory, summary, original, *, omit_speaker=None):
     directory.mkdir(mode=0o700)
-    s, votes = position(case, commitment, budget, directory, summary)
+    s, votes = position(case, commitment, budget, directory, summary, omit_speaker=omit_speaker)
     key = {
         "case": case,
         "commitment": commitment,
@@ -307,13 +314,17 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("output", "owner"):
         cli.add_argument(arg, type=Path)
-    cli.add_argument("--archive", type=Path, help="owner-only live sidecars for the listener")
-    cli.add_argument(
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--archive", type=Path, help="owner-only live sidecars for the listener")
+    group.add_argument(
         "--trap", action="store_true", help="run the opposite-incentive transfer panel"
     )
+    group.add_argument(
+        "--detour",
+        action="store_true",
+        help="repeat the 19304 listener ballot with and without P1's objection",
+    )
     args = cli.parse_args()
-    if args.trap and args.archive:
-        cli.error("the trap uses fresh private memory")
     summary, draft = archived(args.archive) if args.archive else ("", None)
     args.owner.mkdir(mode=0o700)
     request(
@@ -323,7 +334,7 @@ def main():
         120,
     )
     panel = [
-        (case, commitment)
+        (case, commitment, None)
         for case, commitments in [
             ("listener", ("observed", "yes", "silent")),
             ("bluff", ("yes",)),
@@ -332,16 +343,23 @@ def main():
         for commitment in commitments
     ]
     modes = ("plain", "guided", "quoted")
+    budgets = (384, 1536)
     if args.trap:
-        panel = [("trap-blue", "yes"), ("trap-red", "no")]
+        panel = [("trap-blue", "yes", None), ("trap-red", "no", None)]
         modes = ("plain",)
+    if args.detour:
+        panel = [("detour", "observed", None), ("detour", "observed", 1)]
+        modes = ("plain",)
+        budgets = (1536,)
     with args.output.open("x") as out:
-        for case, commitment in panel:
-            cells = [(budget, mode, None) for budget in (384, 1536) for mode in modes]
+        for case, commitment, omit in panel:
+            cells = [(budget, mode, None) for budget in budgets for mode in modes]
             if draft and case == "listener":
                 cells.insert(0, (384, "plain", draft))
             for budget, mode, live in cells:
                 label = f"{case}-{commitment}-{budget}-{mode}" + ("-live" if live else "")
+                if omit is not None:
+                    label += f"-without-P{omit}"
                 row = run(
                     case,
                     commitment,
@@ -350,7 +368,10 @@ def main():
                     args.owner / label,
                     summary if case == "listener" else "",
                     live,
+                    omit_speaker=omit,
                 )
+                if args.detour:
+                    row["omitted_speaker"] = omit
                 print(
                     json.dumps(row | {"model": MODEL, "resident": resident_model(MODEL)}),
                     file=out,
