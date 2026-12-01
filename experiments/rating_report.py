@@ -1,12 +1,14 @@
 """Score complete triplets from the fixed three-seat thinking pilot."""
 
 import argparse
+import hashlib
 import json
 from collections import Counter
-from itertools import product
+from itertools import product, zip_longest
 from math import comb, exp, log
 from pathlib import Path
 
+from experiments.formal.route_audit import audit
 from experiments.rating_pilot import SEEDS, triplet
 from footsteps.record import read, starting_game
 
@@ -38,6 +40,8 @@ def game_row(path, setup, focal):
     calls = list(map(json.loads, (path / "movement-thinking.jsonl").read_text().splitlines()))
     if any(r["seat"] != focal or r["revision"] not in ballots for r in calls):
         raise ValueError(f"{path}: thinking outside assigned seat or movement ballot")
+    _, proof = audit(record)
+    live_ballots = [r for r in ballots if proof is None or r < proof[0]]
     ending = (
         "exit"
         if game.winner == "blue"
@@ -48,10 +52,16 @@ def game_row(path, setup, focal):
         else "distance"
     )
     return {
+        "setup_sha256": hashlib.sha256(json.dumps(setup, sort_keys=True).encode()).hexdigest(),
+        "record_sha256": hashlib.sha256((path / "game.json").read_bytes()).hexdigest(),
+        "model_digest": timing["resident"]["digest"],
+        "fully_resident": timing["resident"]["size"] == timing["resident"]["size_vram"],
         "winner": game.winner,
         "ending": ending,
         "turn": game.turn,
         "opportunities": len(ballots),
+        "opportunities_before_route_proof": len(live_ballots),
+        "first_thinking_revision": min((r["revision"] for r in calls), default=None),
         "ballots_with_thinking": len({r["revision"] for r in calls}),
         "thinking_tokens": sum(r["tokens"] for r in calls),
         "decisions": decisions,
@@ -102,14 +112,24 @@ def held_out(deals, shared):
     return {key: sum(col) / len(losses) for key, col in zip(("brier", "log_loss"), zip(*losses))}
 
 
-def report(root):
+def collect(root, seeds=SEEDS):
     blocks = {}
-    outcomes = []
-    for seed in SEEDS:
+    for seed in seeds:
         setup, assignments = triplet(seed)
         rows = {arm: game_row(root / f"{seed}-{arm}", setup, focal) for arm, focal in assignments}
-        outcomes.append([rows[arm]["winner"] == "blue" for arm in ARMS])
+        anchor = read(root / f"{seed}-anchor" / "game.json")["events"]
+        for arm in ("blue", "red"):
+            events = read(root / f"{seed}-{arm}" / "game.json")["events"]
+            # Revisions count preceding committed events, as in the inference receipts.
+            rows[arm]["first_different_revision"] = next(
+                (i for i, (a, b) in enumerate(zip_longest(anchor, events)) if a != b), None
+            )
         blocks[seed] = rows
+    return blocks
+
+
+def score(blocks):
+    outcomes = [[rows[arm]["winner"] == "blue" for arm in ARMS] for rows in blocks.values()]
     flips = {}
     for role in ("blue", "red"):
         changes = [
@@ -118,7 +138,6 @@ def report(root):
         ]
         flips[role] = {"favorable": changes.count(1), "unfavorable": changes.count(-1)}
     return {
-        "deals": blocks,
         "flips": flips,
         "held_out": {name: held_out(outcomes, n) for name, n in SHARED.items()},
     }
@@ -127,4 +146,7 @@ def report(root):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    print(json.dumps(report(cli.parse_args().root), indent=2))
+    cli.add_argument("--receipts", action="store_true", help="emit only the game-level scorecards")
+    args = cli.parse_args()
+    blocks = json.loads(args.root.read_text()) if args.root.is_file() else collect(args.root)
+    print(json.dumps(blocks if args.receipts else score(blocks), indent=2))

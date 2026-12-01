@@ -15,7 +15,7 @@ Run in the locked shell from the root with Ollama serving the 9B Q8 checkpoint. 
 ```sh
 python -m experiments.rating_pilot /tmp/74-games /tmp/74-owner
 python -m experiments.rating_report /tmp/74-games
-python -m experiments.rating_report experiments/rating-pilot
+python -m experiments.rating_report experiments/rating-pilot/receipts.json
 ```
 
 ## Reading the predictive comparison

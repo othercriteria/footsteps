@@ -1,0 +1,57 @@
+{
+  "740101": {
+    "anchor": {
+      "setup_sha256": "f5f091f5f8d0b6ff9010928662173c92c8991dbb3978a7de26b4ca888902e5b5",
+      "record_sha256": "c6c615c0a01f78d7ac3012e95d1d406ebe9386b3f1aaf8041f92774b8d688715",
+      "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+      "fully_resident": true,
+      "winner": "blue",
+      "ending": "exit",
+      "turn": 4,
+      "opportunities": 0,
+      "opportunities_before_route_proof": 0,
+      "first_thinking_revision": null,
+      "ballots_with_thinking": 0,
+      "thinking_tokens": 0,
+      "decisions": 30,
+      "missed": 0,
+      "seconds": 255.26
+    },
+    "red": {
+      "setup_sha256": "f5f091f5f8d0b6ff9010928662173c92c8991dbb3978a7de26b4ca888902e5b5",
+      "record_sha256": "35b8e24ed9b0badfc5d71485c9a7718bb05b1d6bb9d5ce7c278749be4d43703e",
+      "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+      "fully_resident": true,
+      "winner": "red",
+      "ending": "distance",
+      "turn": 4,
+      "opportunities": 1,
+      "opportunities_before_route_proof": 0,
+      "first_thinking_revision": 25,
+      "ballots_with_thinking": 1,
+      "thinking_tokens": 207,
+      "decisions": 24,
+      "missed": 0,
+      "seconds": 173.87,
+      "first_different_revision": 1
+    },
+    "blue": {
+      "setup_sha256": "f5f091f5f8d0b6ff9010928662173c92c8991dbb3978a7de26b4ca888902e5b5",
+      "record_sha256": "0171c8dccf0ebbdfeb0b1d092bee394850930556cb5a65879282a1f7c16156bf",
+      "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+      "fully_resident": true,
+      "winner": "blue",
+      "ending": "exit",
+      "turn": 5,
+      "opportunities": 3,
+      "opportunities_before_route_proof": 3,
+      "first_thinking_revision": 4,
+      "ballots_with_thinking": 3,
+      "thinking_tokens": 618,
+      "decisions": 42,
+      "missed": 0,
+      "seconds": 368.01,
+      "first_different_revision": 1
+    }
+  }
+}
