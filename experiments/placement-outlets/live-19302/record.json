@@ -1,0 +1,237 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        45
+      ],
+      [
+        153
+      ],
+      [
+        71
+      ]
+    ],
+    "store": [
+      16,
+      234,
+      16,
+      91,
+      74,
+      41
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        0
+      ],
+      "tile": 234,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        153,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        153
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        1
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "928357294243df29e590f7a8ee84d8e6",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed H1 at (-2, 0) and proposed moving there. The marker is still at (-2, -1). This move doesn't reach EXIT yet, but it's a solid step forward. Let's see how the vote goes."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2, 0). I'm seat 2 on Blue. The marker is at (-2, -1), goal at (0, 0). This move doesn't reach the goal yet. I'll vote Yes to support the step."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving to (-2, 0). As Red, I'm voting No on this step. The marker is at (-2,-1), goal is (0,0). Moving to (-2,0) doesn't progress toward the goal and wastes a movement opportunity. Let's keep the marker where it is for now."
+    }
+  ]
+}

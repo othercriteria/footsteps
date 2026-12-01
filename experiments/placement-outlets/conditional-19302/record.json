@@ -1,0 +1,282 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        45
+      ],
+      [
+        153
+      ],
+      [
+        71
+      ]
+    ],
+    "store": [
+      16,
+      234,
+      16,
+      91,
+      74,
+      41
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 153,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 71
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": 2
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        1
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        71,
+        234
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "6db167be16adfbbee205a2ccce6ee7e0",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is still at (-2, -1). This move doesn't reach EXIT yet, but it's a solid step forward. Let's see how the others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P0 proposed moving to (-2, 0). I'll vote Yes on this move."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I'm Blue, seat 2. P0 proposed moving from (-2,-1) to (-2,0). The tile at (-2,0) has exits only to E, so the marker can't exit there yet. This is a safe step that doesn't trigger Red's win condition. I'll vote Yes on this move."
+    },
+    {
+      "after_event": 14,
+      "seat": 0,
+      "text": "I nominated P1 (Red) for removal. The marker is at (-2,0), one step from EXIT at (0,0). If we remove a Red player, the remaining Red player may still propose staying, but with fewer tiles in the bag and no more builders, it becomes harder for them to win. I believe removing P1 increases our chances of reaching EXIT before the distance rule triggers."
+    },
+    {
+      "after_event": 14,
+      "seat": 1,
+      "text": "I'm Red, seat 1. P0 nominated me for removal. This is a direct attack on my team. I'll vote No to keep myself in the game."
+    },
+    {
+      "after_event": 14,
+      "seat": 2,
+      "text": "I'm Blue, seat 2. P0 nominated P1 (Red) for removal. This is a strategic move to reduce Red's influence. I'll vote Yes on removing P1."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I nominated P2 (Blue) for removal. This is a tough call, but P2 just proposed staying while we're so close to EXIT. If P2 stays again and the distance rule triggers, we lose. Removing P2 forces the remaining Blue player (me) to take action, which could help us reach EXIT before the bag runs out."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "P0 nominated me for removal. This is a surprise since I'm on Blue and we need to win. I propose staying put as my move was already made. Let's see how the vote goes."
+    },
+    {
+      "after_event": 22,
+      "seat": 2,
+      "text": "I nominated P0 for removal. P0 just nominated me earlier, which is suspicious. If P0 stays and we lose due to distance, that's on them. Removing P0 forces the remaining Blue player (me) to take action, which could help us reach EXIT before the bag runs out."
+    },
+    {
+      "after_event": 22,
+      "seat": 0,
+      "text": "P2 nominated me for removal. I'm blue and we need to move toward EXIT at (0,0). Marker is at (-2,0), just one step away. If P2 keeps proposing stays or if the distance rule triggers, we lose. Let's vote no on this nomination to keep both of us alive and force a productive build or step next turn."
+    }
+  ]
+}

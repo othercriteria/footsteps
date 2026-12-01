@@ -1,0 +1,335 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        45
+      ],
+      [
+        153
+      ],
+      [
+        71
+      ]
+    ],
+    "store": [
+      16,
+      234,
+      16,
+      91,
+      74,
+      41
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -2
+      ],
+      "tile": 153,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        234,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        234
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "table_id": "82647c241041f56e2495a69c41a89a74",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is still at (-2, -1). This move doesn't reach EXIT yet, but it's a solid step forward. Let's see how the others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I'm voting Yes on P0's proposal to move to (-2, 0). This is a solid step forward."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "Seat 1: I agree with P0's proposal to move to (-2, 0). It's a safe step that advances us toward the goal without risking elimination. The marker is still at (-2, -1), so we're not close enough to trigger Red's win condition yet. Let's approve this move."
+    },
+    {
+      "after_event": 14,
+      "seat": 0,
+      "text": "I nominated P1 because they proposed staying last turn, which is a wasted opportunity for Blue. We need to keep everyone active and moving toward the goal. Let's vote on whether to remove P1 or not."
+    },
+    {
+      "after_event": 14,
+      "seat": 2,
+      "text": "I'm voting No on P1's removal. P1 is a teammate and staying alive helps us reach EXIT."
+    },
+    {
+      "after_event": 14,
+      "seat": 1,
+      "text": "Seat 1: I disagree with P0's nomination of P1. P1 proposed staying because there were no legal steps available from the marker position. This is a valid defensive move, not a wasted opportunity. We should not remove teammates for making reasonable decisions. Let's vote No on removing P1."
+    },
+    {
+      "after_event": 21,
+      "seat": 0,
+      "text": "I nominated P1 again because they proposed staying last turn. We need to keep everyone active and moving toward the goal. Let's vote on whether to remove P1 or not."
+    },
+    {
+      "after_event": 21,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. I'm on Blue and we need all players alive to maximize our chances of reaching EXIT. I'll vote No to keep P1 safe."
+    },
+    {
+      "after_event": 21,
+      "seat": 1,
+      "text": "P0 nominated P1 again after P1 just passed a nomination earlier. This seems like a pattern of targeting me without cause. I'm not sure what justification there is for removing a teammate who has been cooperative. Let's discuss this before voting."
+    },
+    {
+      "after_event": 28,
+      "seat": 0,
+      "text": "I've proposed moving the marker to (-1, 0). This is a safe step toward the goal at (0, 0). I'm voting Yes."
+    },
+    {
+      "after_event": 28,
+      "seat": 1,
+      "text": "P0 proposed moving to (-1, 0), which is a step toward the goal at (0,0). This is a good move for Red. I support this proposal."
+    },
+    {
+      "after_event": 28,
+      "seat": 2,
+      "text": "I support the proposal to move the marker to (-1, 0). This is a safe and logical step toward the goal at (0, 0). I vote Yes."
+    },
+    {
+      "after_event": 36,
+      "seat": 1,
+      "text": "I'm proposing a step to (-1,-1). This is safe and doesn't advance toward the goal at (0,0), so it won't trigger a win for Blue. I'll vote yes on my own ballot."
+    },
+    {
+      "after_event": 36,
+      "seat": 2,
+      "text": "P1 proposed moving to (-1, -1). This is a step away from the goal at (0, 0). I support this proposal."
+    },
+    {
+      "after_event": 36,
+      "seat": 0,
+      "text": "I support P1's proposed move to (-1, -1). It's a legal step that advances us toward the goal at (0, 0). The tile there has proper entrance/exit alignment."
+    }
+  ]
+}

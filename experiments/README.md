@@ -118,3 +118,5 @@ The [dead-end ballot study](dead-end-ballot/README.md) compares a seat’s indep
 The [fresh social tables](social-scout/README.md) follow two 9B deals and a matched 27B game, with referee continuations for a misoriented opening and a Blue listener’s pivotal rejection.
 
 The [pivotal ballot study](pivotal-ballot/README.md) follows a Blue voter from public commitment to private submission, with separate comparisons for thinking time, draft recovery and quoted table talk.
+
+The [placement outlet study](placement-outlets/README.md) compares parking an impassable tile with permanently blocking a useful square. It tests both teams, a forced bridge and a budget for thinking about irreversible builds.
