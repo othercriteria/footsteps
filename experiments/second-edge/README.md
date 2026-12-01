@@ -29,6 +29,12 @@ Integer offsets added 262 tokens to the first request on 19302 and 215 on 19819 
 
 The four matched reads answer what happens if the model definitely sees the extra fields with thinking time still available. Blue committed the original losing rotation with either display. Ordinary Red also committed 91, closing the route. With the onward fields, Red instead chose 234 in its held orientation at the same square. That tile admitted the marker from the west and connected to EXIT in the east. The subsequent win is an actual cooperative continuation, and the final movement ballot would still matter in a social game. The added information did not rescue Blue and cost Red this comparison. We retained compass ports and the ordinary preview in the live player. [Matched reads](after-preview.jsonl) · [Replayed continuation after Red built the bridge](red-bridge.json)
 
+## Fresh table
+
+Red won deal 19303 on turn six. All 42 decisions arrived in time, with 12 public remarks in 6m09s. T3/18 is the revealing build. Blue P2's own private summary identified the marker at (−2, 0), EXIT at (0, 0), and face 91's north and south exits. P2 previewed and placed 91 at (−1, 0) in rotation zero. The table unanimously stepped onto it. No built neighbor was reachable from there. At that moment a later build might still have opened a detour. At T4/27 Red built face 74 at (−1, −1), after which no timely landing remained. [Full game](social-19303/record.json) · [Inference receipts](social-19303/decision-thinking.jsonl)
+
+Changing only the rotation at T3/18 to three connected the marker through 91 directly to EXIT. A legal continuation on the actual deal reaches EXIT on turn five. An earlier Blue builder had also passed up a completed route with 71. The fresh table reproduced the original error on another deal. This time the seat had itself recorded the correct compass directions before committing. That weighs against treating notation alone as the cause. [Replayed alternative from T3/18](fresh-turn-three.json)
+
 ## Reproduce
 
 Use the locked development shell and Ollama on localhost with `qwen3.5:9b-q8_0`. Use new paths for each inference run. The placement command writes receipts with a SHA-256 digest of each thinking trace alongside public choices. Its separate owner directory contains the private viewer for each decision. The offline report replays all submitted placements and checks the recorded geometry and available Blue witnesses.
