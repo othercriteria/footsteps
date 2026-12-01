@@ -1,8 +1,9 @@
 import unittest
 from collections import Counter
+from copy import deepcopy
 
 from experiments.rating_pilot import SEEDS, triplet
-from experiments.rating_report import SHARED, effects, predict
+from experiments.rating_report import SHARED, effects, predict, score
 
 
 class RatingPilot(unittest.TestCase):
@@ -12,7 +13,7 @@ class RatingPilot(unittest.TestCase):
             setup, arms = triplet(seed)
             seats = dict(arms)
             self.assertIsNone(seats["anchor"])
-            self.assertEqual(set(arms), set(triplet(seed)[1]))
+            self.assertEqual(arms, triplet(seed)[1])
             self.assertEqual(setup["roles"][seats["red"]], "red")
             self.assertEqual(setup["roles"][seats["blue"]], "blue")
             layouts.add((seats["red"], seats["blue"]))
@@ -41,3 +42,25 @@ class RatingPilot(unittest.TestCase):
             else:
                 self.assertGreater(blue, anchor)
                 self.assertLess(red, anchor)
+
+    def test_throwing_on_either_team_costs_one_paired_win(self):
+        deals = {
+            seed: {
+                "anchor": {"winner": "blue" if i % 2 else "red"},
+                "blue": {"winner": "blue"},
+                "red": {"winner": "red"},
+            }
+            for i, seed in enumerate(SEEDS)
+        }
+        reference = score(deals)["flips"]
+        for role, opponent in (("blue", "red"), ("red", "blue")):
+            for seed in SEEDS:
+                with self.subTest(seed=seed, role=role):
+                    changed = deepcopy(deals)
+                    changed[seed][role]["winner"] = opponent
+                    after = score(changed)["flips"]
+                    self.assertEqual(after[opponent], reference[opponent])
+                    self.assertEqual(
+                        after[role]["favorable"] - after[role]["unfavorable"],
+                        reference[role]["favorable"] - reference[role]["unfavorable"] - 1,
+                    )

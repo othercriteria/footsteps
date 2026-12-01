@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from copy import deepcopy
 from itertools import product, zip_longest
 from math import comb, exp, log
 from pathlib import Path
@@ -22,18 +23,27 @@ def game_row(path, setup, focal):
         raise ValueError(f"{path}: initial setup differs from schedule")
     game = starting_game(record)
     ballots = []
+    pivotal = []
     missed = decisions = 0
     for revision, event in enumerate(record["events"]):
         kind = event["kind"]
+        alternate = None
         if kind in ("move_vote", "eliminate_vote"):
             decisions += len(game.alive)
             missed += event["votes"].count(None)
             if kind == "move_vote" and focal in game.alive:
                 ballots.append(revision)
+                votes = event["votes"].copy()
+                index = game.alive.index(focal)
+                votes[index] = not bool(votes[index])
+                alternate = deepcopy(game)
+                alternate.apply(event | {"votes": votes})
         elif kind not in ("draw", "final_attempt"):
             decisions += 1
             missed += bool(event.get("timeout"))
         game.apply(event)
+        if alternate is not None and alternate.marker != game.marker:
+            pivotal.append(revision)
     if not game.winner:
         raise ValueError(f"{path}: unfinished game")
     timing = json.loads((path / "timing.json").read_text())
@@ -62,6 +72,8 @@ def game_row(path, setup, focal):
         "opportunities": len(ballots),
         "opportunities_before_route_proof": len(live_ballots),
         "first_thinking_revision": min((r["revision"] for r in calls), default=None),
+        "pivotal_ballots": len(pivotal),
+        "pivotal_before_route_proof": len(set(pivotal).intersection(live_ballots)),
         "ballots_with_thinking": len({r["revision"] for r in calls}),
         "thinking_tokens": sum(r["tokens"] for r in calls),
         "decisions": decisions,
