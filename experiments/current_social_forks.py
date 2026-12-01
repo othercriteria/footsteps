@@ -19,9 +19,9 @@ ROOT = Path(__file__).parent / "current-social"
 CASES = (("short-base", 18101, 11, "propose"), ("four-abliterated-guest", 18102, 10, "place"))
 
 
-def prepare(record, seed, revision, stage, *, seat=1):
+def replay_seat(record, seed, revision, stage, seat, peer_type=FixtureSeat):
     table = Table(record["setup"], Random(f"draw/{seed}"), 100, 35, rules=record["rules"])
-    peer = FixtureSeat(table, seat)
+    peer = peer_type(table, seat)
     for i in range(len(table.game.roles)):
         table.join(i, 0)
     assert table.record["events"] == record["events"][:1]
@@ -36,6 +36,11 @@ def prepare(record, seed, revision, stage, *, seat=1):
         table.revision == revision and table.game.stage == stage and table.game.actor == peer.seat
     )
     table.open_decision(0)
+    return peer
+
+
+def prepare(record, seed, revision, stage, *, seat=1):
+    peer = replay_seat(record, seed, revision, stage, seat)
     return Session(
         peer, sleep=peer.expire, inspect_rotations=True, movement_context=True, context=16384
     )

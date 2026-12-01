@@ -46,7 +46,18 @@ def run(seed, model, root, private, exchange):
     play_social(seed, setup, model, root, private, guest)
 
 
-def play_social(seed, setup, model, root, private, guest=None, *, allowance=384):
+def play_social(
+    seed,
+    setup,
+    model,
+    root,
+    private,
+    guest=None,
+    *,
+    allowance=384,
+    placement_allowance=0,
+    placement_when="always",
+):
     table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
     play(
         root,
@@ -57,9 +68,19 @@ def play_social(seed, setup, model, root, private, guest=None, *, allowance=384)
         35,
         table=table,
         guest=guest,
-        session_class=partial(BallotSession, allowance=allowance, private=private),
+        session_class=partial(
+            BallotSession,
+            allowance=allowance,
+            placement_allowance=placement_allowance,
+            placement_when=placement_when,
+            private=private,
+        ),
     )
-    share_usage(root, private)
+    share_usage(
+        root,
+        private,
+        "decision-thinking.jsonl" if placement_allowance else "movement-thinking.jsonl",
+    )
 
 
 if __name__ == "__main__":

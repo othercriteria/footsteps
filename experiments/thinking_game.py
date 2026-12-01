@@ -12,11 +12,16 @@ from experiments.open_tables import DEALS
 from experiments.persistent_table import play
 from footsteps.decision_notes import open_private
 from footsteps.game import with_exit_origin
-from footsteps.session import Session
+from footsteps.session import Session, marker_openings
 from footsteps.table import Table, paper_setup
 
 
 def attach_result(note, row):
+    if note["stage"] == "place":
+        if row and row["tool"] == "place_tile" and row["result"].get("accepted"):
+            a = row["arguments"]
+            note["label"] += f" · placed {a['piece']} at ({a['x']}, {a['y']})"
+        return note
     if note["stage"] == "nominate":
         action = row["tool"] if row and row["result"].get("accepted") else None
         if action == "nominate":
@@ -37,8 +42,46 @@ def attach_result(note, row):
     return note
 
 
+def wall_and_openings(snapshot):
+    """A held impassable piece and the marker's remaining exits into unbuilt squares."""
+    if snapshot["state"]["stage"] != "place" or not snapshot["choices"]:
+        return None
+    walls = [handle for handle, (face, _) in snapshot["pieces"].items() if face & 15 == 0]
+    if walls and (openings := marker_openings(snapshot["state"])):
+        return walls, openings
+    return None
+
+
+def saw_blocked_build(row):
+    if row is None:
+        return False
+    result = row["result"]
+    if row.get("tool") == "preview_placement" or result.get("submitted") is False:
+        return "marker_exit_permanently_blocked_at" in result
+    if row.get("tool") == "inspect_rotations_at" and "orientations" in result:
+        rows = result["orientations"]
+        # An enterable alternative implies the marker has an outgoing edge to this square.
+        return not rows[result["held_rotation"]]["can_step_here"] and any(
+            r["can_step_here"] for r in rows
+        )
+    return False
+
+
 class BallotSession(Session):
-    def __init__(self, peer, *, allowance, private, thinking_tool="vote_move", **kwargs):
+    def __init__(
+        self,
+        peer,
+        *,
+        allowance,
+        private,
+        thinking_tool="vote_move",
+        placement_allowance=0,
+        placement_when="always",
+        **kwargs,
+    ):
+        self.blocked_build_revision = None
+        self.placement_allowance = placement_allowance
+        self.placement_when = placement_when
         self.thinking_tool = thinking_tool
         self.allowance = allowance
         registration = peer.call("/ready", {"request_note_id": True})
@@ -56,18 +99,30 @@ class BallotSession(Session):
         returned = None
         actual_limit = None
 
-        def during_vote(port, path, body, timeout):
+        def during_decision(port, path, body, timeout):
             nonlocal returned, actual_limit, note
-            offered_choice = any(t["function"]["name"] == self.thinking_tool for t in body["tools"])
+            offered = {t["function"]["name"] for t in body["tools"]}
+            tool_name = self.thinking_tool
+            allowance = self.allowance
             rev = self.snap["revision"]
+            if tool_name not in offered and "place_tile" in offered:
+                tool_name = "place_tile"
+                allowance = self.placement_allowance
+            if (
+                tool_name == "place_tile"
+                and self.placement_when != "always"
+                and self.blocked_build_revision != rev
+                and not (self.placement_when == "wall-or-read" and wall_and_openings(self.snap))
+            ):
+                allowance = 0
             if rev != self.ballot_revision:
                 self.ballot_revision = rev
                 self.used = 0
                 for assistant in self.previous_thoughts:
                     assistant.pop("thinking", None)
                 self.previous_thoughts.clear()
-            left = self.allowance - self.used
-            if not offered_choice or left <= 0:
+            left = allowance - self.used
+            if tool_name not in offered or left <= 0:
                 return infer(port, path, body, timeout)
             actual_limit = left
             body = body | {"think": True, "options": body["options"] | {"num_predict": left}}
@@ -80,11 +135,12 @@ class BallotSession(Session):
             if isinstance(calls, list) and calls and isinstance(calls[0], dict):
                 function = calls[0].get("function")
                 if isinstance(function, dict):
-                    offered = {t["function"]["name"] for t in body["tools"]}
                     name = function.get("name")
                     tool = name if isinstance(name, str) and name in offered else "unavailable tool"
             stop = reply.get("done_reason")
-            label = "Nomination" if self.thinking_tool == "nominate" else "Movement ballot"
+            label = {"nominate": "Nomination", "place_tile": "Placement"}.get(
+                tool_name, "Movement ballot"
+            )
             note = {
                 "kind": "thinking",
                 "version": 1,
@@ -106,11 +162,13 @@ class BallotSession(Session):
 
         row = None
         try:
-            row = super().step(model, infer=during_vote, **kwargs)
+            row = super().step(model, infer=during_decision, **kwargs)
         finally:
             if note is not None:
                 with self.notes.open("a", encoding="utf8") as sink:
                     print(json.dumps(attach_result(note, row)), file=sink)
+        if saw_blocked_build(row):
+            self.blocked_build_revision = row["revision"]
         if returned is not None:
             row["num_predict"] = actual_limit
             if len(self.messages) >= 2:
@@ -141,8 +199,9 @@ def share_usage(root, private, filename="movement-thinking.jsonl"):
                         "tool",
                     )
                 }
-                if "submitted_vote" in row:
-                    receipt["submitted_vote"] = row["submitted_vote"]
+                for key in ("stage", "submitted_vote"):
+                    if key in row:
+                        receipt[key] = row[key]
                 trace = row["thinking"]
                 receipt["thinking_chars"] = len(trace)
                 receipt["thinking_sha256"] = hashlib.sha256(trace.encode()).hexdigest()
