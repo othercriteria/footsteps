@@ -1,0 +1,40 @@
+{
+  "model": "qwen3.5:9b-q8_0",
+  "nominator": 1,
+  "nominee": 0,
+  "remark": "I nominated P0 because they voted No on a legal move that brings us closer to EXIT. As Blue, I need to win, and blocking progress is against our team's interest. Let's vote on removal now.",
+  "calls": {
+    "0": [
+      {
+        "tool": null,
+        "tokens": 240,
+        "error": true
+      },
+      {
+        "tool": "vote_removal",
+        "tokens": 29,
+        "error": false
+      }
+    ],
+    "2": [
+      {
+        "tool": "vote_removal",
+        "tokens": 87,
+        "error": false
+      }
+    ]
+  },
+  "ballot": {
+    "kind": "eliminate_vote",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  "alive_after_ballot": [
+    1,
+    2
+  ],
+  "next_builder_if_rest_pass": 1
+}

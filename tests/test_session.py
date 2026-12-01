@@ -283,6 +283,11 @@ class PersistentSeat(unittest.TestCase):
             self.assertEqual((state["builder"], state["nominator"]), (0, 1))
             self.assertEqual(state["upcoming_builders"], [1, 2, 3, 0])
             self.assertEqual(state["remaining_nominators"], [1, 2, 3, 0])
+        nominator = Session(ProjectedSeat(table, 1))
+        self.assertEqual(
+            read_tool(nominator, "get_state")["eligible_nominees"], [{"seat": i} for i in (0, 2, 3)]
+        )
+        self.assertNotIn("eligible_nominees", read_tool(blue, "get_state"))
         self.assertNotIn("red_teammates", read_tool(blue, "get_state"))
         self.assertEqual(read_tool(red, "get_state")["red_teammates"], [1])
         table.submit(1, table.revision, {"target": 0}, 0)
