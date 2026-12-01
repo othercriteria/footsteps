@@ -9,6 +9,7 @@ from http.client import HTTPException
 from pathlib import Path
 
 from .action_tools import BALLOT_TOOLS, PREPARATIONS, apply_call, build_tools, function, receipt
+from .board import neighbors
 from .decision_notes import open_private
 from .game import (
     LEGACY_RULES,
@@ -115,6 +116,31 @@ def xy(point):
     return {"x": point[0], "y": point[1]}
 
 
+PLACEMENT_PERMANENCE = (
+    " The placed tile and its orientation are permanent. Building here uses up this square for all "
+    "future builders. A piece with no entrances can never be stepped onto, in any rotation."
+)
+
+
+def marker_openings(state):
+    board = {tuple(p): face for p, face in state["board"]}
+    marker = tuple(state["marker"])
+    return [
+        p for d, p in enumerate(neighbors(marker)) if board[marker] & (16 << d) and p not in board
+    ]
+
+
+def placement_outlets(state, args, result):
+    at = (args["x"], args["y"])
+    openings = marker_openings(state)
+    effects = {"marker_exits_to_empty_squares_after_build": [xy(p) for p in openings if p != at]}
+    if at in openings and not result["can_step_here"]:
+        effects["marker_exit_permanently_blocked_at"] = xy(at)
+    if result["entrances"] == "-":
+        effects["placed_tile_can_never_be_entered"] = True
+    return effects
+
+
 HISTORY = function(
     "history",
     "Page observed events and attributed remarks by stable entry ID. kind may be remark, "
@@ -145,6 +171,7 @@ class Session:
         *,
         sleep=time.sleep,
         inspect_rotations=False,
+        placement_edges=True,
         movement_context=False,
         wait_at_notice=True,
         review_terminal_choices=False,
@@ -157,6 +184,7 @@ class Session:
         self.wait_at_notice = wait_at_notice
         self.review_terminal_choices = review_terminal_choices
         self.reviewed_revision = None
+        self.placement_edges = placement_edges
         self.movement_context = movement_context
         self.sleep = sleep
         self.cursor = 0
@@ -435,7 +463,12 @@ class Session:
                 )
             )
         if self.snap["choices"]:
-            specs.extend(build_tools(self.snap, self.hand_mode))
+            actions = build_tools(self.snap, self.hand_mode)
+            if self.placement_edges:
+                for tool in actions:
+                    if tool["function"]["name"] == "place_tile":
+                        tool["function"]["description"] += PLACEMENT_PERMANENCE
+            specs.extend(actions)
         return specs
 
     def request_tools(self, compact_required):
@@ -552,10 +585,12 @@ class Session:
                 if name in ("preview_placement", "inspect_rotations_at"):
                     result["at"] = xy(result["at"])
                     result["marker"] = xy(result.pop("marker_stays"))
-                    if "legal_steps_after_build" in result:
+                    if name == "preview_placement":
                         result["legal_steps_after_build"] = [
                             xy(p) for p in result["legal_steps_after_build"]
                         ]
+                        if self.placement_edges:
+                            result.update(placement_outlets(self.snap["state"], args, result))
                 return result
             if self.review_terminal_choices and name in ("propose_step", "stay", "vote_move"):
                 review = self.review_movement(revision, choice)
