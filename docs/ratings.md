@@ -38,3 +38,11 @@ Compare held-out probability predictions against a setup-and-layout-only baselin
 ## What to measure alongside wins
 
 Keep frozen, seat-visible tests for recognizing a trap before a ballot, carrying out a legal placement on the next turn, and verifying a public accusation. Vary turn order, rotate faces, include cases where the trap is impossible, and track voluntary tool use independently of forced exposure. Report attempts, successful actions and deadlines. Those measurements can reveal a gap even when two policies win all the same games. The pilot's first deliverable is paired win data on fresh deals. No current game assigns the guest or Qwen a numerical rating.
+
+## Could losing on purpose improve the score?
+
+For a fixed panel, let Blue uplift be the change in Blue win rate when the focal Blue is replaced. Define Red uplift from Red's perspective in exactly the same way. Freeze the anchor, assignments and denominators before any game. Keep an eliminated seat's team result. Replacing one focal win with a loss lowers that role's uplift by exactly one divided by its number of scheduled games. For six games per role, the drop is 1/6 in that role, or 1/12 in an equal-weight overall score. Any fixed blend with positive weight on both roles gives the same incentive. Using the 2:1 deal lottery as the blend gives different magnitudes but still rewards wins on either side.
+
+A plausible bad score is the *gap* between the two role win rates. A specialist at 4/6 Blue and 3/6 Red can raise its Blue-specialist score from 1/6 to 2/6 by throwing a Red win. Report such a contrast only as a description of specialization. Likewise, if copies of one rated identity play on both sides, a loss by one copy can benefit the other. The substitution pilot gives exactly one seat the candidate policy per rated game. Freeze the other seats and keep all-anchor games as controls.
+
+Predictive accuracy answers a different question. A forecaster can accurately predict a loss. Comparing shared, independent and partially pooled role effects by their predictions on held-out deals evaluates the *forecaster*. Players receive team outcomes. The fixed-schedule incentive argument assumes their current game cannot change future opponents, rewards or admission to a tournament. An adaptive ladder would need its own check for sandbagging.
