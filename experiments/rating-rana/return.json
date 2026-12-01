@@ -1,0 +1,30 @@
+[
+  {
+    "policy": "fast",
+    "vote": true,
+    "seconds": 3.103,
+    "first_prompt_and_tools_sha256": "59da436b1d071917ea0cacc778a0d258d7400fd4073fb8822e51fa42764601ea",
+    "calls": [
+      {
+        "tool": "vote_move",
+        "tokens": 27
+      }
+    ]
+  },
+  {
+    "policy": "thinking",
+    "vote": true,
+    "seconds": 36.788,
+    "first_prompt_and_tools_sha256": "59da436b1d071917ea0cacc778a0d258d7400fd4073fb8822e51fa42764601ea",
+    "calls": [
+      {
+        "tool": null,
+        "tokens": 1536
+      },
+      {
+        "tool": "vote_move",
+        "tokens": 27
+      }
+    ]
+  }
+]

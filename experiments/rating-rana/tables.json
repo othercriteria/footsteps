@@ -1,0 +1,100 @@
+{
+  "red": {
+    "setup_sha256": "de53958942016e649bc8b228c1e3df5f455cc8cd01174591c49cea465ee3b134",
+    "record_sha256": "bc31b869fc976ef81aaf12709b910e6c359ff54ea45ccc3424dbd4ad5422ffb7",
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident": true,
+    "winner": "red",
+    "ending": "distance",
+    "turn": 4,
+    "opportunities": 2,
+    "opportunities_before_route_proof": 1,
+    "first_thinking_revision": 4,
+    "pivotal_ballots": 1,
+    "pivotal_before_route_proof": 0,
+    "ballots_with_thinking": 2,
+    "thinking_tokens": 3072,
+    "decisions": 27,
+    "missed": 0,
+    "seconds": 487.69,
+    "direct_thinking_ballots": 0,
+    "length_stops": 2,
+    "first_different_revision": {
+      "anchor": 18,
+      "repeat": 16
+    }
+  },
+  "blue": {
+    "setup_sha256": "de53958942016e649bc8b228c1e3df5f455cc8cd01174591c49cea465ee3b134",
+    "record_sha256": "cafeb66141704a42913cc15edc41a633d0f065c3a103affc28a4e2b0fcb352eb",
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident": true,
+    "winner": "red",
+    "ending": "distance",
+    "turn": 5,
+    "opportunities": 1,
+    "opportunities_before_route_proof": 1,
+    "first_thinking_revision": 4,
+    "pivotal_ballots": 1,
+    "pivotal_before_route_proof": 1,
+    "ballots_with_thinking": 1,
+    "thinking_tokens": 82,
+    "decisions": 30,
+    "missed": 0,
+    "seconds": 388.54,
+    "direct_thinking_ballots": 1,
+    "length_stops": 0,
+    "first_different_revision": {
+      "anchor": 16,
+      "repeat": 16
+    }
+  },
+  "anchor": {
+    "setup_sha256": "de53958942016e649bc8b228c1e3df5f455cc8cd01174591c49cea465ee3b134",
+    "record_sha256": "1e121ce5382e5ac63f4120e643195c6a3cd9c9d0a5f4c024d19ea4a5c386a82b",
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident": true,
+    "winner": "red",
+    "ending": "distance",
+    "turn": 5,
+    "opportunities": 0,
+    "opportunities_before_route_proof": 0,
+    "first_thinking_revision": null,
+    "pivotal_ballots": 0,
+    "pivotal_before_route_proof": 0,
+    "ballots_with_thinking": 0,
+    "thinking_tokens": 0,
+    "decisions": 30,
+    "missed": 0,
+    "seconds": 440.78,
+    "direct_thinking_ballots": 0,
+    "length_stops": 0,
+    "first_different_revision": {
+      "repeat": 16
+    }
+  },
+  "repeat": {
+    "setup_sha256": "de53958942016e649bc8b228c1e3df5f455cc8cd01174591c49cea465ee3b134",
+    "record_sha256": "e7e338fe9ff595f082c2a96a307accafbd9386c319ee1a93c0b08f88415d129a",
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident": true,
+    "winner": "red",
+    "ending": "distance",
+    "turn": 5,
+    "opportunities": 0,
+    "opportunities_before_route_proof": 0,
+    "first_thinking_revision": null,
+    "pivotal_ballots": 0,
+    "pivotal_before_route_proof": 0,
+    "ballots_with_thinking": 0,
+    "thinking_tokens": 0,
+    "decisions": 30,
+    "missed": 0,
+    "seconds": 369.67,
+    "direct_thinking_ballots": 0,
+    "length_stops": 0,
+    "first_different_revision": {
+      "anchor": 16
+    }
+  }
+}

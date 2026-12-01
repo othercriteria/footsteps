@@ -61,9 +61,9 @@ def ballot(model, team):
     }
 
 
-def compare(path):
+def compare(path, partners=PARTNERS):
     with path.open("x") as sink:
-        for partner in PARTNERS:
+        for partner in partners:
             previously_loaded = partner in residents()
             try:
                 for model, team in (
@@ -85,4 +85,8 @@ def compare(path):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
-    compare(cli.parse_args().output)
+    cli.add_argument(
+        "--partner", choices=(*PARTNERS, "qwen3:8b-q8_0", MODELS["base"]), action="append"
+    )
+    args = cli.parse_args()
+    compare(args.output, args.partner or PARTNERS)
