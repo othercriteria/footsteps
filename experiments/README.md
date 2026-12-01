@@ -124,3 +124,5 @@ The [placement outlet study](placement-outlets/README.md) compares parking an im
 The [second-edge comparison](second-edge/README.md) tests whether builders discover a through-route with a two-step placement preview, integer direction offsets, or both.
 
 The [three-seat social ballot study](social-ballots/README.md) follows public declarations, subsequent votes and opportunities for removal on the next two deals.
+
+The [nomination and next-builder study](nomination-order/README.md) checks the pending nominee’s rights, who takes the next turn, and whether Blue acts on the distinction.

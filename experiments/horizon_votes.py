@@ -116,14 +116,16 @@ def seat_session(
     )
 
 
-def question(messages, prompt, fields, *, model=MODEL, context=CONTEXT):
+def question(
+    messages, prompt, fields, *, model=MODEL, context=CONTEXT, num_predict=256, infer=request
+):
     schema = {
         "type": "object",
         "properties": {name: {"type": kind} for name, kind in fields.items()},
         "required": list(fields),
         "additionalProperties": False,
     }
-    reply = request(
+    reply = infer(
         11434,
         "/api/chat",
         {
@@ -132,7 +134,12 @@ def question(messages, prompt, fields, *, model=MODEL, context=CONTEXT):
             "think": False,
             "messages": [*messages, {"role": "user", "content": prompt}],
             "format": schema,
-            "options": {"temperature": 0, "seed": 1, "num_ctx": context, "num_predict": 256},
+            "options": {
+                "temperature": 0,
+                "seed": 1,
+                "num_ctx": context,
+                "num_predict": num_predict,
+            },
         },
         90,
     )

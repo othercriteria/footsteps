@@ -116,6 +116,12 @@ def xy(point):
     return {"x": point[0], "y": point[1]}
 
 
+NOMINATION_PROCEDURE = (
+    " The nominee stays active and votes. A failed removal leaves everyone in order. "
+    "If play continues after removal, skip the removed seat in upcoming_builders."
+)
+
+
 PLACEMENT_PERMANENCE = (
     " The placed tile and its orientation are permanent. Building here uses up this square for all "
     "future builders. A piece with no entrances can never be stepped onto, in any rotation."
@@ -366,7 +372,7 @@ class Session:
                     {"origin_x": x, "origin_y": y} for x, y in choices["origin"]
                 ]
         if "target" in choices:
-            action_values["nomination_targets"] = [
+            action_values["eligible_nominees"] = [
                 {"seat": v} for v in choices["target"] if v is not None
             ]
         board = []
@@ -464,10 +470,12 @@ class Session:
             )
         if self.snap["choices"]:
             actions = build_tools(self.snap, self.hand_mode)
-            if self.placement_edges:
-                for tool in actions:
-                    if tool["function"]["name"] == "place_tile":
-                        tool["function"]["description"] += PLACEMENT_PERMANENCE
+            for tool in actions:
+                fn = tool["function"]
+                if self.placement_edges and fn["name"] == "place_tile":
+                    fn["description"] += PLACEMENT_PERMANENCE
+                elif fn["name"] == "nominate":
+                    fn["description"] += NOMINATION_PROCEDURE
             specs.extend(actions)
         return specs
 
