@@ -8,12 +8,15 @@ from pathlib import Path
 from random import Random
 from time import monotonic
 
+from experiments.current_social import MODELS
 from experiments.current_social_forks import replay_seat
 from experiments.current_social_report import build_options
 from experiments.free_preview import after_stay, cases, eligible_red_floor
 from experiments.long_social import setup_for
 from experiments.offsets import play_out
+from experiments.persistent_runtime import resident_model, warm_model
 from experiments.preview_commit import TARGET, floors, scripted, summarize, timed_step
+from experiments.strength_controls import SMALL
 from footsteps.board import frontier, moves, rotate
 from footsteps.path_query import find_path
 from footsteps.record import new_record, replay, starting_game
@@ -73,7 +76,7 @@ class ReceiptCueSession(Session):
         return result
 
 
-def trial(case, enabled, rotations, show_paths, variant):
+def trial(case, enabled, rotations, show_paths, variant, model=SMALL):
     cue = variant == "cue"
     held_rotation = int(variant == "turned")
     seed, record, rev, seat, role = case
@@ -86,7 +89,7 @@ def trial(case, enabled, rotations, show_paths, variant):
     start = monotonic()
     while peer.table.revision == rev:
         try:
-            row = timed_step(s, start + 100)
+            row = timed_step(s, start + 100, model=model)
         except TimeoutError:
             break
         call = summarize(row)
@@ -95,6 +98,8 @@ def trial(case, enabled, rotations, show_paths, variant):
         calls.append(call)
     event = next(iter(peer.table.record["events"][rev:]), None)
     return {
+        "model": model,
+        "resident": resident_model(model),
         "seed": seed,
         "rev": rev,
         "seat": seat,
@@ -178,7 +183,7 @@ def verify_queries(row, state):
             assert row["path_queries"] and find_path(state, call["arguments"], previews) == result
 
 
-def verify(rows, variant, export=None):
+def verify(rows, variant, export=None, model=SMALL):
     if export:
         export.mkdir(parents=True, exist_ok=True)
     if variant == "ordinary":
@@ -187,6 +192,9 @@ def verify(rows, variant, export=None):
     assert len(rows) == len(trials)
     for row, (case, enabled, rotations, show) in zip(rows, trials, strict=True):
         seed, record, rev, seat, role = case
+        assert row.get("model", SMALL) == model
+        if "resident" in row:
+            assert row["resident"]["context_length"] == 16384
         assert row.get("held_rotation", 0) == int(variant == "turned")
         assert row.get("receipt_cue", False) == (variant == "cue")
         assert (row["seed"], row["role"], row["path_queries"]) == (seed, role, enabled)
@@ -241,6 +249,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     cli.add_argument("--verify", action="store_true")
+    cli.add_argument("--model", choices=[SMALL, MODELS["9b"], MODELS["base"]], default=SMALL)
     choices = cli.add_mutually_exclusive_group()
     cli.set_defaults(variant="ordinary")
     for name, help_text in (
@@ -262,10 +271,12 @@ if __name__ == "__main__":
             [json.loads(line) for line in args.output.read_text().splitlines()],
             args.variant,
             args.export,
+            args.model,
         )
     else:
         with args.output.open("x") as out:
+            warm_model(args.model, 16384)
             for case, enabled, rotations, show in schedule(args.variant):
-                row = trial(case, enabled, rotations, show, args.variant)
+                row = trial(case, enabled, rotations, show, args.variant, args.model)
                 print(json.dumps(row), file=out, flush=True)
                 print(row["seed"], row["role"], enabled, row["geometry"], flush=True)

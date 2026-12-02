@@ -86,7 +86,7 @@ def preview_event(receipt):
     }
 
 
-def timed_step(s, deadline):
+def timed_step(s, deadline, *, model=SMALL):
     peer = s.seat
     left = deadline - monotonic()
     if left <= 0:
@@ -102,7 +102,7 @@ def timed_step(s, deadline):
         peer.now = table_deadline - remaining
         return reply
 
-    return s.step(SMALL, budget=left, infer=infer)
+    return s.step(model, budget=left, infer=infer)
 
 
 def summarize(row):

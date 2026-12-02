@@ -2,6 +2,8 @@
 
 Each seat can ask for one shortest directed path on the occupied floor, or the floor with one immutable placement preview added. The default endpoints are the actual marker and EXIT. Optional endpoints can be any occupied squares on the chosen floor. The answer uses public board geometry plus the acting player’s own preview. The tool cannot rotate, place, move or vote. It has no access to bags or other hands. [Usage](../../docs/seat-tools.md#private-path-queries)
 
+The [larger-checkpoint study](checkpoints.md) repeats these panels with 9B and the base RANA 27B.
+
 ## Results
 
 On eight matched free decisions, **4B made zero path calls**. It made 191 placement-preview attempts in the tool arm and received 181 valid preview IDs. Blue completed a timely bridge on 1/5 floors with the tool and 2/5 on the ordinary interface. Red denied a timely route on 1/3 and 2/3 respectively. The Red tool arm on 762018 reached its 100-second deadline; that decision included 50 compactions. The eight tool decisions used 283 seconds in total, the references 224. The altered tool schema and receipts can change the conversation even when the new function is never used. The primary comparison gives no estimate of the effect of *reading* a path. [Calls and submissions](results.jsonl)
