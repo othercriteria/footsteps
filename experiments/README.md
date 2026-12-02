@@ -132,3 +132,5 @@ The [matched 9B rating pilot](rating-pilot/README.md) substitutes a movement-bal
 The [base RANA 27B comparison](rating-rana/README.md) repeats the fast reference, tests native ballot thinking on one matched deal and checks which local checkpoints can share the GPU with 9B.
 
 The [route evidence study](route-evidence/README.md) compares reminders, physical floor facts and optimistic bounds on the same pivotal ballots, then follows the opening through live 27B play.
+
+The [clean-sheet briefing trial](seat-briefing/README.md) compares private role cards and decision-time floor views with the current seat on matched ballots and full three-player games.
