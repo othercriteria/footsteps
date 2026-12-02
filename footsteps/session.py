@@ -22,6 +22,7 @@ from .game import (
 )
 from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
 from .role_knowledge import NOMINATION_VISIBILITY
+from .route_view import route_evidence
 from .seat_tools import tile
 
 CONTEXT_WINDOWS = (4096, 8192, 16384, 32768)
@@ -166,6 +167,19 @@ HISTORY["function"]["parameters"]["required"] = []
 HISTORY["function"]["parameters"]["properties"]["kind"]["enum"] = list(HISTORY_KINDS)
 
 
+BALLOT_ROUTE_PLAN = (
+    " Compare the route from each possible landing to EXIT in the moves remaining. "
+    "Trace the next steps through permanent entrances and exits, including any tiles still needed. "
+    "Choose the outcome you want for your team."
+)
+INSPECT_ROUTE_BOUNDS = function(
+    "inspect_route_bounds",
+    "Compare routes from the Yes and No landings within the remaining moves, "
+    "assuming all unbuilt squares have open entrances and exits.",
+    {},
+)
+
+
 class UnavailableTool(ValueError):
     """The reply named a function outside the schema sent for that inference."""
 
@@ -179,6 +193,7 @@ class Session:
         inspect_rotations=False,
         placement_edges=True,
         movement_context=False,
+        ballot_routes=None,
         wait_at_notice=True,
         review_terminal_choices=False,
         context=8192,
@@ -191,6 +206,8 @@ class Session:
         self.review_terminal_choices = review_terminal_choices
         self.reviewed_revision = None
         self.placement_edges = placement_edges
+        require(ballot_routes in (None, "floor", "bounds"), "choose floor or bounds")
+        self.ballot_routes = ballot_routes
         self.movement_context = movement_context
         self.sleep = sleep
         self.cursor = 0
@@ -227,6 +244,10 @@ class Session:
             landing = {"legal_steps": [xy(p) for p in s["choices"]["to"] if p is not None]}
         elif state["stage"] == "move_vote":
             landing = {"proposed_landing": xy(state["pending"])}
+            if self.ballot_routes:
+                landing["routes_after_ballot"] = route_evidence(
+                    state, bounds=self.ballot_routes == "bounds"
+                )
         else:
             return {}
         return {
@@ -238,7 +259,10 @@ class Session:
 
     def opportunity(self):
         s = self.snap
-        movement = self.movement() if self.movement_context else {}
+        show_movement = self.movement_context or (
+            self.ballot_routes and s["state"]["stage"] == "move_vote"
+        )
+        movement = self.movement() if show_movement else {}
         return {
             **movement,
             "movement_opportunities_left": movement_opportunities_left(s["state"]),
@@ -474,9 +498,13 @@ class Session:
                 fn = tool["function"]
                 if self.placement_edges and fn["name"] == "place_tile":
                     fn["description"] += PLACEMENT_PERMANENCE
+                elif self.ballot_routes and fn["name"] == "vote_move":
+                    fn["description"] += BALLOT_ROUTE_PLAN
                 elif fn["name"] == "nominate":
                     fn["description"] += NOMINATION_PROCEDURE
             specs.extend(actions)
+        if self.ballot_routes == "bounds" and self.snap["state"]["stage"] == "move_vote":
+            specs.append(INSPECT_ROUTE_BOUNDS)
         return specs
 
     def request_tools(self, compact_required):
@@ -540,6 +568,12 @@ class Session:
         )
         notice_cursor = self.cursor
         self.refresh()
+        if name == "inspect_route_bounds":
+            require(
+                self.snap["revision"] == revision and self.snap["state"]["stage"] == "move_vote",
+                "The movement ballot has changed.",
+            )
+            return route_evidence(self.snap["state"], bounds=True)
         if name == "history":
             page = history_page(self.snap["history"], **args)
             state = self.snap["state"]
@@ -815,6 +849,11 @@ def main():
         help="show the marker and available or proposed landing in movement updates",
     )
     cli.add_argument(
+        "--ballot-routes",
+        choices=("floor", "bounds"),
+        help="show physical connections or optimistic move bounds for both ballot outcomes",
+    )
+    cli.add_argument(
         "--review-terminal-choices",
         action="store_true",
         help="privately confirm an avoidable loss or passing up an immediate win",
@@ -827,6 +866,7 @@ def main():
         seat,
         inspect_rotations=args.inspect_rotations,
         movement_context=args.movement_context,
+        ballot_routes=args.ballot_routes,
         review_terminal_choices=args.review_terminal_choices,
         context=args.context,
     )

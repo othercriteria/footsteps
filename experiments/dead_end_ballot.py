@@ -34,7 +34,10 @@ def position(case):
     if case in CASES:
         source, frame, yes_preserves = CASES[case]
         return read(ROOT / source), frame, yes_preserves, 0
-    seed, frame, destination, yes_preserves = HOLDOUTS[case]
+    return seeded_position(*HOLDOUTS[case])
+
+
+def seeded_position(seed, frame, destination, yes_preserves):
     setup = paper_setup(Random(seed), 3)
     setup.update(goal=[2, 1], hands=[h[:1] for h in setup["hands"]], store=setup["store"][:7])
     record = new_record(with_exit_origin(setup))

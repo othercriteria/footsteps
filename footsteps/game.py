@@ -76,8 +76,9 @@ LEGACY_RULES = "base-1"
 def final_attempt_instruction(state):
     if state.get("rules") == CURRENT_RULES:
         return (
-            " With one tile at the start of a turn, leave it in the bag and skip the build. "
-            "Only a legal step onto EXIT can be proposed. Staying, rejection or a blocked EXIT step wins for Red."
+            " On an ordinary turn, rejection settles the marker on its current tile under the usual distance rule. "
+            "A turn beginning with one tile in the bag is the final attempt: leave it there and skip building. "
+            "During the final attempt the only permitted step is onto EXIT, and Red wins if the marker stays."
         )
     return ""
 
