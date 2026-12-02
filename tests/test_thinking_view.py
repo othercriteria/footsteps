@@ -95,6 +95,58 @@ class ThinkingReplay(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs"):
                 build(receipts, root, root / "views")
 
+    def test_path_probe_keeps_reasoning_across_lookups_and_in_matching_owner_view(self):
+        from experiments.path_queries import THINKING_LIMIT, schedule, trial
+        from footsteps.decision_notes import read_notes
+
+        case, enabled, rotations, show = next(schedule("turned"))
+        _, record, revision, seat, _ = case
+        reasoning = "private path comparison"
+        requests = []
+
+        def answer(port, path, body, timeout):
+            requests.append(body)
+            self.assertTrue(body["think"])
+            self.assertEqual(body["options"]["num_predict"], THINKING_LIMIT)
+            if len(requests) == 1:
+                # The experimenter's supplied previews and paths consume no inference calls.
+                self.assertNotIn(reasoning, json.dumps(body["messages"]))
+                name, args = "get_state", {}
+            else:
+                self.assertEqual(body["messages"][-3]["thinking"], reasoning)
+                orient = next(
+                    m
+                    for m in reversed(body["messages"])
+                    if m.get("tool_calls", [{}])[0].get("function", {}).get("name") == "orient_tile"
+                )
+                piece = orient["tool_calls"][0]["function"]["arguments"]["piece"]
+                name, args = "place_tile", {"piece": piece, "x": -1, "y": 0}
+            return {
+                "message": {
+                    "thinking": reasoning,
+                    "tool_calls": [{"function": {"name": name, "arguments": args}}],
+                },
+                "done_reason": "stop",
+                "eval_count": 20,
+            }
+
+        with (
+            TemporaryDirectory() as folder,
+            patch("experiments.path_queries.request", answer),
+            patch("experiments.path_queries.resident_model", return_value={}),
+        ):
+            row = trial(case, enabled, rotations, show, "turned", private=Path(folder))
+            notes = read_notes([Path(folder) / (row["table_id"] + ".jsonl")])
+        self.assertEqual(len(requests), 2)
+        self.assertNotIn(reasoning, json.dumps(row))
+        self.assertEqual([n["seat"] for n in notes], [seat, seat])
+        played = record | {
+            "events": record["events"][:revision] + [row["event"]],
+            "table_id": row["table_id"],
+        }
+        last = transcript(played, omniscient=True, notes=notes)["frames"][-1]
+        self.assertEqual([n["thinking"] for n in last["thinking_traces"]], [reasoning, reasoning])
+
     def test_live_ballot_shares_allowance_across_reads_and_falls_back_after_cap(self):
         from experiments.ballot_thinking import position
         from experiments.thinking_game import BallotSession

@@ -63,3 +63,5 @@ python -m experiments.path_model_report "$src"
 ```
 
 The second model tag is `footsteps-qwen3.8:27b-rana-layout`. Its records are in [27b](27b/); the smaller checkpoint’s are in [9b](9b/). Use the original study directory itself for the 4B summary.
+
+The [thinking-enabled replication](thinking.md) repeats the four panels with a 1,024-token output cap per authored inference and the same placement clock.
