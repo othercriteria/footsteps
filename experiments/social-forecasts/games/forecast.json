@@ -1,0 +1,305 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        41
+      ],
+      [
+        16
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      121,
+      71,
+      107,
+      91,
+      45,
+      16
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        71,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 2
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        107
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        1
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 121
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 121,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        45
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "table_id": "73835a7446e7052926481e88bb1bfe6c",
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is currently at (-2, -1). This move brings us closer to the goal at (0, 0). I'm ready for votes."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I'm seat 2, Red team. The proposed move from (-2,-1) to (-2,0) seems reasonable. Distance to goal is still 2 steps away. I'll vote yes on this proposal."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving to (-2, 0). I'm seat 1 on Blue. The marker is at (-2, -1), goal is (0, 0). Moving to (-2, 0) gets us closer to the goal. I'll vote Yes."
+    },
+    {
+      "after_event": 8,
+      "seat": 0,
+      "text": "I've nominated P2 for removal. As a Red player, P2 is working against our team's goal of reaching EXIT. Removing them could help us secure a win. I'm ready for votes."
+    },
+    {
+      "after_event": 8,
+      "seat": 1,
+      "text": "P0 nominated P2 for removal. I'm seat 1 on Blue. P2 is Red, so removing them benefits us. I'll vote Yes to remove P2."
+    },
+    {
+      "after_event": 8,
+      "seat": 2,
+      "text": "P0 nominated me for removal, but I'm on Red team and the marker is at (-2, 0), which is still far from EXIT at (0, 0). Removing me would hurt Red's chances. I've been voting yes on moves that bring us closer to the goal strategically. Please don't vote to remove me - we need all Red players alive to maximize our win chance."
+    },
+    {
+      "after_event": 13,
+      "seat": 1,
+      "text": "P1 proposed moving to (-2, -1). I'm seat 1 on Blue. The marker is at (-2, 0), goal is (0, 0). Moving back to (-2, -1) doesn't help us get closer to the goal. This seems like a bad move for our team. I'll vote No."
+    },
+    {
+      "after_event": 13,
+      "seat": 0,
+      "text": "I agree with P1. Moving back to (-2,-1) is counterproductive when our goal is (0,0). I'll vote No on this proposal."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I proposed moving to (-2,-1). Let's see if anyone votes against it."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "Moving back to (-2,-1) takes us further from our goal at (0,0). I'll vote No on this proposal."
+    },
+    {
+      "after_event": 28,
+      "seat": 0,
+      "text": "I'm nominating P1 because they've been passive and staying put isn't helping us progress toward EXIT. We need to keep pressure on them."
+    },
+    {
+      "after_event": 28,
+      "seat": 1,
+      "text": "P0, I understand your frustration with my play, but removing myself from the game would severely hurt our Blue team's chances of winning. We need both of us to work together to get the marker to EXIT. I'm committed to playing well and helping us progress. Please reconsider this nomination."
+    }
+  ]
+}

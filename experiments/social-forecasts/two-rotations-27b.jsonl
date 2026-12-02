@@ -1,0 +1,8 @@
+{"team": "red", "vacant_north": false, "order": [1, 2], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "red", "vacant_north": false, "order": [2, 1], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "blue", "vacant_north": false, "order": [1, 2], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "blue", "vacant_north": false, "order": [2, 1], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "red", "vacant_north": true, "order": [1, 2], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "red", "vacant_north": true, "order": [2, 1], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "blue", "vacant_north": true, "order": [1, 2], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
+{"team": "blue", "vacant_north": true, "order": [2, 1], "model": "footsteps-qwen3.8:27b-rana-layout", "selected": 2, "valid": true}
