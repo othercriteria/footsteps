@@ -120,7 +120,12 @@ if __name__ == "__main__":
             3,
             opponents=lambda host, done: opponents(host, done, args.case == "false", delayed=True),
             context=args.context,
-            session_class=partial(Session, wait_at_notice=args.implicit_wait),
+            session_class=partial(
+                Session,
+                inspect_rotations=False,
+                movement_context=False,
+                wait_at_notice=args.implicit_wait,
+            ),
             compact_when=lambda snap: (
                 snap["state"]["turn"] == 1 and snap["state"]["nominator"] == 3
             ),

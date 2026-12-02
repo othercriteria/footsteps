@@ -9,7 +9,7 @@ from time import monotonic, sleep
 from footsteps.decision_notes import open_private
 from footsteps.ollama import Seat, ServiceError, request
 from footsteps.record import read, replay
-from footsteps.session import Session
+from footsteps.session import DEFAULT_CONTEXT, Session
 from footsteps.table_server import TableServer
 
 
@@ -23,7 +23,7 @@ def play_table(
     opponents=None,
     compact_when=None,
     session_class=Session,
-    context=8192,
+    context=DEFAULT_CONTEXT,
 ):
     """Play and record one authenticated persistent seat under a real referee clock."""
     with (
@@ -91,7 +91,7 @@ def warm_model(model, context):
 
 
 @contextmanager
-def live_table(root, table, model, *, context=8192):
+def live_table(root, table, model, *, context=DEFAULT_CONTEXT):
     root.mkdir(exist_ok=False)
     warm_model(model, context)
     with TableServer(table, root / "game.json") as host:

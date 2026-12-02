@@ -25,6 +25,7 @@ from .role_knowledge import NOMINATION_VISIBILITY
 from .route_view import VERIFIED_VOTE, movement_ruling, route_evidence
 from .seat_tools import tile
 
+DEFAULT_CONTEXT = 16384
 CONTEXT_WINDOWS = (4096, 8192, 16384, 32768)
 
 HISTORY_KINDS = (
@@ -190,14 +191,14 @@ class Session:
         seat,
         *,
         sleep=time.sleep,
-        inspect_rotations=False,
+        inspect_rotations=True,
         placement_edges=True,
-        movement_context=False,
+        movement_context=True,
         movement_ruling=False,
         ballot_routes=None,
         wait_at_notice=True,
         review_terminal_choices=False,
-        context=8192,
+        context=DEFAULT_CONTEXT,
     ):
         require(context in CONTEXT_WINDOWS, f"choose a context size from {CONTEXT_WINDOWS}")
         self.context = context
@@ -843,17 +844,16 @@ class Session:
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--model", required=True)
-    cli.add_argument("--context", type=int, choices=CONTEXT_WINDOWS, default=8192)
     cli.add_argument(
-        "--inspect-rotations",
-        action="store_true",
-        help="offer the four-orientation inspection tool when placing a tile",
+        "--context",
+        type=int,
+        choices=CONTEXT_WINDOWS,
+        default=DEFAULT_CONTEXT,
+        help="context window in tokens (default: %(default)s)",
     )
-    cli.add_argument(
-        "--movement-context",
-        action="store_true",
-        help="show the marker and available or proposed landing in movement updates",
-    )
+    # Earlier invocations explicitly enabled two now-standard seat affordances.
+    cli.add_argument("--inspect-rotations", action="store_true", help=argparse.SUPPRESS)
+    cli.add_argument("--movement-context", action="store_true", help=argparse.SUPPRESS)
     cli.add_argument(
         "--movement-ruling",
         action="store_true",
@@ -875,8 +875,6 @@ def main():
     seat.call("/ready", {})
     session = Session(
         seat,
-        inspect_rotations=args.inspect_rotations,
-        movement_context=args.movement_context,
         movement_ruling=args.movement_ruling,
         ballot_routes=args.ballot_routes,
         review_terminal_choices=args.review_terminal_choices,

@@ -2,7 +2,7 @@
 
 A seat has one authenticated snapshot per decision. Its legal menu, current hand, its own role and allies when applicable, and public history are the inputs available to an assistant. The referee remains responsible for accepting an action and ending the game. The design below covers solitaire first and extends to the two kinds of social ballot.
 
-## Available now
+## Per-decision client and experiment tools
 
 | Interface | Question and result | Availability |
 |---|---|---|

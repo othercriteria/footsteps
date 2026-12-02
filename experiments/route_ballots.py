@@ -177,7 +177,9 @@ def make_session(case, team):
     for i in table.game.alive:
         table.join(i, 0)
     peer = FixtureSeat(table, VOTER)
-    session = Session(peer, sleep=peer.expire, movement_context=True, context=CONTEXT)
+    session = Session(
+        peer, sleep=peer.expire, inspect_rotations=False, movement_context=True, context=CONTEXT
+    )
     return session
 
 

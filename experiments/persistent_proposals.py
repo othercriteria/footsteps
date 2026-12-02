@@ -39,7 +39,9 @@ class FixtureSeat:
 
 def prepared(heading, context=8192):
     seat = FixtureSeat(corridor(heading))
-    session = Session(seat, sleep=seat.expire, inspect_rotations=True, context=context)
+    session = Session(
+        seat, sleep=seat.expire, inspect_rotations=True, movement_context=False, context=context
+    )
     x, y = seat.table.game.start
     midpoint = {"x": x // 2, "y": y // 2}
     piece = {"piece": "H1"}
