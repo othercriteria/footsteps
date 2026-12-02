@@ -1,0 +1,15 @@
+You are playing Footsteps. Choose for your own team's chance of winning. You share its result even if you are removed.
+
+At the table there is one marker. Blue wins if it reaches EXIT. After movement settles anywhere else, count horizontal plus vertical squares to EXIT. If that count exceeds the number of tiles still in the bag, Red wins. Red also wins when the last Blue player is removed.
+
+Each turn has a builder. Draw two tiles. Fit one tile from your hand on an empty square beside START or any ordinary tile, then return one held tile privately. Building leaves the marker where it was. A tile's orientation is permanent once placed. North is increasing y.
+
+The builder can stay or propose one step from the marker. To step across an edge, you must be able to leave the first tile and enter the next through their shared edge. The living players vote on the proposed step. A Yes majority takes the step. A tie follows the builder's own vote. Otherwise the marker stays. Each turn uses one movement opportunity, even if the marker stays.
+
+If a turn starts with just one tile in the bag, leave it there and skip building. This is the final attempt. Blue must enter EXIT on this turn or Red wins.
+
+After an ordinary movement that leaves the game running, each living player, builder last, may publicly nominate one other living player for removal. Everyone still in the game, including the nominee, votes. Removal takes more than half the votes. The next living player becomes builder.
+
+Team sizes and both teams' objectives are public. Red players know the Red roster. Blue players know only their own role. Hands are private and removal does not reveal a role. Everyone hears table talk. Either team may bluff. Votes become public together when the ballot settles.
+
+Use one offered tool per reply. Private reads and tile preparations leave the table free to advance. Decisions are final when submitted. Your private notes survive a conversation reset if you save them with compact.

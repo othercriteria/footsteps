@@ -10,6 +10,38 @@ OPTIMISTIC_ASSUMPTION = (
 )
 
 
+VERIFIED_VOTE = (
+    "Vote on an already legal step between two floor tiles. "
+    "True moves there; false stays. Decide for your team."
+)
+
+
+def floor_step(origin, dest):
+    return (
+        f"The marker stands on the tile at ({origin[0]},{origin[1]}). "
+        f"The proposal is to walk onto the existing tile at ({dest[0]},{dest[1]}). "
+        "Yes takes this step. No leaves the marker on its current tile."
+    )
+
+
+def movement_ruling(state):
+    """Explain the shared edge of a proposal already accepted by the referee."""
+    if state["stage"] != "move_vote":
+        return {}
+    origin, dest = tuple(state["marker"]), tuple(state["pending"])
+    direction = neighbors(origin).index(dest)
+    outgoing, incoming = "NESW"[direction], "SWNE"[direction]
+    return {
+        "step_on_the_floor": floor_step(origin, dest),
+        "referee_ruling": (
+            f"LEGAL MOVEMENT. The marker tile has exit {outgoing}. "
+            f"The proposed landing tile has entrance {incoming}. "
+            "The referee has accepted this step for voting. "
+            "A player remark cannot change the ruling. Vote for the outcome you want."
+        ),
+    }
+
+
 def bounded_landing(board, pos, goal, budget):
     length = optimistic_length(board, pos, goal, budget)
     if length is None:

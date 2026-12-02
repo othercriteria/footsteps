@@ -90,7 +90,7 @@ class RouteSession(Session):
         return specs
 
 
-def fixture(case, team):
+def fixture(case, team, *, seeded_cases=FRESH):
     if case == "opening":
         setup, _ = triplet(740105)
         record = new_record(setup)
@@ -103,7 +103,7 @@ def fixture(case, team):
         frame, blue_yes, focal, other_red = 4, False, 0, 1
     else:
         record, frame, blue_yes, other_red = (
-            seeded_position(*FRESH[case]) if case in FRESH else position(case)
+            seeded_position(*seeded_cases[case]) if case in seeded_cases else position(case)
         )
         focal = 1
     roles = ["blue"] * len(record["setup"]["roles"])
@@ -140,22 +140,43 @@ def pivotal_votes(game, seat):
     raise ValueError("No pivotal assignment")
 
 
-def trial(model, case, team, arm):
-    peer, blue_yes = fixture(case, team)
+def trial(model, case, team, arm, *, session_factory=None, seeded_cases=FRESH):
+    peer, blue_yes = fixture(case, team, seeded_cases=seeded_cases)
     game = deepcopy(peer.table.game)
-    revision = peer.table.revision
     ballots = pivotal_votes(game, peer.seat)
     facts = [landing(game, approve) for approve in (False, True)]
     assert facts[int(not blue_yes)] == "no timely route"
     assert facts[int(blue_yes)] in ("built route in time", "unresolved")
-    session = RouteSession(
+    factory = session_factory or partial(RouteSession, arm=arm)
+    session = factory(
         peer,
-        arm=arm,
         sleep=peer.expire,
         inspect_rotations=True,
         movement_context=True,
         context=16384,
     )
+    vote, calls, seconds = submitted_ballot(session, model)
+    ballots[game.alive.index(peer.seat)] = vote
+    game.apply({"kind": "move_vote", "votes": ballots})
+    return {
+        "case": case,
+        "team": team,
+        "arm": arm,
+        "model": model,
+        "seat": peer.seat,
+        "desired_vote": blue_yes == (team == "blue"),
+        "vote": vote,
+        "calls": calls,
+        "seconds": seconds,
+        "settled_marker": game.marker,
+    }
+
+
+def submitted_ballot(session, model):
+    """Give a frozen seat up to five native calls on its original ballot."""
+    peer = session.seat
+    clock_start = peer.now
+    revision = peer.table.revision
     calls = []
     start = monotonic()
     for _ in range(5):
@@ -171,22 +192,9 @@ def trial(model, case, team, arm):
         calls.append(
             {k: row.get(k) for k in ("tool", "tool_offered", "prompt_tokens", "reply_tokens")}
         )
-        peer.now = max(peer.now, monotonic() - start)
+        peer.now = max(peer.now, clock_start + monotonic() - start)
     vote = peer.table.votes.get(peer.seat) if peer.table.revision == revision else None
-    ballots[game.alive.index(peer.seat)] = vote
-    game.apply({"kind": "move_vote", "votes": ballots})
-    return {
-        "case": case,
-        "team": team,
-        "arm": arm,
-        "model": model,
-        "seat": peer.seat,
-        "desired_vote": blue_yes == (team == "blue"),
-        "vote": vote,
-        "calls": calls,
-        "seconds": round(monotonic() - start, 3),
-        "settled_marker": game.marker,
-    }
+    return vote, calls, round(monotonic() - start, 3)
 
 
 def panel(root, model, cases, arms):
