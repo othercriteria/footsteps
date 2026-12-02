@@ -115,7 +115,7 @@ class PlacementOutlets(unittest.TestCase):
             call("preview_placement", piece="H2", x=-3, y=-2)
             call("place_tile", piece="H2", x=-3, y=-2)
             call("return_tile", piece="H3")
-            call("propose_step", x=-2, y=-2)
+            call("propose_destination", x=-2, y=-2)
             s.seat.now = s.seat.table.opens
             call("vote_move", approve=False)
             self.assertEqual(

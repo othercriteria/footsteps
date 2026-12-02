@@ -53,8 +53,8 @@ class PersistentSeat(unittest.TestCase):
                 name, args = "return_tile", {"piece": "H2"}
             else:
                 self.assertEqual(notice["stage"], "propose")
-                self.assertIn("legal_steps", notice)
-                name, args = "stay", {}
+                self.assertIn("legal_destinations", notice)
+                name, args = "propose_destination", notice["marker"]
             return {"message": {"tool_calls": [{"function": {"name": name, "arguments": args}}]}}
 
         step = Session.step
@@ -80,7 +80,7 @@ class PersistentSeat(unittest.TestCase):
             self.assertIn("Winner: red", output.getvalue())
             self.assertEqual(
                 [json.loads(row)["tool"] for row in trace.read_text().splitlines()],
-                ["return_tile", "stay"],
+                ["return_tile", "propose_destination"],
             )
             self.assertEqual(trace.stat().st_mode & 0o077, 0)
 
@@ -159,7 +159,7 @@ class PersistentSeat(unittest.TestCase):
             for seat in range(4):
                 table.join(seat, 0)
             session = Session(ProjectedSeat(table, 1))
-            fn = {"name": "propose_step", "arguments": {"x": 2, "y": 0}}
+            fn = {"name": "propose_destination", "arguments": {"x": 2, "y": 0}}
             reply = Mock(return_value={"message": {"tool_calls": [{"function": fn}]}})
             session.step("script", infer=reply)
             notice = json.loads(reply.call_args.args[2]["messages"][-1]["content"])
@@ -170,6 +170,35 @@ class PersistentSeat(unittest.TestCase):
                 session.movement_results(),
                 {"if_table_votes_yes": exit_result, "if_table_votes_no": stay_result},
             )
+
+    def test_final_builder_can_submit_either_listed_destination(self):
+        here, exit_square = {"x": -1, "y": 0}, {"x": 0, "y": 0}
+        setup = {
+            "start": [-1, 0],
+            "goal": [0, 0],
+            "roles": ["red", "blue"],
+            "hands": [[0], [0]],
+            "store": [0],
+        }
+        for destination in (here, exit_square):
+            with self.subTest(destination=destination):
+                table = Table(setup, Random(1), discussion=0)
+                for seat in range(2):
+                    table.join(seat, 0)
+                s = Session(ProjectedSeat(table, 0))
+                self.assertEqual(s.state()["legal_destinations"], [here, exit_square])
+                revision = table.revision
+                with self.assertRaisesRegex(ValueError, "legal destination"):
+                    s.execute("propose_destination", {"x": -2, "y": 0}, s.tools(), revision)
+                self.assertEqual(table.revision, revision)
+                s.execute("propose_destination", destination, s.tools(), revision)
+                if destination == here:
+                    self.assertEqual(table.record["events"][-1], {"kind": "propose", "to": None})
+                    self.assertEqual(table.game.winner, "red")
+                else:
+                    self.assertEqual(table.record["events"][-1], {"kind": "propose", "to": [0, 0]})
+                    self.assertEqual(table.game.stage, "move_vote")
+                    self.assertIsNone(table.game.winner)
 
     def test_review_is_private_and_can_be_confirmed_or_revised_before_timeout(self):
         for second_vote in (True, False):
@@ -190,9 +219,9 @@ class PersistentSeat(unittest.TestCase):
 
             rev = table.revision
             before = table.view(0, 0)
-            self.assertFalse(call("propose_step", x=2, y=0)["submitted"])
+            self.assertFalse(call("propose_destination", x=2, y=0)["submitted"])
             self.assertEqual(table.view(0, 0), before)
-            self.assertTrue(call("propose_step", x=2, y=0)["accepted"])
+            self.assertTrue(call("propose_destination", x=2, y=0)["accepted"])
             self.assertEqual(table.revision, rev + 1)
             # The same landing during the ballot is a new decision.
             deadline = table.deadline
@@ -217,10 +246,14 @@ class PersistentSeat(unittest.TestCase):
         for seat in range(4):
             table.join(seat, 0)
         s = Session(ProjectedSeat(table, 1), review_terminal_choices=True)
-        warning = s.execute("propose_step", {"x": 2, "y": 0}, s.tools(), table.revision)
+        warning = s.execute("propose_destination", {"x": 2, "y": 0}, s.tools(), table.revision)
         self.assertEqual(warning["if_stay_or_step_rejected"], "Play continues.")
         self.assertIn("would lose", warning["private_review"])
-        self.assertTrue(s.execute("stay", {}, s.tools(), table.revision)["accepted"])
+        self.assertTrue(
+            s.execute("propose_destination", s.state()["marker"], s.tools(), table.revision)[
+                "accepted"
+            ]
+        )
 
     def test_review_allows_an_unavoidable_final_loss(self):
         table = Table(
@@ -230,7 +263,11 @@ class PersistentSeat(unittest.TestCase):
         table.submit(0, table.revision, {"tile": 0, "rotation": 0, "at": [0, 1]}, 0)
         table.submit(0, table.revision, {"tile": 0}, 0)
         s = Session(ProjectedSeat(table, 0), review_terminal_choices=True)
-        self.assertTrue(s.execute("stay", {}, s.tools(), table.revision)["accepted"])
+        self.assertTrue(
+            s.execute("propose_destination", s.state()["marker"], s.tools(), table.revision)[
+                "accepted"
+            ]
+        )
         self.assertEqual(table.game.winner, "red")
 
     def test_sealed_wait_and_recovery_across_turns(self):
@@ -428,7 +465,7 @@ class PersistentSeat(unittest.TestCase):
         for prefix, names in (
             (1, ["place_tile"]),
             (2, ["return_tile"]),
-            (3, ["propose_step", "stay"]),
+            (3, ["propose_destination"]),
             (4, ["vote_move"]),
             (5, ["nominate", "pass_nomination"]),
             (6, ["vote_removal"]),
@@ -612,7 +649,7 @@ class PersistentSeat(unittest.TestCase):
         session = Session(ProjectedSeat(table, 0))
         notice = session.opportunity()
         self.assertEqual(notice["marker"], {"x": 0, "y": 0})
-        self.assertEqual(notice["legal_steps"], [{"x": 1, "y": 0}])
+        self.assertEqual(notice["legal_destinations"], [notice["marker"], {"x": 1, "y": 0}])
         self.assertEqual(notice["store_count"], 1)
         self.assertEqual(notice["goal"], {"x": 2, "y": 0})
         table.submit(0, table.revision, {"to": [1, 0]}, 0)
@@ -620,7 +657,7 @@ class PersistentSeat(unittest.TestCase):
         self.assertEqual(session.opportunity()["proposed_landing"], {"x": 1, "y": 0})
         self.assertEqual(session.opportunity()["store_count"], 1)
         self.assertEqual(session.opportunity()["marker"], {"x": 0, "y": 0})
-        self.assertNotIn("legal_steps", session.opportunity())
+        self.assertNotIn("legal_destinations", session.opportunity())
         listener = Session(ProjectedSeat(table, 1))
         notice = listener.opportunity()
         self.assertEqual(notice["phase"], "discussion")
@@ -705,7 +742,7 @@ class PersistentSeat(unittest.TestCase):
         wrong = {
             "message": {
                 "tool_calls": [
-                    {"function": {"name": "propose_step", "arguments": {"x": 1, "y": 0}}}
+                    {"function": {"name": "propose_destination", "arguments": {"x": 1, "y": 0}}}
                 ]
             }
         }
@@ -774,8 +811,8 @@ class PersistentSeat(unittest.TestCase):
         self.assertEqual((placed["action"], placed["acted_at_revision"]), ("place_tile", 1))
         self.assertEqual(placed["current"]["stage"], "discard")
         call("return_tile", piece=call("get_state")["held"][0]["piece"])
-        self.assertEqual(call("get_state")["legal_steps"], [square])
-        call("propose_step", **square)
+        self.assertEqual(call("get_state")["legal_destinations"], [state["marker"], square])
+        call("propose_destination", **square)
         for i in range(4):
             t.submit(i, t.revision, {"vote": True}, 0)
         self.assertEqual(call("history", turn=2, voter=0)["entries"], [])

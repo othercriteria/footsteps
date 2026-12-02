@@ -32,6 +32,14 @@ def function(name, description, fields):
     }
 
 
+def xy(point):
+    return {"x": point[0], "y": point[1]}
+
+
+def proposal_destinations(state, choices):
+    return [xy(state["marker"] if p is None else p) for p in choices["to"]]
+
+
 def build_tools(snapshot, mode):
     stage = snapshot["state"]["stage"]
     square = {"x": "integer", "y": "integer"}
@@ -86,9 +94,10 @@ def build_tools(snapshot, mode):
     if stage == "propose":
         return [
             function(
-                "propose_step", "Propose that the marker step to these literal coordinates.", square
+                "propose_destination",
+                "Choose one legal destination (x,y) for the marker. Its current square ends movement now, without a vote. A neighboring square opens a vote on that step.",
+                square,
             ),
-            function("stay", "End movement here without a ballot.", {}),
         ]
     if stage == "nominate":
         return [
@@ -219,13 +228,11 @@ def apply_call(name, args, state, choices, pieces, mode, orient):
                     )
                     choice.update(claims)
     else:
-        if name in ("propose_step", "stay"):
-            dest = [args["x"], args["y"]] if name == "propose_step" else None
-            require(
-                dest is None or tuple(dest) in [tuple(p) for p in choices["to"] if p is not None],
-                f"From {tuple(state['marker'])} the legal step destinations are {[p for p in choices['to'] if p is not None]}. You can also stay.",
-            )
-            choice = {"to": dest}
+        if name == "propose_destination":
+            dest = [args["x"], args["y"]]
+            legal = proposal_destinations(state, choices)
+            require(xy(dest) in legal, f"Choose a legal destination from {legal}.")
+            choice = {"to": None if tuple(dest) == tuple(state["marker"]) else dest}
         elif name in ("pass_nomination", "nominate"):
             target = args.get("seat")
             require(target in choices["target"], "choose another living seat")
@@ -266,6 +273,8 @@ def action_request(snapshot, model, tools, *, guided=False, task=None, cue=False
                 context["required_check"] += (
                     " Also say whether the actual marker currently occupies that origin."
                 )
+    elif state["stage"] == "propose":
+        context["legal_destinations"] = proposal_destinations(state, choices)
     else:
         context["legal_values"] = choices
     if task:

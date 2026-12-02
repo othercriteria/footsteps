@@ -42,8 +42,7 @@ class RepeatAwareSession(ControlSession):
         commits = {
             "place_tile",
             "return_tile",
-            "propose_step",
-            "stay",
+            "propose_destination",
             "vote_move",
             "nominate",
             "pass_nomination",
