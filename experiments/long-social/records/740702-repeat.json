@@ -1,0 +1,252 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        16
+      ],
+      [
+        107
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      188,
+      121,
+      16,
+      44,
+      91
+    ],
+    "start": [
+      -2,
+      -2
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        188,
+        44
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 188,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 107,
+      "rotation": 2
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        0
+      ],
+      "tile": 41,
+      "rotation": 2
+    },
+    {
+      "kind": "discard",
+      "tile": 16,
+      "timeout": true
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -3,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 44,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I propose moving to (-2,-1). This is a safe step that keeps us progressing toward EXIT while maintaining flexibility for future moves."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote yes on moving to (-2, -1)."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I vote yes for P0's move to (-2,-1). This gets us closer to the goal at (0,0) and we still have 4 tiles in the bag."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I propose moving to (-2,0). This is a legal step since the tile at (-2,-1) has an east exit and the new tile needs a west entrance. The marker will be closer to EXIT."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote yes on moving to (-2, 0). This continues our progress toward EXIT at (0,0)."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1's move to (-2,0) is legal and gets us closer to EXIT. I support this move."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "Proposing a move to (-3, 0) to get closer to EXIT. This is my final attempt to secure a win for Red."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "P2's move to (-3,0) is legal: tile at (-2,0) has west exit, and new tile has east entrance. This extends our path toward EXIT. I vote yes."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "P2's move to (-3,0) is legal and moves us further from EXIT, but we need to build a path toward it. I support this move for now."
+    }
+  ]
+}

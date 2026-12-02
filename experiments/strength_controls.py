@@ -56,10 +56,16 @@ def schedule():
             yield seed, arm
 
 
-def run(root, seed, arm):
+def run(root, seed, arm, *, setup=None):
     path = root / f"{seed}-{arm}"
     path.mkdir()
-    table = Table(setup_for(seed), Random(f"draw/{seed}"), 100, 35, early_ballot=True)
+    table = Table(
+        setup_for(seed) if setup is None else setup,
+        Random(f"draw/{seed}"),
+        100,
+        35,
+        early_ballot=True,
+    )
     play(
         path / "table",
         path / "owner",

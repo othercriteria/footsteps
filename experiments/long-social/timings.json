@@ -1,0 +1,185 @@
+{
+  "740701-9b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 70.69,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    },
+    "seat_models": {
+      "0": "qwen3.5:9b-q8_0",
+      "1": "qwen3.5:4b",
+      "2": "qwen3.5:4b"
+    },
+    "resident_by_model": {
+      "qwen3.5:9b-q8_0": {
+        "size": 9537260092,
+        "size_vram": 9537260092,
+        "context_length": 16384,
+        "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a"
+      },
+      "qwen3.5:4b": {
+        "size": 3650124512,
+        "size_vram": 3650124512,
+        "context_length": 16384,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      }
+    }
+  },
+  "740701-4b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 179.0,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "740701-repeat": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 300.16,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "740702-9b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 234.36,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    },
+    "seat_models": {
+      "0": "qwen3.5:9b-q8_0",
+      "1": "qwen3.5:4b",
+      "2": "qwen3.5:4b"
+    },
+    "resident_by_model": {
+      "qwen3.5:9b-q8_0": {
+        "size": 9537260092,
+        "size_vram": 9537260092,
+        "context_length": 16384,
+        "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a"
+      },
+      "qwen3.5:4b": {
+        "size": 3650124512,
+        "size_vram": 3650124512,
+        "context_length": 16384,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      }
+    }
+  },
+  "740702-repeat": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 310.1,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "740702-4b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 101.64,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "740703-repeat": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 33.01,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "740703-9b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 212.8,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    },
+    "seat_models": {
+      "0": "qwen3.5:9b-q8_0",
+      "1": "qwen3.5:4b",
+      "2": "qwen3.5:4b"
+    },
+    "resident_by_model": {
+      "qwen3.5:9b-q8_0": {
+        "size": 9537260092,
+        "size_vram": 9537260092,
+        "context_length": 16384,
+        "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a"
+      },
+      "qwen3.5:4b": {
+        "size": 3650124512,
+        "size_vram": 3650124512,
+        "context_length": 16384,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      }
+    }
+  },
+  "740703-4b": {
+    "model": "qwen3.5:4b",
+    "num_ctx": 16384,
+    "decision_seconds": 100,
+    "discussion_seconds": 35,
+    "early_ballot": true,
+    "play_seconds": 133.6,
+    "resident": {
+      "size": 3650124512,
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  }
+}
