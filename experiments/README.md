@@ -130,3 +130,5 @@ The [nomination and next-builder study](nomination-order/README.md) checks the p
 The [matched 9B rating pilot](rating-pilot/README.md) substitutes a movement-ballot thinker into one Blue or Red seat at a time and tests how much predictive information the two roles share.
 
 The [base RANA 27B comparison](rating-rana/README.md) repeats the fast reference, tests native ballot thinking on one matched deal and checks which local checkpoints can share the GPU with 9B.
+
+The [route evidence study](route-evidence/README.md) compares reminders, physical floor facts and optimistic bounds on the same pivotal ballots, then follows the opening through live 27B play.

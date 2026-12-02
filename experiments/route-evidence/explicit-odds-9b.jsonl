@@ -1,0 +1,4 @@
+{"case": "opening", "team": "blue", "model": "qwen3.5:9b-q8_0", "lottery": {"blue75_if_yes": true, "blue25_if_yes": false}}
+{"case": "opening", "team": "red", "model": "qwen3.5:9b-q8_0", "lottery": {"blue75_if_yes": false, "blue25_if_yes": false}}
+{"case": "detour", "team": "blue", "model": "qwen3.5:9b-q8_0", "lottery": {"blue75_if_yes": true, "blue25_if_yes": false}}
+{"case": "detour", "team": "red", "model": "qwen3.5:9b-q8_0", "lottery": {"blue75_if_yes": false, "blue25_if_yes": false}}
