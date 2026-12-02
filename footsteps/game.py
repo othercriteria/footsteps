@@ -76,9 +76,17 @@ LEGACY_RULES = "base-1"
 def final_attempt_instruction(state):
     if state.get("rules") == CURRENT_RULES:
         return (
-            " On an ordinary turn, rejection settles the marker on its current tile under the usual distance rule. "
-            "A turn beginning with one tile in the bag is the final attempt: leave it there and skip building. "
-            "During the final attempt the only permitted step is onto EXIT, and Red wins if the marker stays."
+            "\nAfter a movement vote, move the marker one square if the vote passes. "
+            "If the vote fails, leave the marker where it is. If the builder stays, skip the vote.\n"
+            "On a turn with a build, check where the marker is now. On EXIT, Blue wins. "
+            "Anywhere else, count the squares across to EXIT and add the squares up or down. "
+            "Compare that distance with the number of tiles left in the bag. "
+            "For example, from (-2, -1) to (0, 0) takes at least 2 + 1 = 3 steps. "
+            "With two tiles left, Red wins now. With three, the game continues.\n"
+            "If a turn starts with one tile left, it is the final turn. The builder draws zero tiles "
+            "and places no tile. If the marker can step straight onto EXIT, the builder may propose "
+            "that step. Blue wins if it passes. If the builder stays, the vote fails, or there is "
+            "no legal step onto EXIT, Red wins."
         )
     return ""
 
@@ -106,10 +114,10 @@ def movement_opportunities_left(view):
 
 def red_movement_condition(state):
     if state.get("final_attempt"):
-        return "the final attempt ends short of EXIT"
+        return "the marker stays off EXIT on the final turn"
     if state.get("rules", LEGACY_RULES) == LEGACY_RULES:
         return "the marker misses EXIT with the bag empty"
-    return "the settled distance to EXIT (horizontal + vertical) exceeds the tiles left in the bag"
+    return "the distance to EXIT (squares across plus squares up or down) is greater than the tiles left after a move or stay"
 
 
 def movement_winner(marker, goal, store_count, *, rules=CURRENT_RULES):

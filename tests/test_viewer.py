@@ -4,13 +4,31 @@ import json
 import unittest
 from pathlib import Path
 
-from footsteps.record import read
+from footsteps.game import CURRENT_RULES
+from footsteps.record import new_record, read
 from footsteps.viewer import export_html, transcript
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/crossing.json"
 
 
 class TranscriptViewer(unittest.TestCase):
+    def test_opening_describes_the_first_turn_under_the_recorded_rules(self):
+        setup = {"start": [-2, -1], "goal": [0, 0], "hands": [[40]], "roles": ["blue"]}
+        for version, size, start, phrases in (
+            (CURRENT_RULES, 2, [-2, -1], ("P0 goes first", "draw two tiles", "stays on START")),
+            (CURRENT_RULES, 1, [-1, 0], ("draws zero tiles", "move the marker onto EXIT")),
+            (CURRENT_RULES, 1, [-2, -1], ("draws zero tiles", "cannot step straight onto EXIT")),
+            ("base-2", 1, [-2, -1], ("draw the last tile", "place one tile")),
+            ("base-1", 1, [-2, -1], ("draw the last tile", "place one tile")),
+        ):
+            with self.subTest(version=version, size=size, start=start):
+                r = new_record(setup | {"store": [87] * size, "start": start}, rules=version)
+                message = transcript(r)["frames"][0]["message"]
+                self.assertIn(f"START at {tuple(start)}", message)
+                self.assertIn("EXIT is at (0, 0)", message)
+                for phrase in phrases:
+                    self.assertIn(phrase, message)
+
     def test_public_prefix_and_ballot(self):
         r = read(EXAMPLE)
         r["events"] = r["events"][:5]
@@ -25,6 +43,11 @@ class TranscriptViewer(unittest.TestCase):
         self.assertEqual(frames[5]["marker"], ("1", "0"))
         self.assertEqual(frames[5]["ballots"], [(0, True), (1, True), (2, None), (3, False)])
         self.assertIsNone(frames[-1]["winner"])
+        self.assertIn("The vote passed. The marker moved to (1, 0)", frames[-1]["message"])
+        r["events"][-1]["votes"] = [False] * 4
+        self.assertIn(
+            "The vote failed. The marker stayed at (0, 0)", transcript(r)["frames"][-1]["message"]
+        )
 
     def test_public_discussion_on_pending_ballot_including_open_prefix(self):
         record = read(EXAMPLE)

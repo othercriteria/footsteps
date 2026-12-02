@@ -133,4 +133,6 @@ The [base RANA 27B comparison](rating-rana/README.md) repeats the fast reference
 
 The [route evidence study](route-evidence/README.md) compares reminders, physical floor facts and optimistic bounds on the same pivotal ballots, then follows the opening through live 27B play.
 
+The [4B reading comparison](plain-setup/README.md) checks what a new reader learns from the opening replay frame and how it applies the movement rules.
+
 The [clean-sheet briefing trial](seat-briefing/README.md) compares private role cards and decision-time floor views with the current seat on matched ballots and full three-player games.

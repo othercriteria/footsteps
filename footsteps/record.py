@@ -68,8 +68,11 @@ def describe(game, event, seat=None):
         timed = " (random choice after timeout)"
     if kind == "final_attempt":
         if game.proposal_steps():
-            return f"Final attempt. {player} leaves the last tile in the bag and may propose EXIT or stay."
-        return "Final attempt. There is no legal step from the marker to EXIT. Red wins."
+            return (
+                f"One tile is left in the bag. {player} skips the draw and build. "
+                f"{player} can stay or propose one step onto EXIT. If the marker stays here, Red wins."
+            )
+        return "One tile is left in the bag. The marker cannot step straight onto EXIT. Red wins."
     if kind == "draw":
         cards = event["tiles"]
         detail = f" {cards}" if seat == game.actor else ""
@@ -90,8 +93,9 @@ def describe(game, event, seat=None):
         return f"{player} returned {card} to the store{timed}."
     if kind == "propose":
         dest = event["to"]
-        choice = "staying" if dest is None else f"moving to {tuple(dest)}"
-        return f"{player} proposed {choice}{timed}."
+        if dest is None:
+            return f"{player} stayed. The marker is at {game.marker}{timed}."
+        return f"{player} proposed moving to {tuple(dest)}{timed}."
     if kind == "nominate":
         who = game.queue[0]
         target = event["target"]
@@ -110,7 +114,7 @@ def distance_ending(game, event):
         and event["kind"] in ("propose", "move_vote")
     ):
         if game.final_attempt:
-            return "The final attempt ended short of EXIT. Red wins."
+            return "The marker stayed off EXIT on the final turn. Red wins."
         return f"Minimum steps to EXIT: {distance(game.marker, game.goal)}. Tiles left in the bag: {len(game.store)}. Red wins."
     return ""
 
@@ -142,7 +146,7 @@ def replay(record, *, lines=None, seat=None):
         )
         if game.rules == CURRENT_RULES:
             lines.append(
-                "Final attempt: leave the last tile in the bag and use the existing EXIT edge."
+                "If a turn starts with one tile in the bag, skip the draw and build. The marker must reach EXIT that turn or Red wins."
             )
         if seat is not None:
             v = game.view(seat)

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .decision_notes import applied_note, notes_for_record
-from .game import final_attempt_instruction, require
+from .game import require
 from .record import describe, distance_ending, replay, starting_game
 
 WEB = Path(__file__).with_name("web")
@@ -61,16 +61,23 @@ def transcript(record, seat=None, *, omniscient=False, notes=()):
         frames.append(frame)
         return frame
 
-    opening = (
-        "The final attempt opens immediately."
-        if game.final_attempt
-        else "The floor is ready for the first draw."
-    )
-    capture(
-        "setup",
-        1,
-        f"The marker starts at {game.start}. {opening}{final_attempt_instruction(setup)}",
-    )
+    opening = f"The marker is on START at {game.start}. EXIT is at {game.goal}."
+    if game.final_attempt:
+        opening += (
+            f" This is the final turn. P{game.actor} draws zero tiles and places no tile. "
+            "The last tile stays in the bag."
+        )
+        if game.proposal_steps():
+            opening += f" P{game.actor} can stay or ask the players to move the marker onto EXIT."
+        else:
+            opening += " The marker cannot step straight onto EXIT."
+    else:
+        draw = "two tiles" if len(game.store) >= 2 else "the last tile"
+        opening += (
+            f" P{game.actor} goes first. They will draw {draw} from the bag and place one tile"
+            " from their hand. The marker stays on START while they build."
+        )
+    capture("setup", 1, opening)
     for revision, event in enumerate(record["events"]):
         attached = [
             applied_note(game, event, row)
@@ -83,7 +90,11 @@ def transcript(record, seat=None, *, omniscient=False, notes=()):
         marker, nominee = game.marker, game.pending
         game.apply(event)
         if kind == "move_vote":
-            message = "Movement approved." if game.marker != marker else "Movement declined."
+            message = (
+                f"The vote passed. The marker moved to {game.marker}."
+                if game.marker != marker
+                else f"The vote failed. The marker stayed at {game.marker}."
+            )
         elif kind == "eliminate_vote":
             message = (
                 f"P{nominee} was eliminated." if nominee not in game.alive else "Nomination failed."

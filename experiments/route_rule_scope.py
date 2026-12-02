@@ -15,6 +15,13 @@ from footsteps.game import CURRENT_RULES, final_attempt_instruction
 from footsteps.session import Session
 from footsteps.table import Table
 
+# Keep the experimental arm fixed as the live seat briefing evolves.
+SCOPED_RULE = (
+    " On an ordinary turn, rejection settles the marker on its current tile under the usual distance rule. "
+    "A turn beginning with one tile in the bag is the final attempt: leave it there and skip building. "
+    "During the final attempt the only permitted step is onto EXIT, and Red wins if the marker stays."
+)
+
 
 def final_request(model):
     table = Table(
@@ -39,10 +46,12 @@ def final_request(model):
 
 def compare(body, case, team, sink):
     scoped = final_attempt_instruction({"rules": CURRENT_RULES})
-    for label, rule in (("ordinary", PANEL_FINAL_RULE), ("scoped", scoped)):
+    for label, rule in (("ordinary", PANEL_FINAL_RULE), ("scoped", SCOPED_RULE)):
         query = deepcopy(body)
         source = query["messages"][0]
-        existing = PANEL_FINAL_RULE if PANEL_FINAL_RULE in source["content"] else scoped
+        existing = next(
+            rule for rule in (PANEL_FINAL_RULE, SCOPED_RULE, scoped) if rule in source["content"]
+        )
         assert source["content"].count(existing) == 1
         source["content"] = source["content"].replace(existing, rule)
 

@@ -50,7 +50,7 @@ class FinalAttempt(unittest.TestCase):
         self.assertEqual(table.record["events"][-1]["votes"], [None, None])
         self.assertEqual(table.game.winner, "red")
         self.assertIsNone(table.floor_turns[-1]["tile_at"])
-        self.assertIn("ended short of EXIT", render(table.record))
+        self.assertIn("stayed off EXIT", render(table.record))
         frames = transcript(table.record)["frames"]
         self.assertEqual([f["store_count"] for f in frames], [1] * 4)
         self.assertNotIn("roles", frames[1])
@@ -70,7 +70,7 @@ class FinalAttempt(unittest.TestCase):
         closed = self.opening((1, 1))
         self.assertEqual(closed.game.winner, "red")
         self.assertEqual(closed.record["events"], [{"kind": "final_attempt"}])
-        self.assertIn("no legal step", render(closed.record))
+        self.assertIn("cannot step straight onto EXIT", render(closed.record))
         for timeout in (False, True):
             table = self.opening((1, 0))
             if timeout:
