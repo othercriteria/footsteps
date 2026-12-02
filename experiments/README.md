@@ -140,3 +140,5 @@ The [clean-sheet briefing trial](seat-briefing/README.md) compares private role 
 The [blind readings, private social forecasts and matched Red placements](social-forecasts/README.md) compare what a spectator could infer, what a player predicts others will do, and whether the builder commits a decisive block.
 
 The [social strength controls](strength-controls/README.md) compare 4B, 9B and a random first builder on two fresh deals, with independent repeats and a replayable Blue recovery.
+
+The [longer Blue-builder block](long-social/README.md) gives P0 two possible builds and compares 9B with independent 4B references on fresh social deals.

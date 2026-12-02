@@ -46,8 +46,9 @@ def prepare(record, seed, revision, stage, *, seat=1):
     )
 
 
-def trial(model, case, seed, revision, stage):
-    session = prepare(read(ROOT / case / "record.json"), seed, revision, stage)
+def trial(model, case, seed, revision, stage, *, record_path=None, seat=1):
+    record = read(ROOT / case / "record.json" if record_path is None else record_path)
+    session = prepare(record, seed, revision, stage, seat=seat)
     table = session.seat.table
     original = deepcopy(table.game)
     calls = []
