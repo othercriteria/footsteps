@@ -1,0 +1,203 @@
+{
+  "summary": "Marker at (-1,-1), dist to EXIT(0,0)=2. Store=0. P0 built tile H3 (face 16, exits N) at (-1,-2). Marker can step E to (0,-1) then E to EXIT. Next builder: P1. Need to keep moving toward (0,0).",
+  "remaining_after": 57,
+  "lead": [
+    {
+      "tool": "history",
+      "arguments": {
+        "limit": 5
+      },
+      "seconds": 67
+    },
+    {
+      "tool": "get_state",
+      "arguments": {},
+      "seconds": 66
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -1,
+        "y": 0
+      },
+      "seconds": 66
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -1,
+        "y": 0
+      },
+      "seconds": 66
+    },
+    {
+      "tool": "inspect_rotations_at",
+      "arguments": {
+        "piece": "H4",
+        "x": -1,
+        "y": 0
+      },
+      "seconds": 65
+    },
+    {
+      "tool": "inspect_rotations_at",
+      "arguments": {
+        "piece": "H5",
+        "x": -1,
+        "y": 0
+      },
+      "seconds": 65
+    },
+    {
+      "tool": "inspect_rotations_at",
+      "arguments": {
+        "piece": "H3",
+        "x": -1,
+        "y": 0
+      },
+      "seconds": 64
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -2,
+        "y": 1
+      },
+      "seconds": 64
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -2,
+        "y": 1
+      },
+      "seconds": 63
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -3,
+        "y": 0
+      },
+      "seconds": 63
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -3,
+        "y": 0
+      },
+      "seconds": 62
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -2,
+        "y": -3
+      },
+      "seconds": 62
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -2,
+        "y": -3
+      },
+      "seconds": 61
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -3,
+        "y": -1
+      },
+      "seconds": 61
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -3,
+        "y": -1
+      },
+      "seconds": 60
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -3,
+        "y": -2
+      },
+      "seconds": 60
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -3,
+        "y": -2
+      },
+      "seconds": 59
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": -1,
+        "y": -2
+      },
+      "seconds": 59
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H5",
+        "x": -1,
+        "y": -2
+      },
+      "seconds": 58
+    },
+    {
+      "tool": "preview_placement",
+      "arguments": {
+        "piece": "H4",
+        "x": 0,
+        "y": -1
+      },
+      "seconds": 57
+    }
+  ],
+  "preview": {
+    "piece": "H4",
+    "face": 121,
+    "rotation": 0,
+    "entrances": "NW",
+    "exits": "NES",
+    "at": {
+      "x": 0,
+      "y": -1
+    },
+    "can_step_here": true,
+    "legal_steps_after_build": [
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "marker": {
+      "x": -1,
+      "y": -1
+    },
+    "marker_exits_to_empty_squares_after_build": []
+  }
+}
