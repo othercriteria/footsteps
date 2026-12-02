@@ -139,7 +139,7 @@ With the revised interface, run the matched listener games, the three independen
 for claim in false true; do run "revised-$claim" "$claim" --implicit-wait; done
 run revised-ordinary ordinary --inspect-rotations --movement-context --implicit-wait
 run ordinary-60 ordinary --decision-seconds 60 --inspect-rotations --movement-context --implicit-wait
-python -m experiments.persistent_table "$out/three" "$out/three-private"
+python -m experiments.persistent_table "$out/three" "$out/three-private" --context 8192
 python -m experiments.persistent_proposals "$out/proposals.jsonl" --model footsteps-qwen3.8:27b-rana-layout
 ```
 

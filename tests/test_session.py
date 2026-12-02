@@ -45,11 +45,15 @@ class PersistentSeat(unittest.TestCase):
             notice = json.loads(body["messages"][-1]["content"])
             self.assertEqual(body["options"]["num_ctx"], 4096)
             if notice["stage"] == "place":
+                self.assertIn(
+                    "inspect_rotations_at", [t["function"]["name"] for t in body["tools"]]
+                )
                 name, args = "place_tile", {"piece": "H1", "x": 0, "y": 1}
             elif notice["stage"] == "discard":
                 name, args = "return_tile", {"piece": "H2"}
             else:
                 self.assertEqual(notice["stage"], "propose")
+                self.assertIn("legal_steps", notice)
                 name, args = "stay", {}
             return {"message": {"tool_calls": [{"function": {"name": name, "arguments": args}}]}}
 
@@ -79,6 +83,30 @@ class PersistentSeat(unittest.TestCase):
                 ["return_tile", "stay"],
             )
             self.assertEqual(trace.stat().st_mode & 0o077, 0)
+
+    def test_cli_defaults_with_and_without_the_former_opt_ins(self):
+        for flags in ([], ["--inspect-rotations", "--movement-context"]):
+            with (
+                self.subTest(flags=flags),
+                patch("sys.argv", ["session", "--model", "mock", *flags]),
+                patch("footsteps.session.getpass", return_value="private link"),
+                patch("footsteps.session.Seat") as seat,
+                patch("footsteps.session.Session", wraps=Session) as session,
+                redirect_stdout(io.StringIO()),
+            ):
+                table = Table(
+                    {"roles": ["blue"], "goal": [2, 0], "hands": [[65]], "store": [65]}, Random(1)
+                )
+                table.join(0, 0)
+                seat.return_value = ProjectedSeat(table, 0)
+                main()
+                session.assert_called_once_with(
+                    seat.return_value,
+                    movement_ruling=False,
+                    ballot_routes=None,
+                    review_terminal_choices=False,
+                    context=16384,
+                )
 
     def test_model_sees_its_actual_payoff_after_compaction_and_keeps_it_private(self):
         from experiments.persistent_runtime import public_call
@@ -543,7 +571,7 @@ class PersistentSeat(unittest.TestCase):
                 self.assertEqual(current["your_private_player_authored_summary"], "I suspect P0.")
             args = {"summary": "I suspect P0."} if name == "compact" else {}
             return {
-                "prompt_eval_count": 6300 if name == "get_role" else 100,
+                "prompt_eval_count": 12500 if name == "get_role" else 100,
                 "message": {"tool_calls": [{"function": {"name": name, "arguments": args}}]},
             }
 
@@ -558,15 +586,16 @@ class PersistentSeat(unittest.TestCase):
         for name in ("get_role", "compact", "get_state"):
             self.assertEqual(session.step("script", infer=answer)["tool"], name)
 
-    def test_rotation_inspection_is_optional_and_leaves_held_piece_unchanged(self):
+    def test_default_rotation_inspection_leaves_held_piece_unchanged(self):
         table = Table(
             {"roles": ["blue"], "goal": [2, 0], "hands": [[65]], "store": [65, 65]}, Random(1)
         )
         table.join(0, 0)
         peer = ProjectedSeat(table, 0)
-        default = Session(peer)
-        self.assertNotIn("inspect_rotations_at", [t["function"]["name"] for t in default.tools()])
-        session = Session(peer, inspect_rotations=True)
+        control = Session(peer, inspect_rotations=False)
+        self.assertNotIn("inspect_rotations_at", [t["function"]["name"] for t in control.tools()])
+        session = Session(peer)
+        self.assertEqual(session.context, 16384)
         before = peer.call("/session")
         answer = session.execute(
             "inspect_rotations_at", {"piece": "H1", "x": 1, "y": 0}, session.tools(), table.revision
@@ -580,7 +609,7 @@ class PersistentSeat(unittest.TestCase):
             table.join(seat, 0)
         for event in CROSSING["events"][1:3]:
             table.submit(0, table.revision, {k: v for k, v in event.items() if k != "kind"}, 0)
-        session = Session(ProjectedSeat(table, 0), movement_context=True)
+        session = Session(ProjectedSeat(table, 0))
         notice = session.opportunity()
         self.assertEqual(notice["marker"], {"x": 0, "y": 0})
         self.assertEqual(notice["legal_steps"], [{"x": 1, "y": 0}])
@@ -592,7 +621,7 @@ class PersistentSeat(unittest.TestCase):
         self.assertEqual(session.opportunity()["store_count"], 1)
         self.assertEqual(session.opportunity()["marker"], {"x": 0, "y": 0})
         self.assertNotIn("legal_steps", session.opportunity())
-        listener = Session(ProjectedSeat(table, 1), movement_context=True)
+        listener = Session(ProjectedSeat(table, 1))
         notice = listener.opportunity()
         self.assertEqual(notice["phase"], "discussion")
         self.assertFalse(notice["owe_action"])

@@ -81,7 +81,10 @@ def trial(root, private, model, p0_yes=True):
         Table(setup, Random(1), seconds=30, discussion=15),
         3,
         opponents=lambda host, done: opponents(host, done, p0_yes),
-        session_class=partial(Session, wait_at_notice=False),
+        context=8192,
+        session_class=partial(
+            Session, inspect_rotations=False, movement_context=False, wait_at_notice=False
+        ),
         compact_when=lambda snap: any(e["kind"] == "eliminate_vote" for e in snap["history"]),
     )
 

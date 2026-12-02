@@ -36,11 +36,9 @@ For the experimental placement interface, add `--placement-check edge-and-marker
 
 For three players, add `--seats 3` to deal two Blue roles and one Red. Add `--early-ballot` to open voting as soon as every living player has finished speaking. Open the private seat links printed in the host terminal. Each player selects **Ready to play**. The last ready seat starts the clock. The default deal uses the four-seat paper kit. Add `--crossing` for the public two-turn example setup, `--seconds 90` for longer decisions, or `--discussion 0` to go straight to voting. Each run needs a fresh output path.
 
-For rotation assistance, an Ollama seat can use `--rotation-aid table` or `--rotation-aid tool`. The latter lets it request one held face by number. Add `--named-rotations` for literal clockwise turn names. [Comparison and tool-use observations](experiments/rotation/README.md)
+To seat a local model, run `python -m footsteps.session --model MODEL` and paste its private link. The player can inspect its held tiles in all four rotations, see which landing is on the ballot, listen to discussion and keep private notes across turns. The default context is 16,384 tokens. [Persistent seat and tools](docs/table.md#persistent-ollama-seat) · [Player defaults and experiment controls](docs/decisions.md#defaults-for-playing-and-studying-model-seats)
 
-To put a local model in one seat, run `python -m footsteps ollama --model qwen2.5:3b` and paste its private link. [Recorded model game](experiments/ollama-crossing.md) · [Mixed-strength self-play and workstation timings](experiments/model-panel/README.md)
-
-For a model that keeps a private conversation across turns, run `python -m footsteps.session --model MODEL`. It can listen, check a revealed ballot, save a private summary and wait for its next opportunity. [Persistent seat and tools](docs/table.md#persistent-ollama-seat)
+The older per-decision client is available with `python -m footsteps ollama --model MODEL`. Its rotation tables, indexed actions and guided play support earlier comparisons. [Per-decision client options](docs/table.md#join-with-ollama)
 
 The host checkpoints the secret referee record. Only the selected seat's view and history go to its browser. Use the exported record for postgame review or a public transcript. [Local seat API and timing](docs/table.md)
 
@@ -83,4 +81,4 @@ Code and technical materials use MIT. The original rulebook, worked game prose a
 
 Model seats can consult board tools and attach optional private explanations to an omniscient replay. [Seat tool catalog and roadmap](docs/seat-tools.md) · [Recording and viewing decision notes](docs/table.md#join-with-ollama)
 
-For a model seat that places tiles by native function call, use `--action-tools direct` or `--action-tools hand`. In hand mode, each physical copy can be turned privately and a placement commits its current orientation. Add `--all-decisions` to exercise native calls beyond construction. The host can capture held-copy turns with `--private-rotations FILE` for an omniscient replay. [Private hand and action protocol](docs/table.md#native-action-calls-and-private-hand-pieces)
+For native placement in the older per-decision client, use `--action-tools direct` or `--action-tools hand`. In hand mode, each physical copy can be turned privately and a placement commits its current orientation. Add `--all-decisions` to exercise native calls beyond construction. The host can capture held-copy turns with `--private-rotations FILE` for an omniscient replay. [Private hand and action protocol](docs/table.md#native-action-calls-and-private-hand-pieces)
