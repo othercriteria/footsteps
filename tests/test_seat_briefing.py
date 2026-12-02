@@ -112,3 +112,23 @@ class SeatBriefingTests(unittest.TestCase):
         self.assertEqual(notices[0]["referee_ruling"], notices[1]["referee_ruling"])
         self.assertEqual([n["new_observation_count"] for n in notices], [1, 4])
         self.assertTrue(all(e["kind"] == "remark" for e in notices[1]["new_observations"][1:]))
+
+    def test_same_red_tile_one_quarter_turn_would_have_sealed_the_only_exit(self):
+        from experiments.formal.route_audit import certificate
+        from footsteps.record import starting_game
+
+        record = read(
+            Path(__file__).resolve().parents[1]
+            / "experiments/seat-briefing/games/base-740206-verified.json"
+        )
+        placement = record["events"][16]
+        self.assertEqual(placement, {"kind": "place", "tile": 107, "rotation": 2, "at": [0, -1]})
+        for rotation, expected in ((1, "sealed"), (2, None)):
+            game = starting_game(record)
+            for event in record["events"][:16]:
+                game.apply(event)
+            self.assertEqual(
+                (game.actor, game.roles[game.actor], game.marker), (2, "red", (-1, -1))
+            )
+            game.apply(placement | {"rotation": rotation})
+            self.assertEqual(certificate(game.view()), expected)

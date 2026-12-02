@@ -1,0 +1,644 @@
+[
+  {
+    "model": "9b",
+    "seed": 740206,
+    "arm": "current",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 41,
+    "missed": 0,
+    "public_remarks": 17,
+    "first_route_certificate": [
+      28,
+      4,
+      "move_vote",
+      3,
+      "no timely landing",
+      2,
+      9
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -2,
+          0
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 13,
+        "turn": 2,
+        "builder": 1,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          false,
+          false,
+          true
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": 21,
+        "turn": 3,
+        "builder": 2,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "no timely route",
+        "votes": [
+          false,
+          true
+        ],
+        "pivotal": [
+          2
+        ]
+      },
+      {
+        "event": 29,
+        "turn": 4,
+        "builder": 0,
+        "to": [
+          -2,
+          0
+        ],
+        "if_yes": "no timely route",
+        "if_no": "red wins",
+        "votes": [
+          true,
+          true
+        ],
+        "pivotal": [
+          0
+        ]
+      },
+      {
+        "event": 36,
+        "turn": 5,
+        "builder": 2,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "red wins",
+        "if_no": "red wins",
+        "votes": [
+          false,
+          false
+        ],
+        "pivotal": [
+          2
+        ]
+      }
+    ],
+    "play_seconds": 290.95,
+    "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "fully_resident_on_gpu": true,
+    "calls": 181,
+    "calls_by_tool": {
+      "(none)": 20,
+      "inspect_rotations_at": 6,
+      "preview_placement": 6,
+      "place_tile": 5,
+      "unavailable_tool": 11,
+      "return_tile": 5,
+      "propose_step": 5,
+      "speak": 17,
+      "vote_move": 12,
+      "wait": 47,
+      "pass_nomination": 7,
+      "get_state": 24,
+      "compact": 7,
+      "nominate": 2,
+      "vote_removal": 5,
+      "history": 2
+    },
+    "failed_calls": 32,
+    "generated_tokens": 11644
+  },
+  {
+    "model": "9b",
+    "seed": 740206,
+    "arm": "rewrite",
+    "winner": "red",
+    "turn": 4,
+    "decisions": 27,
+    "missed": 0,
+    "public_remarks": 6,
+    "first_route_certificate": null,
+    "movement_votes": [
+      {
+        "event": 19,
+        "turn": 3,
+        "builder": 2,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          false,
+          false,
+          false
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 27,
+        "turn": 4,
+        "builder": 0,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "red wins",
+        "votes": [
+          false,
+          false,
+          false
+        ],
+        "pivotal": []
+      }
+    ],
+    "play_seconds": 226.89,
+    "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "fully_resident_on_gpu": true,
+    "calls": 134,
+    "calls_by_tool": {
+      "(none)": 24,
+      "inspect_rotations_at": 5,
+      "place_tile": 4,
+      "return_tile": 4,
+      "stay": 2,
+      "wait": 30,
+      "pass_nomination": 9,
+      "get_state": 25,
+      "compact": 7,
+      "get_role": 3,
+      "history": 5,
+      "speak": 6,
+      "vote_move": 6,
+      "propose_step": 2,
+      "unavailable_tool": 2
+    },
+    "failed_calls": 26,
+    "generated_tokens": 9156
+  },
+  {
+    "model": "9b",
+    "seed": 740206,
+    "arm": "verified",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 33,
+    "missed": 0,
+    "public_remarks": 5,
+    "first_route_certificate": [
+      31,
+      5,
+      "discard",
+      2,
+      "no timely landing",
+      1,
+      5
+    ],
+    "movement_votes": [
+      {
+        "event": 19,
+        "turn": 3,
+        "builder": 2,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 34,
+        "turn": 5,
+        "builder": 1,
+        "to": [
+          -1,
+          -2
+        ],
+        "if_yes": "red wins",
+        "if_no": "red wins",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      }
+    ],
+    "play_seconds": 354.04,
+    "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "fully_resident_on_gpu": true,
+    "calls": 191,
+    "calls_by_tool": {
+      "(none)": 25,
+      "inspect_rotations_at": 4,
+      "place_tile": 5,
+      "return_tile": 5,
+      "propose_step": 4,
+      "stay": 3,
+      "wait": 42,
+      "pass_nomination": 12,
+      "get_state": 42,
+      "history": 15,
+      "unavailable_tool": 4,
+      "speak": 5,
+      "vote_move": 6,
+      "compact": 8,
+      "preview_placement": 8,
+      "get_role": 3
+    },
+    "failed_calls": 39,
+    "generated_tokens": 13266
+  },
+  {
+    "model": "base",
+    "seed": 740105,
+    "arm": "current",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 39,
+    "missed": 1,
+    "public_remarks": 0,
+    "first_route_certificate": [
+      10,
+      2,
+      "discard",
+      5,
+      "directed distance",
+      4,
+      29
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          false,
+          true
+        ],
+        "pivotal": [
+          0,
+          2
+        ]
+      },
+      {
+        "event": 13,
+        "turn": 2,
+        "builder": 1,
+        "to": [
+          -1,
+          0
+        ],
+        "if_yes": "no timely route",
+        "if_no": "no timely route",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 21,
+        "turn": 3,
+        "builder": 2,
+        "to": [
+          -2,
+          0
+        ],
+        "if_yes": "no timely route",
+        "if_no": "no timely route",
+        "votes": [
+          false,
+          true,
+          true
+        ],
+        "pivotal": [
+          1,
+          2
+        ]
+      },
+      {
+        "event": 36,
+        "turn": 5,
+        "builder": 1,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "red wins",
+        "if_no": "red wins",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      }
+    ],
+    "play_seconds": 607.55,
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident_on_gpu": true,
+    "calls": 169,
+    "calls_by_tool": {
+      "preview_placement": 3,
+      "place_tile": 4,
+      "return_tile": 5,
+      "propose_step": 4,
+      "wait": 67,
+      "vote_move": 12,
+      "compact": 8,
+      "get_state": 17,
+      "pass_nomination": 12,
+      "inspect_rotations_at": 31,
+      "orient_tile": 4,
+      "stay": 1,
+      "(none)": 1
+    },
+    "failed_calls": 2,
+    "generated_tokens": 6919
+  },
+  {
+    "model": "base",
+    "seed": 740105,
+    "arm": "rewrite",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 30,
+    "missed": 0,
+    "public_remarks": 0,
+    "first_route_certificate": [
+      17,
+      3,
+      "discard",
+      4,
+      "no timely landing",
+      3,
+      14
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          false,
+          true
+        ],
+        "pivotal": [
+          0,
+          2
+        ]
+      }
+    ],
+    "play_seconds": 379.78,
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident_on_gpu": true,
+    "calls": 110,
+    "calls_by_tool": {
+      "preview_placement": 2,
+      "place_tile": 5,
+      "return_tile": 5,
+      "propose_step": 1,
+      "wait": 52,
+      "vote_move": 3,
+      "compact": 6,
+      "get_state": 8,
+      "pass_nomination": 12,
+      "inspect_rotations_at": 10,
+      "stay": 4,
+      "orient_tile": 1,
+      "history": 1
+    },
+    "failed_calls": 1,
+    "generated_tokens": 3254
+  },
+  {
+    "model": "base",
+    "seed": 740206,
+    "arm": "verified",
+    "winner": "blue",
+    "turn": 5,
+    "decisions": 36,
+    "missed": 0,
+    "public_remarks": 3,
+    "first_route_certificate": null,
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": 27,
+        "turn": 4,
+        "builder": 0,
+        "to": [
+          0,
+          -1
+        ],
+        "if_yes": "built route in time",
+        "if_no": "built route in time",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": 35,
+        "turn": 5,
+        "builder": 1,
+        "to": [
+          0,
+          0
+        ],
+        "if_yes": "blue wins",
+        "if_no": "built route in time",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      }
+    ],
+    "play_seconds": 575.77,
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident_on_gpu": true,
+    "calls": 151,
+    "calls_by_tool": {
+      "preview_placement": 2,
+      "inspect_rotations_at": 14,
+      "orient_tile": 4,
+      "place_tile": 5,
+      "return_tile": 5,
+      "propose_step": 3,
+      "wait": 71,
+      "vote_move": 9,
+      "pass_nomination": 12,
+      "compact": 9,
+      "get_state": 12,
+      "stay": 2,
+      "speak": 3
+    },
+    "failed_calls": 3,
+    "generated_tokens": 4911
+  },
+  {
+    "model": "base",
+    "seed": 740206,
+    "arm": "current",
+    "winner": "red",
+    "turn": 6,
+    "decisions": 36,
+    "missed": 0,
+    "public_remarks": 0,
+    "first_route_certificate": [
+      10,
+      2,
+      "discard",
+      5,
+      "sealed",
+      4,
+      26
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -1,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": 13,
+        "turn": 2,
+        "builder": 1,
+        "to": [
+          0,
+          -1
+        ],
+        "if_yes": "no timely route",
+        "if_no": "no timely route",
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "pivotal": [
+          0,
+          1
+        ]
+      }
+    ],
+    "play_seconds": 451.14,
+    "model_digest": "05ec8ea1b9a869aa5ec15ef650f520fe0a7cfb91eb56b0055f1d0f7849f09ae7",
+    "fully_resident_on_gpu": true,
+    "calls": 135,
+    "calls_by_tool": {
+      "preview_placement": 4,
+      "place_tile": 5,
+      "return_tile": 5,
+      "propose_step": 2,
+      "wait": 62,
+      "vote_move": 6,
+      "compact": 6,
+      "get_state": 14,
+      "pass_nomination": 15,
+      "inspect_rotations_at": 10,
+      "stay": 3,
+      "(none)": 1,
+      "orient_tile": 2
+    },
+    "failed_calls": 2,
+    "generated_tokens": 4129
+  }
+]
