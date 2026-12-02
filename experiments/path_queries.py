@@ -83,12 +83,16 @@ class ReceiptCueSession(Session):
 THINKING_LIMIT = 1024
 
 
-def thinking_step(session, deadline, model, table_id, notes):
+def thinking_limit(variant):
+    return 8192 if variant == "clock-probe" else THINKING_LIMIT
+
+
+def thinking_step(session, deadline, model, table_id, notes, limit):
     reply_message = {}
     metrics = {}
 
     def think(port, path, body, timeout):
-        options = body["options"] | {"num_predict": THINKING_LIMIT}
+        options = body["options"] | {"num_predict": limit}
         reply = request(port, path, body | {"think": True, "options": options}, timeout)
         reply_message.update(reply["message"])
         metrics.update(
@@ -143,7 +147,9 @@ def trial(case, enabled, rotations, show_paths, variant, model=SMALL, private=No
                 if private is None:
                     row = timed_step(s, start + 100, model=model)
                 else:
-                    row = thinking_step(s, start + 100, model, table_id, notes)
+                    row = thinking_step(
+                        s, start + 100, model, table_id, notes, thinking_limit(variant)
+                    )
             except TimeoutError:
                 break
             call = summarize(row)
@@ -155,7 +161,11 @@ def trial(case, enabled, rotations, show_paths, variant, model=SMALL, private=No
     event = next(iter(peer.table.record["events"][rev:]), None)
     return {
         "model": model,
-        **({"table_id": table_id, "thinking_limit": THINKING_LIMIT} if private is not None else {}),
+        **(
+            {"table_id": table_id, "thinking_limit": thinking_limit(variant)}
+            if private is not None
+            else {}
+        ),
         "resident": resident_model(model),
         "seed": seed,
         "rev": rev,
@@ -182,7 +192,10 @@ def schedule(variant):
     new_seed = transfer()[0]
     for index, case in enumerate(panel()):
         seed, _, _, _, role = case
-        if variant == "ordinary":
+        if variant == "clock-probe":
+            if (seed, role) in ((760801, "blue"), (760806, "blue"), (763004, "red")):
+                yield case, True, (), False
+        elif variant == "ordinary":
             for enabled in (True, False) if index % 2 else (False, True):
                 yield case, enabled, (), False
         elif variant == "cue":
@@ -250,7 +263,7 @@ def verify(rows, variant, export=None, model=SMALL, thinking=False):
     for row, (case, enabled, rotations, show) in zip(rows, trials, strict=True):
         seed, record, rev, seat, role = case
         assert row.get("model", SMALL) == model
-        assert row.get("thinking_limit", 0) == (THINKING_LIMIT if thinking else 0)
+        assert row.get("thinking_limit", 0) == (thinking_limit(variant) if thinking else 0)
         if thinking:
             assert row["table_id"]
             assert all(c["thinking_chars"] >= 0 and c["stop"] for c in row["calls"])
@@ -317,6 +330,7 @@ if __name__ == "__main__":
     cli.set_defaults(variant="ordinary")
     for name, help_text in (
         ("turned", "supply both paths and leave the hand in rotation one"),
+        ("clock-probe", "three 27B tool-enabled decisions with an 8192-token cap"),
         ("cue", "include a callable path example in each ordinary preview receipt"),
         ("evidence", "compare two scripted previews with and without path receipts"),
     ):
@@ -327,12 +341,16 @@ if __name__ == "__main__":
         "--export", type=Path, help="with --verify, export the prefix through each submitted build"
     )
     cli.add_argument(
-        "--think", action="store_true", help="enable 1024 generated tokens per authored inference"
+        "--think",
+        action="store_true",
+        help="enable thinking on each authored inference (normally 1024 generated tokens)",
     )
     cli.add_argument(
         "--private", type=Path, help="local directory for per-decision private thinking sidecars"
     )
     args = cli.parse_args()
+    if args.variant == "clock-probe" and (not args.think or args.model != MODELS["base"]):
+        cli.error("--clock-probe requires the base 27B model with --think")
     if bool(args.private) != (args.think and not args.verify):
         cli.error("--private is required only when running with --think")
     if args.private:

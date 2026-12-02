@@ -32,3 +32,11 @@ python -m experiments.path_model_report "$out"
 ```
 
 For a local omniscient viewer, find the exported prefix for the chosen decision and attach `$out/notes/<table_id>.jsonl` with `python -m footsteps view PREFIX --omniscient --notes SIDECAR -o VIEWER.html`. Every fork has its own table ID, even when its board and role match another fork.
+
+The secondary cap check uses the same CLI. Run this after the matched panel with the base 27B model warm, then replay its three decisions offline.
+
+```bash
+model=footsteps-qwen3.8:27b-rana-layout
+python -m experiments.path_queries --think --model "$model" --clock-probe --private "$out/notes" "$out/clock-probe.jsonl"
+python -m experiments.path_queries --verify --think --model "$model" --clock-probe "$out/clock-probe.jsonl"
+```
