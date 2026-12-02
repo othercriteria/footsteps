@@ -142,3 +142,5 @@ The [blind readings, private social forecasts and matched Red placements](social
 The [social strength controls](strength-controls/README.md) compare 4B, 9B and a random first builder on two fresh deals, with independent repeats and a replayable Blue recovery.
 
 The [longer Blue-builder block](long-social/README.md) gives P0 two possible builds and compares 9B with independent 4B references on fresh social deals.
+
+The [preview-to-placement forks](preview-commit/README.md) compare a carried conversation and a fresh one after the same private tile preview on matched late builds.
