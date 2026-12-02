@@ -3,6 +3,7 @@
 import argparse
 import json
 from copy import deepcopy
+from itertools import pairwise, product
 from pathlib import Path
 from random import Random
 from time import monotonic
@@ -13,10 +14,11 @@ from experiments.free_preview import after_stay, cases, eligible_red_floor
 from experiments.long_social import setup_for
 from experiments.offsets import play_out
 from experiments.preview_commit import TARGET, floors, scripted, summarize, timed_step
-from footsteps.board import rotate
+from footsteps.board import frontier, moves, rotate
 from footsteps.path_query import find_path
 from footsteps.record import new_record, replay, starting_game
 from footsteps.session import Session
+from footsteps.solo import reachable
 
 
 def transfer():
@@ -42,7 +44,7 @@ def panel():
             yield seed, {**record, "setup": {**record["setup"], "roles": roles}}, rev, seat, role
 
 
-def show_previews(s, rotations, show_paths):
+def show_previews(s, rotations, show_paths, held_rotation):
     calls = []
 
     def supply(name, **args):
@@ -56,16 +58,30 @@ def show_previews(s, rotations, show_paths):
         preview = supply("preview_placement", piece=piece, x=-1, y=0)
         if show_paths:
             supply("find_path", preview_id=preview["preview_id"])
-    supply("orient_tile", piece=piece, rotation=0)
+    supply("orient_tile", piece=piece, rotation=held_rotation)
     return calls
 
 
-def trial(case, enabled, rotations=(), show_paths=False):
+class ReceiptCueSession(Session):
+    def execute(self, name, args, offered, revision):
+        result = super().execute(name, args, offered, revision)
+        if name == "preview_placement" and "preview_id" in result:
+            result["optional_path_query"] = {
+                "name": "find_path",
+                "arguments": {"preview_id": result["preview_id"]},
+            }
+        return result
+
+
+def trial(case, enabled, rotations, show_paths, variant):
+    cue = variant == "cue"
+    held_rotation = int(variant == "turned")
     seed, record, rev, seat, role = case
     peer = replay_seat(record, seed, rev, "place", seat)
-    s = Session(peer, sleep=peer.expire, context=16384, path_queries=enabled)
+    session_type = ReceiptCueSession if cue else Session
+    s = session_type(peer, sleep=peer.expire, context=16384, path_queries=enabled)
     game = deepcopy(peer.table.game)
-    supplied = show_previews(s, rotations, show_paths) if rotations else []
+    supplied = show_previews(s, rotations, show_paths, held_rotation) if rotations else []
     calls = []
     start = monotonic()
     while peer.table.revision == rev:
@@ -84,6 +100,8 @@ def trial(case, enabled, rotations=(), show_paths=False):
         "seat": seat,
         "role": role,
         "path_queries": enabled,
+        **({"held_rotation": held_rotation} if held_rotation else {}),
+        **({"receipt_cue": True} if cue else {}),
         **(
             {"rotations": list(rotations), "show_paths": show_paths, "supplied": supplied}
             if rotations
@@ -98,20 +116,50 @@ def trial(case, enabled, rotations=(), show_paths=False):
     }
 
 
-def schedule(evidence):
-    if evidence:
-        new_seed = transfer()[0]
-        for case in panel():
-            if case[0] == new_seed:
-                for index, rotations in enumerate(((0, 1), (1, 0))):
-                    for show in (
-                        (True, False) if (index + int(case[4] == "blue")) % 2 else (False, True)
-                    ):
-                        yield case, True, rotations, show
-    else:
-        for index, case in enumerate(panel()):
+def schedule(variant):
+    new_seed = transfer()[0]
+    for index, case in enumerate(panel()):
+        seed, _, _, _, role = case
+        if variant == "ordinary":
             for enabled in (True, False) if index % 2 else (False, True):
                 yield case, enabled, (), False
+        elif variant == "cue":
+            if seed in (760801, 760806, new_seed):
+                yield case, True, (), False
+        elif seed == new_seed:
+            for order, rotations in enumerate(((0, 1), (1, 0))):
+                show_first = (order + int(role == "blue")) % 2
+                options = (True,) if variant == "turned" else (bool(show_first), not show_first)
+                for show in options:
+                    yield case, True, rotations, show
+
+
+def audit_floors():
+    seen = set()
+    total = routes = 0
+    for seed, record, rev, seat, _ in panel():
+        if seed in seen:
+            continue
+        seen.add(seed)
+        g = replay({**record, "events": record["events"][:rev]})
+        state = g.view(seat)
+        for face, rotation, at in product(
+            sorted(set(state["hand"])), range(4), frontier(g.board, g.goal)
+        ):
+            overlay = (at, rotate(face, rotation))
+            floor = {**g.board, at: overlay[1]}
+            receipt = find_path(state, {"preview_id": "test"}, {"test": overlay})
+            reference = next((n for p, n, _ in reachable(floor, g.marker) if p == g.goal), None)
+            assert receipt["steps"] == reference
+            path = [(p["x"], p["y"]) for p in receipt["path"]]
+            if reference is not None:
+                assert path[0] == g.marker and path[-1] == g.goal and len(path) == reference + 1
+                assert all(b in moves(floor, a) for a, b in pairwise(path))
+                routes += 1
+            else:
+                assert path == []
+            total += 1
+    print(f"Verified {total} placements on {len(seen)} floors, including {routes} paths to EXIT.")
 
 
 def verify_queries(row, state):
@@ -130,11 +178,17 @@ def verify_queries(row, state):
             assert row["path_queries"] and find_path(state, call["arguments"], previews) == result
 
 
-def verify(rows, evidence):
-    trials = list(schedule(evidence))
+def verify(rows, variant, export=None):
+    if export:
+        export.mkdir(parents=True, exist_ok=True)
+    if variant == "ordinary":
+        audit_floors()
+    trials = list(schedule(variant))
     assert len(rows) == len(trials)
     for row, (case, enabled, rotations, show) in zip(rows, trials, strict=True):
         seed, record, rev, seat, role = case
+        assert row.get("held_rotation", 0) == int(variant == "turned")
+        assert row.get("receipt_cue", False) == (variant == "cue")
         assert (row["seed"], row["role"], row["path_queries"]) == (seed, role, enabled)
         assert tuple(row.get("rotations", ())) == rotations and row.get("show_paths", False) == show
         prefix = {**record, "events": record["events"][:rev]}
@@ -143,7 +197,17 @@ def verify(rows, evidence):
         verify_queries(row, game.view(seat))
         event = row["event"]
         if event:
-            replay({**prefix, "events": [*prefix["events"], event]})
+            played = {**prefix, "events": [*prefix["events"], event]}
+            replay(played)
+            if export:
+                arm = (
+                    ("paths" if enabled else "ordinary")
+                    if not rotations
+                    else f"order{rotations[0]}-receipts{int(show)}"
+                )
+                (export / f"{variant}-{seed}-{role}-{arm}.json").write_text(
+                    json.dumps(played, indent=2) + "\n"
+                )
         geometry = (
             build_options(game, event)[0]
             if event and not event.get("timeout")
@@ -151,6 +215,8 @@ def verify(rows, evidence):
         )
         assert geometry == row["geometry"]
         if rotations:
+            assert row["supplied"][-1]["tool"] == "orient_tile"
+            assert row["supplied"][-1]["arguments"]["rotation"] == int(variant == "turned")
             paths = [c["result"]["steps"] for c in row["supplied"] if c["tool"] == "find_path"]
             assert paths == ([2 if r == 0 else None for r in rotations] if show else [])
         queries = [
@@ -175,17 +241,31 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     cli.add_argument("--verify", action="store_true")
+    choices = cli.add_mutually_exclusive_group()
+    cli.set_defaults(variant="ordinary")
+    for name, help_text in (
+        ("turned", "supply both paths and leave the hand in rotation one"),
+        ("cue", "include a callable path example in each ordinary preview receipt"),
+        ("evidence", "compare two scripted previews with and without path receipts"),
+    ):
+        choices.add_argument(
+            "--" + name, action="store_const", const=name, dest="variant", help=help_text
+        )
     cli.add_argument(
-        "--evidence",
-        action="store_true",
-        help="compare two scripted previews with and without path receipts",
+        "--export", type=Path, help="with --verify, export the prefix through each submitted build"
     )
     args = cli.parse_args()
+    if args.export and not args.verify:
+        cli.error("--export requires --verify")
     if args.verify:
-        verify([json.loads(line) for line in args.output.read_text().splitlines()], args.evidence)
+        verify(
+            [json.loads(line) for line in args.output.read_text().splitlines()],
+            args.variant,
+            args.export,
+        )
     else:
         with args.output.open("x") as out:
-            for case, enabled, rotations, show in schedule(args.evidence):
-                row = trial(case, enabled, rotations, show)
+            for case, enabled, rotations, show in schedule(args.variant):
+                row = trial(case, enabled, rotations, show, args.variant)
                 print(json.dumps(row), file=out, flush=True)
                 print(row["seed"], row["role"], enabled, row["geometry"], flush=True)
