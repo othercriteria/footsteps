@@ -5,8 +5,9 @@ import json
 from itertools import product, zip_longest
 from pathlib import Path
 
+from experiments.current_social import MODELS
 from experiments.current_social_report import describe
-from experiments.strength_controls import ARMS, SEEDS, setup_for
+from experiments.strength_controls import ARMS, SEEDS, SMALL, setup_for
 from footsteps.board import frontier, rotate
 from footsteps.record import read, starting_game
 from footsteps.solo import reachable
@@ -46,7 +47,8 @@ def score(records):
             if r["setup"] != setup or r["events"][0] != anchor["events"][0]:
                 raise ValueError("setup or opening draw differs within the deal")
             (winner, turn, decisions, misses, remarks, proof), choices = describe(r)
-            ballots = [row for row in choices if len(row) == 8]
+            # describe() labels builds and proposals with a string and ballots with the builder's seat.
+            pivotal = [row[0] for row in choices if isinstance(row[2], int) and 0 in row[7]]
             build = next(row for row in choices if row[2] == "build")
             results.append(
                 {
@@ -58,7 +60,10 @@ def score(records):
                     "decisions": decisions,
                     "misses": misses,
                     "remarks": remarks,
-                    "pivotal_focal_movement_events": [row[0] for row in ballots if 0 in row[7]],
+                    "pivotal_focal_movement_events": pivotal,
+                    "pivotal_before_route_proof": [
+                        i for i in pivotal if proof is None or i - 1 < proof[0]
+                    ],
                     "first_different_event_from_4b": first_difference(anchor, r),
                     "first_no_route_after_events": proof[0] if proof else None,
                     "opening": opening(r) | {"chosen": build[4]},
@@ -67,8 +72,52 @@ def score(records):
     return results
 
 
+def paired_openings(path):
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    small = {r["seed"]: r for r in rows if r["model"] == SMALL}
+    large = {r["seed"]: r for r in rows if r["model"] == MODELS["9b"]}
+    if len(rows) != 16 or len(small) != 8 or small.keys() != large.keys():
+        raise ValueError("expected two checkpoints on each of eight deals")
+    # Exact distribution of successes for one independent uniform placement per deal.
+    distribution = [1.0]
+    for seed, a in small.items():
+        b = large[seed]
+        for key in ("start", "hand", "with_built_route", "legal_placements"):
+            if a[key] != b[key]:
+                raise ValueError("the checkpoints received different opening positions")
+        p = a["with_built_route"] / a["legal_placements"]
+        updated = [0.0] * (len(distribution) + 1)
+        for k, probability in enumerate(distribution):
+            updated[k] += (1 - p) * probability
+            updated[k + 1] += p * probability
+        distribution = updated
+    scores = {
+        model: sum(r["built_route"] for r in group.values())
+        for model, group in ((SMALL, small), (MODELS["9b"], large))
+    }
+    return {
+        "scores": scores,
+        "uniform_expected": sum(k * prob for k, prob in enumerate(distribution)),
+        "uniform_probability_of_at_least_observed": {
+            model: sum(distribution[n:]) for model, n in scores.items()
+        },
+        "only_4b": [
+            seed for seed in small if small[seed]["built_route"] and not large[seed]["built_route"]
+        ],
+        "only_9b": [
+            seed for seed in small if large[seed]["built_route"] and not small[seed]["built_route"]
+        ],
+    }
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("records", type=Path)
+    cli.add_argument(
+        "--openings", type=Path, help="also score a completed eight-deal free-build panel"
+    )
     args = cli.parse_args()
-    print(json.dumps(score(args.records), indent=2))
+    result = {"games": score(args.records)}
+    if args.openings:
+        result["openings"] = paired_openings(args.openings)
+    print(json.dumps(result, indent=2))

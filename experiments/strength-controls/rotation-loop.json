@@ -1,0 +1,148 @@
+{
+  "seed": 740302,
+  "arm": "repeat",
+  "seat": 2,
+  "revision": 17,
+  "calls": 140,
+  "tools": {
+    "get_state": 6,
+    "compact": 7,
+    "history": 1,
+    "preview_placement": 17,
+    "inspect_rotations_at": 108,
+    "no tool": 1
+  },
+  "lookups": [
+    {
+      "piece": "H2",
+      "x": 0,
+      "y": -1,
+      "times": 10
+    },
+    {
+      "piece": "H1",
+      "x": 0,
+      "y": -1,
+      "times": 10
+    },
+    {
+      "piece": "H3",
+      "x": 0,
+      "y": -1,
+      "times": 9
+    },
+    {
+      "piece": "H1",
+      "x": -2,
+      "y": 0,
+      "times": 8
+    },
+    {
+      "piece": "H3",
+      "x": -2,
+      "y": 0,
+      "times": 7
+    },
+    {
+      "piece": "H1",
+      "x": -3,
+      "y": -1,
+      "times": 6
+    },
+    {
+      "piece": "H1",
+      "x": -1,
+      "y": -2,
+      "times": 6
+    },
+    {
+      "piece": "H1",
+      "x": -1,
+      "y": 1,
+      "times": 6
+    },
+    {
+      "piece": "H2",
+      "x": -1,
+      "y": -2,
+      "times": 6
+    },
+    {
+      "piece": "H2",
+      "x": -1,
+      "y": 1,
+      "times": 6
+    },
+    {
+      "piece": "H3",
+      "x": -1,
+      "y": -2,
+      "times": 6
+    },
+    {
+      "piece": "H3",
+      "x": -1,
+      "y": 1,
+      "times": 6
+    },
+    {
+      "piece": "H2",
+      "x": -2,
+      "y": 0,
+      "times": 6
+    },
+    {
+      "piece": "H2",
+      "x": -3,
+      "y": -1,
+      "times": 5
+    },
+    {
+      "piece": "H3",
+      "x": -3,
+      "y": -1,
+      "times": 5
+    },
+    {
+      "piece": "H1",
+      "x": -2,
+      "y": -2,
+      "times": 2
+    },
+    {
+      "piece": "H1",
+      "x": -2,
+      "y": -1,
+      "times": 1
+    },
+    {
+      "piece": "H2",
+      "x": -1,
+      "y": 0,
+      "times": 1
+    },
+    {
+      "piece": "H1",
+      "x": 0,
+      "y": -2,
+      "times": 1
+    },
+    {
+      "piece": "H2",
+      "x": -2,
+      "y": -2,
+      "times": 1
+    }
+  ],
+  "successful_lookups": 105,
+  "final_placement": {
+    "kind": "place",
+    "at": [
+      -3,
+      -1
+    ],
+    "tile": 41,
+    "rotation": 1,
+    "timeout": true
+  }
+}

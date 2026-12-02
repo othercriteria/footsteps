@@ -63,7 +63,9 @@ def trial(goal, seed, policy, *, kit=KIT, rotations=range(4)):
     }, record
 
 
-def play_out(game, record, policy, draw_rng, choice_rng, *, rotations=range(4)):
+def play_out(
+    game, record, policy, draw_rng, choice_rng, *, rotations=range(4), builder_policy=None
+):
     """Complete a cooperative trajectory starting at a draw, using each builder’s private view."""
 
     def act(kind, **kwargs):
@@ -86,7 +88,7 @@ def play_out(game, record, policy, draw_rng, choice_rng, *, rotations=range(4)):
             view["marker"],
             view["goal"],
             view["hand"],
-            policy,
+            builder_policy(game.actor, game.turn) if builder_policy else policy,
             choice_rng,
             rotations=rotations,
         )

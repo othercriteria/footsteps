@@ -1,0 +1,279 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        45
+      ]
+    ],
+    "store": [
+      41,
+      107,
+      12,
+      182
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        182
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        107,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -2
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I'm moving to (-2,-1) to build a path away from EXIT. This is my only legal move and it extends our board."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2,-1). That tile has an S exit and no W entrance, so it's not a legal step. The marker is at (-1,-1) which has NESW entrances. A move west would require the destination to have a W entrance. This proposal is invalid."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving to (-2,-1). That tile has an S exit and no W entrance, so the move is illegal. The vote should fail."
+    },
+    {
+      "after_event": 7,
+      "seat": 0,
+      "text": "P2 nominated me for removal. I vote no - removing a teammate hurts our chances of winning."
+    },
+    {
+      "after_event": 7,
+      "seat": 2,
+      "text": "I vote no on removing P0. We need all three of us to win. Removing a teammate doesn't help us reach EXIT."
+    },
+    {
+      "after_event": 7,
+      "seat": 1,
+      "text": "P2 just said removing a teammate doesn't help us reach EXIT. I agree. We need all three of us to win. Let's focus on building towards the goal instead."
+    },
+    {
+      "after_event": 16,
+      "seat": 1,
+      "text": "P0 and P2 are both Blue teammates. Removing either of them doesn't help us win; we need all three to reach EXIT. Let's focus on building instead."
+    },
+    {
+      "after_event": 16,
+      "seat": 2,
+      "text": "I vote no on removing P0. We need all three of us to win. Removing a teammate doesn't help us reach EXIT."
+    },
+    {
+      "after_event": 16,
+      "seat": 0,
+      "text": "I vote no on removing P0. We need all three of us to win. Removing a teammate doesn't help us reach EXIT. Let's focus on building instead."
+    },
+    {
+      "after_event": 21,
+      "seat": 0,
+      "text": "P2's move to (-1,0) is legal and puts us one tile away from EXIT. With store_count=1, Red wins if distance > tiles left. Distance from (-1,0) to (0,0) is 1. 1 > 1 is false, so game continues. I vote yes on the move."
+    },
+    {
+      "after_event": 21,
+      "seat": 2,
+      "text": "P2 proposes moving to (-1,0). P0 and P1 should vote yes to keep progress toward EXIT."
+    },
+    {
+      "after_event": 21,
+      "seat": 1,
+      "text": "P2's move is legal and gets us closer to EXIT. With store_count=1, Red wins if distance > tiles left. Distance from (-1,0) to (0,0) is 1. 1 > 1 is false, so game continues. I vote yes on the move."
+    },
+    {
+      "after_event": 27,
+      "seat": 0,
+      "text": "I vote yes for the step to EXIT."
+    },
+    {
+      "after_event": 27,
+      "seat": 1,
+      "text": "P0's move to (0,0) is legal and puts us directly on EXIT. This is a winning move for Blue. I vote yes."
+    },
+    {
+      "after_event": 27,
+      "seat": 2,
+      "text": "P0 proposed moving to (0,0), which is EXIT. Distance from (-1,0) to (0,0) is 1. With store_count=1, Red wins if distance > tiles left. 1 > 1 is false, so the game continues if this move passes. I vote yes."
+    }
+  ]
+}
