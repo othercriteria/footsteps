@@ -17,6 +17,10 @@ from footsteps.table import Table
 class SocialForecasts(unittest.TestCase):
     def test_readers_get_only_the_public_prefix(self):
         record = read(SOURCE)
+        at_opening = public_events(record, 5, True)
+        other_hand = read(SOURCE)
+        other_hand["setup"]["hands"][2] = [32]
+        self.assertEqual(at_opening, public_events(other_hand, 5, True))
         original = public_events(record, 19, True)
         record["setup"]["roles"] = ["red", "blue", "blue"]
         record["remarks"][-1]["text"] = "secret future"

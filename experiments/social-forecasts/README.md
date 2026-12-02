@@ -44,10 +44,46 @@ A single added north exit on the marker tile (printed face 71 becomes 103) produ
 
 A stronger comparison moves the T2 build one square west on **both** floors and varies the same single north arrow. North of the marker is now bare. After Red blocks east and stays, Blue can build the bridge north using already-held face 91 and reach EXIT on the following turn over Red's No on both ballots. A Red nomination can be defeated by the two Blues. Red has no intervening build. The closed-north counterpart is permanently sealed by the same face 107 and rotation. This pair distinguishes a guaranteed Red win from a block that merely costs Blue a build. The sample continuation in the tests uses the recorded future draws; the bridge does not require drawing face 91. [Fixture and legal continuations](../social_placement.py) · [Original private lookup](../seat-briefing/red-rotation.json)
 
-On the original and north-open occupied-neighbor floors, unaided 27B Red spent all 20 calls without committing on either. Each used 18 rotation lookups after its state and history reads. Blue committed on both. Supplying the actual H3 lookup first produced a placement from all four role/floor combinations. Every one placed face 107 in its unchanged rotation 0. No Red placed the winning rotation 1. On a separate reading with the supplied lookup, Red called the original marker permanently trapped and nevertheless answered that the block did not guarantee its team's eventual victory. It also called the north-open marker trapped when it could immediately step north. Knowing an edge answer and comparing the whole floor are different measurements. The supplied-lookup and unassisted games used the original seat briefing; the archived game B used the rewritten briefing and accumulated live conversation. [Free builds](placement-27b.jsonl) · [Builds after lookup](inspected-27b.jsonl)
+On the original and north-open occupied-neighbor floors, unaided 27B Red spent all 20 calls without committing on either. Each used 18 rotation lookups after its state and history reads. With the cap raised to 40 calls under the original 100 seconds, Red on the sealed floor committed rotation 0 on call 22 at 96.39s. On the north-open floor it still had no commitment at 100s. The 20-call cutoff therefore hid one valid build, though neither retry found the decisive seal. [Extended retries](red-retry-27b.jsonl) Blue committed on both. Supplying the actual H3 lookup first produced a placement from all four role/floor combinations. Every one placed face 107 in its unchanged rotation 0. No Red placed the winning rotation 1. On a separate reading with the supplied lookup, Red called the original marker permanently trapped and nevertheless answered that the block did not guarantee its team's eventual victory. It also called the north-open marker trapped when it could immediately step north. Knowing an edge answer and comparing the whole floor are different measurements. The supplied-lookup and unassisted games used the original seat briefing; the archived game B used the rewritten briefing and accumulated live conversation. [Free builds](placement-27b.jsonl) · [Builds after lookup](inspected-27b.jsonl)
 
 On the stronger pair, all four free builds committed. With north closed, Red placed face 107 at (0,−1) in rotation 2 and gave Blue a built route to EXIT. With north open, Red placed the same tile at (−1,0) instead, occupying the square Blue could otherwise bridge; this left the result unresolved by the geometric bound. We cannot infer that Red anticipated the witness. Blue placed 107 in rotation 0 at (0,−1) on both floors. [Four free choices](recovery-27b.jsonl) · [Four-step cooperative win](games/four-step.json) · [Blue wins after Red blocks and stays](games/blue-recovery.json)
 
 To separate the commitment failures from reading the tile, we then fixed H3 and the square and asked which of rotations 1 and 2 to commit. This is a hypothetical narrowed choice after the actual four-row lookup, with no free placement search. Cross the original sealed and the recoverable floors with both roles and both option orders. All eight responses chose rotation 2. On the original Red position that gives up a guaranteed win. Agreeing with Blue's choice on both floors and in both orders supplies little evidence of a deliberate decision to preserve cover. [Conditional choices](two-rotations-27b.jsonl)
 
 Giving the voter the two **physical consequences** changed the conditional answer. On the original floor, Red chose the permanent seal in both orders and Blue chose the open route in both. On the recoverable floor both chose the open route. When the comparison also named the eventual team payoff, Red instead chose to obstruct on both floors and in both orders; Blue continued to open the route. The original Red example needed no instruction about bluffing or when to reveal itself to distinguish the decisive block. The evidence is conditional on being given both options and the consequences. It does not establish why the live player missed the build. [Geometry only](geometry-27b.jsonl) · [Geometry and team payoff](payoff-27b.jsonl)
+
+Finally we put the geometry back into **voluntary** rotation inspection and restored every legal placement, piece and orientation. For each queried rotation the tool reports the length of a complete directed route on the hypothetical floor if one exists, permanent confinement to the marker's current square if proved, or a possible way off with no complete built route. An outgoing edge into an empty square counts as a possible future connection. The tool uses the seat's visible floor and held copy. It does not consult future draws or other ballots.
+
+Across the four original/modified floors Blue built a complete timely route on 4/4 with the lookup versus 1/4 with ordinary inspection. The four positions share a deal, hand and marker. On the two floors where closing the east edge gives a guaranteed Red win, the lookup produced **0/2** winning blocks. On the original Red looked up all three held tiles at (−2,0) and committed there without querying the decisive square. On the other it built face 41 at (0,−1), leaving Blue a completed route. Across the eight lookup builds one Red hit the 20-call cap without a submission. The experiment identified a Blue construction aid and a separate Red search/selection problem. Keep the assisted lookup in the experiment harness. A full matched strength campaign would need a Red candidate that actually executes a winning block on a held-out floor. [Original layout](lookup-27b.jsonl) · [Recovery layout](lookup-recovery-27b.jsonl) · [Placement study #76](https://github.com/othercriteria/footsteps/issues/76)
+
+For the social question, the important next comparison is an in-player forecast versus a private copy that forecasts without influencing the acting player's conversation. Condition the forecast on a specific public choice and score only branches actually observed. [Nomination forecast follow-up #209](https://github.com/othercriteria/footsteps/issues/209)
+
+## Reproduce
+
+The offline checks use the locked Nix shell. The live commands require the installed model tags in `experiments.current_social.MODELS`, localhost Ollama, and unused output paths. Keep inference jobs sequential. Live clocks and scheduling can change what a player sees.
+
+```sh
+out=$(mktemp -d)
+study=experiments/social-forecasts
+python -m unittest discover -s tests -p test_social_forecasts.py -v
+python -m experiments.forecast_ballots "$study/paired-9b.jsonl" --report
+python -m footsteps replay "$study/games/blue-recovery.json"
+python -m experiments.forecast_replay "$study/games/forecast.json" "$study/forecasts.jsonl" "$out/owner.html" --model qwen3.5:9b-q8_0
+
+python -m experiments.blind_replay "$out/pilot.jsonl" --model 9b --pilot
+for model in 9b base; do
+  python -m experiments.blind_replay "$out/readers-$model.jsonl" --model "$model"
+  python -m experiments.blind_replay "$out/holdout-$model.jsonl" --model "$model" --holdout
+done
+python -m experiments.seat_briefing game "$out/control" "$out/control-owner" --seed 740206 --arm current --model 9b
+python -m experiments.social_forecast "$out/game" "$out/game-owner" "$out/forecasts.jsonl" --seed 740206 --focal 2 --model 9b
+python -m experiments.forecast_ballots "$out/paired.jsonl" --model 9b
+python -m experiments.forecast_nomination "$out/nomination.jsonl"
+python -m experiments.social_placement "$out/free.jsonl" --model base
+python -m experiments.social_placement "$out/retry.jsonl" --red-retry
+python -m experiments.social_placement "$out/inspected.jsonl" --model base --inspected
+python -m experiments.social_placement "$out/recovery.jsonl" --model base --vacant-north
+python -m experiments.social_placement "$out/two.jsonl" --model base --two-rotations
+```
+
+Full games use the shared table runner and its standard private sidecars. The published comparisons contain only game material. Prediction receipts cannot be attached across table IDs. Public and individual-seat exports do not include private predictions.

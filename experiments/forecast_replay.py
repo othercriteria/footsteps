@@ -28,6 +28,8 @@ def owner_notes(record, rows, model):
                 str(i): {True: "yes", False: "no", None: "timeout"}[v]
                 for i, v in zip(game.alive, event["votes"], strict=True)
             }
+            if votes[str(row["seat"])] == "timeout":
+                raise ValueError("forecast has no committed focal vote")
             predicted = row["predicted_peer_votes"]
             if row["revealed_ballots"] != votes or predicted.keys() != votes.keys() - {
                 str(row["seat"])
