@@ -199,7 +199,7 @@ class PrivateHand(unittest.TestCase):
         actions = [
             ("place_tile", {"piece": "H2", "x": 0, "y": -1}),
             ("return_tile", {"piece": "H1"}),
-            ("propose_step", {"x": 0, "y": -1}),
+            ("propose_destination", {"x": 0, "y": -1}),
             ("vote_move", {"approve": True}),
             ("vote_move", {"approve": False}),
             ("nominate", {"seat": 0}),

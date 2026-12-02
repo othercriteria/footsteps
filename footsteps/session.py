@@ -8,7 +8,16 @@ from getpass import getpass
 from http.client import HTTPException
 from pathlib import Path
 
-from .action_tools import BALLOT_TOOLS, PREPARATIONS, apply_call, build_tools, function, receipt
+from .action_tools import (
+    BALLOT_TOOLS,
+    PREPARATIONS,
+    apply_call,
+    build_tools,
+    function,
+    proposal_destinations,
+    receipt,
+    xy,
+)
 from .board import neighbors
 from .decision_notes import open_private
 from .game import (
@@ -115,10 +124,6 @@ SYSTEM = (
     "Use history to check evidence and compact to retain private notes. The host clock continues "
     "during all calls. An accepted decision is final. Reading and preparing tiles are private."
 )
-
-
-def xy(point):
-    return {"x": point[0], "y": point[1]}
 
 
 NOMINATION_PROCEDURE = (
@@ -247,7 +252,7 @@ class Session:
         s = self.snap
         state = s["state"]
         if state["stage"] == "propose" and s["choices"]:
-            landing = {"legal_steps": [xy(p) for p in s["choices"]["to"] if p is not None]}
+            landing = {"legal_destinations": proposal_destinations(state, s["choices"])}
         elif state["stage"] == "move_vote":
             landing = {"proposed_landing": xy(state["pending"])}
             if self.ballot_routes:
@@ -644,7 +649,7 @@ class Session:
                         if self.placement_edges:
                             result.update(placement_outlets(self.snap["state"], args, result))
                 return result
-            if self.review_terminal_choices and name in ("propose_step", "stay", "vote_move"):
+            if self.review_terminal_choices and name in ("propose_destination", "vote_move"):
                 review = self.review_movement(revision, choice)
                 if review is not None:
                     return review

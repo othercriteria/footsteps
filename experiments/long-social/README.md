@@ -44,6 +44,8 @@ On 740703 with 9B in P0, the eventual winning path does not use P0's first tile.
 
 The all-4B repeat on the same deal ends on turn one. P0 proposes moving west. P2 correctly says that the resulting distance is five with four tiles left, but reverses which vote preserves Blue’s chances. All three approve. Rejecting would have kept the marker at distance four. The other all-4B table lasted until turn three, although its approved opening step already supplied a directed-route proof. [Turn-one loss](records/740703-repeat.json) · [Turn-three loss](records/740703-4b.json) · [Ballot follow-up](https://github.com/othercriteria/footsteps/issues/204#issuecomment-7355156585)
 
+[Follow-up on the final proposal with one marker-destination tool](../proposal-destination/README.md)
+
 ## Reproduce
 
 Use the locked development shell and local Ollama with qwen3.5:4b and qwen3.5:9b-q8_0. The first command plays the registered block, or accepts a single scheduled seed and arm. It needs a fresh destination. The matched fourth-build probe also uses Ollama. The report and replays run offline.

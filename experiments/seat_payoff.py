@@ -81,7 +81,7 @@ def trial(case, seat, *, review=False):
         if row["result"].get("accepted"):
             if row["tool"] == "vote_move":
                 choice = table.votes[seat]
-            elif row["tool"] in ("stay", "propose_step"):
+            elif row["tool"] == "propose_destination":
                 event = table.record["events"][revision]
                 choice = event["to"] if event["to"] is not None else "stay"
             break

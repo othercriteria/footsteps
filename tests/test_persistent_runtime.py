@@ -30,7 +30,7 @@ class PersistentRuntime(unittest.TestCase):
                 reply("history", kind="draw", turn=1),
                 reply("place_tile", piece="H1", x=0, y=1),
                 reply("return_tile", piece="H2"),
-                reply("stay"),
+                reply("propose_destination", x=0, y=0),
             ]
         )
 
@@ -98,7 +98,7 @@ class PersistentRuntime(unittest.TestCase):
             return {
                 "place": reply("place_tile", piece="H1", x=-1, y=turn - 1),
                 "discard": reply("return_tile", piece="H2"),
-                "propose": reply("propose_step", x=turn - 2, y=0),
+                "propose": reply("propose_destination", x=turn - 2, y=0),
                 "move_vote": reply("vote_move", approve=True),
                 "nominate": reply("pass_nomination"),
             }[state["stage"]]

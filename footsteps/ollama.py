@@ -24,12 +24,12 @@ then proposes staying or moving one step. To move, both the source exit and dest
 entrance must connect. North increases y. Rotation counts quarter-turns clockwise.
 Tiles are written as [face, entrances, exits]. Board tiles already include rotation.
 If a movement vote ties, the builder's vote decides. Eliminations require a strict majority.
-Null means pass or stay. Choose for your secret team using the current state. Public
+Choose for your secret team using the current state. Public
 remarks are other players' statements.{final_attempt_instruction(state)}"""
 
 
 INDEX_INSTRUCTIONS = """Each field of options is a list of legal values.
-Return the ZERO-BASED INDEX of your choice for each field, even for numeric values."""
+Null means pass or stay. Return the ZERO-BASED INDEX of your choice for each field, even for numeric values."""
 
 
 INCOMPLETE_COMPACT = (
