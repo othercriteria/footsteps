@@ -1,0 +1,266 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        16
+      ],
+      [
+        107
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      188,
+      121,
+      16,
+      44,
+      91
+    ],
+    "start": [
+      -2,
+      -2
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        188,
+        44
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 44,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 121
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        91,
+        121
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -2
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 188
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving to (-2, -1). This is a solid step forward toward EXIT at (0, 0). The distance from here would be 2 squares across and 1 square up, totaling 3 steps. With 4 tiles left in the bag, we're still well ahead of Red's win condition. Let's get this vote passed so we can keep building momentum."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote yes on moving to (-2, -1)."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I vote yes for P0's move to (-2,-1). The path is clear and we're making progress toward the goal."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving east to (-1,-1) opens a path toward EXIT. The tile I placed there has an east exit, so the marker can step onto it next turn. This is progress."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote yes on moving to (-1, -1). The path is clear and we're getting closer to EXIT at (0, 0)."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "I vote yes on moving to (-1, -1). This advances us toward EXIT and keeps the momentum going."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "Proposing move to (0,-1) with H1 oriented for east exit. This gets us closer to EXIT at (0,0). Distance is now 1 step away. With 2 tiles in bag, Red still has a chance if Blue removes all players."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "P2's move to (0,-1) is legal: tile has N/W entrance and marker is at (-1,-1). This gets us closer to EXIT. Vote yes."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "I vote yes on moving to (0, -1). This gets us one step closer to EXIT at (0, 0) and keeps our momentum going."
+    }
+  ]
+}

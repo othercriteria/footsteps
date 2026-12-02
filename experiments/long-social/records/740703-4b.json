@@ -1,0 +1,163 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        41
+      ],
+      [
+        41
+      ],
+      [
+        107
+      ]
+    ],
+    "store": [
+      121,
+      45,
+      182,
+      16,
+      12
+    ],
+    "start": [
+      -2,
+      -2
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        45
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 2
+    },
+    {
+      "kind": "discard",
+      "tile": 182
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        12,
+        121
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        -1
+      ],
+      "tile": 121,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 182,
+      "rotation": 3
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I propose moving to (-2,-1). This is a safe step that keeps us close to START and doesn't block any future paths."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm Red with no teammates. Marker at (-2,-2), need 3 steps to (0,0). P0 just built there. Moving east is legal if tile has west entrance. Let's see the vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 just proposed moving to (-2,-1). I'm on the Blue team and this move is legal. Let's vote yes so we can advance toward the goal at (0,0)."
+    }
+  ]
+}

@@ -7,8 +7,9 @@ from random import Random
 
 from experiments.current_social_report import describe
 from experiments.long_social import ARMS, SEEDS, setup_for
+from experiments.offsets import play_out
 from experiments.strength_report import first_difference
-from footsteps.record import read, starting_game
+from footsteps.record import new_record, read, starting_game
 
 
 def score(record, anchor, seed):
@@ -55,6 +56,13 @@ def score(record, anchor, seed):
     }
 
 
+def cooperative_control(seed):
+    record = new_record(setup_for(seed))
+    game = starting_game(record)
+    play_out(game, record, "route", Random(f"draw/{seed}"), Random(0))
+    return {"seed": seed, "winner": game.winner, "end_turn": game.turn}
+
+
 def report(records):
     rows = []
     for seed in SEEDS:
@@ -69,4 +77,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("records", type=Path)
     args = cli.parse_args()
-    print(json.dumps(report(args.records), indent=2))
+    print(
+        json.dumps(
+            {
+                "tables": report(args.records),
+                "cooperative": [cooperative_control(s) for s in SEEDS],
+            },
+            indent=2,
+        )
+    )

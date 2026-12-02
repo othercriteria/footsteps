@@ -1,0 +1,83 @@
+{
+  "4b": {
+    "revision": 24,
+    "calls": {
+      "get_state": 3,
+      "preview_placement": 40,
+      "compact": 2,
+      "history": 1,
+      "inspect_rotations_at": 4,
+      "place_tile": 1
+    },
+    "selected": [
+      {
+        "tool": "compact",
+        "summary": "Marker at (-1,-1), dist to EXIT(0,0)=2. Store=0. P0 built tile H3 (face 16, exits N) at (-1,-2). Marker can step E to (0,-1) then E to EXIT. Next builder: P1. Need to keep moving toward (0,0)."
+      },
+      {
+        "tool": "preview_placement",
+        "arguments": {
+          "piece": "H4",
+          "x": 0,
+          "y": -1
+        },
+        "result": {
+          "piece": "H4",
+          "face": 121,
+          "rotation": 0,
+          "entrances": "NW",
+          "exits": "NES",
+          "at": {
+            "x": 0,
+            "y": -1
+          },
+          "can_step_here": true,
+          "legal_steps_after_build": [
+            {
+              "x": 0,
+              "y": -1
+            }
+          ],
+          "marker": {
+            "x": -1,
+            "y": -1
+          },
+          "marker_exits_to_empty_squares_after_build": []
+        }
+      },
+      {
+        "tool": "place_tile",
+        "arguments": {
+          "piece": "H3",
+          "x": -1,
+          "y": -2
+        }
+      }
+    ]
+  },
+  "repeat": {
+    "revision": 25,
+    "calls": {
+      "get_state": 1,
+      "inspect_rotations_at": 22,
+      "compact": 5,
+      "preview_placement": 96,
+      "orient_tile": 1,
+      "place_tile": 1
+    },
+    "selected": [
+      {
+        "tool": "compact",
+        "summary": "Marker at (-1,-1). Builder P0 drew [H3, H4, H5]. Store count 0. Distance to EXIT (0,0) is 2 steps. Need to place tile at (-1,0) with W entrance to step East to EXIT. H5 rot 3 has NS entrances and E exit (not W). H4 rot 3 has SW entrance. H3 has no entrances. No immediate legal build for West entrance at (-1,0)."
+      },
+      {
+        "tool": "place_tile",
+        "arguments": {
+          "piece": "H4",
+          "x": -1,
+          "y": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "red",
+      "blue"
+    ],
+    "hands": [
+      [
+        41
+      ],
+      [
+        41
+      ],
+      [
+        107
+      ]
+    ],
+    "store": [
+      121,
+      45,
+      182,
+      16,
+      12
+    ],
+    "start": [
+      -2,
+      -2
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        45
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        -2
+      ],
+      "tile": 182,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -3,
+        -2
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I propose moving to (-3,-2). This is a safe step that doesn't block any exits. Let's keep building toward EXIT."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-3,-2). That tile has exits N/E/W, so stepping there is legal. The marker would be at (-3,-2), distance to (0,0) is 4+1=5 steps. With store_count 4, Red still wins if the vote fails. I'll vote yes to keep the game going."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I vote yes on P0's move to (-3,-2)."
+    }
+  ]
+}
