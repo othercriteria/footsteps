@@ -1,0 +1,214 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        188
+      ],
+      [
+        41
+      ],
+      [
+        153
+      ]
+    ],
+    "store": [
+      74,
+      12,
+      121,
+      91
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 188,
+      "rotation": 2
+    },
+    {
+      "kind": "discard",
+      "tile": 74
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        -1
+      ],
+      "tile": 74,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -4,
+        -1
+      ],
+      "tile": 153,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 121
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "Moving west to (-2,-1) keeps us on track. The tile there has an east exit, so we can step onto it next turn. Stay would leave us at distance 2 with 3 tiles left, which is risky. Let's move."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote yes for P0's move to (-2,-1). The path is getting closer to EXIT and we need progress."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0's move to (-2,-1) is a good start toward the goal. I vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving east gets us closer to EXIT at (0,0). Distance from (-1,-1) is 2 steps away. With 2 tiles in store, we can still win if we keep moving or build a path."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote yes for P1's move to (-1,-1). We're getting closer to EXIT and need to keep moving forward."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1's move east is correct. From (-1,-1) to (0,0) is 2 steps away. With 2 tiles left, we can still win by continuing to move or building. I vote yes on the move."
+    },
+    {
+      "after_event": 20,
+      "seat": 2,
+      "text": "Moving east gets us closer to EXIT at (0,0). Distance from (-1,-1) is 2 steps away. With 1 tile in store, we can still win if we keep moving or build a path. I vote yes on the move."
+    },
+    {
+      "after_event": 20,
+      "seat": 1,
+      "text": "Moving west to (-2,-1) takes us further from EXIT at (0,0). Distance would be 3 steps away with only 1 tile left. This seems like a bad move for Blue."
+    },
+    {
+      "after_event": 20,
+      "seat": 0,
+      "text": "P2 moving west back to (-2,-1) is a step backward. From (-1,-1) to (0,0) is only 2 steps away with 1 tile left. Moving west increases distance and risks losing. I vote no on this move."
+    }
+  ]
+}

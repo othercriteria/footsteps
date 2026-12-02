@@ -1,0 +1,227 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        45
+      ]
+    ],
+    "store": [
+      41,
+      107,
+      12,
+      182
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        182
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        107,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 45,
+      "at": [
+        0,
+        -1
+      ],
+      "rotation": 3
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I'm proposing a move to (-1, 0). This keeps us away from EXIT at (0,0) for now. Let's see if it passes."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote yes for P0's move to (-1, 0). This gets us closer to EXIT at (0,0) and keeps the game going."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm in favor of moving to (-1, 0). The path is getting closer to EXIT."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving to (-1,-1) gets us closer to EXIT. Need votes from P0 and P2."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1 proposed moving to (-1, -1). This is away from EXIT at (0,0), which is good for Red. I'll vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote yes for P1's move back to (-1, -1). We're at START and need to get closer to EXIT at (0,0)."
+    }
+  ]
+}

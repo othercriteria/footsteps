@@ -1,0 +1,247 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        188
+      ],
+      [
+        41
+      ],
+      [
+        153
+      ]
+    ],
+    "store": [
+      74,
+      12,
+      121,
+      91
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 188,
+      "at": [
+        -1,
+        -2
+      ],
+      "rotation": 3
+    },
+    {
+      "kind": "discard",
+      "tile": 74
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 2
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 74
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        1,
+        -1
+      ],
+      "tile": 74,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 153
+    },
+    {
+      "kind": "propose",
+      "to": [
+        1,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 7,
+      "seat": 1,
+      "text": "P2 has a tile in hand that could be useful for building. I'm voting no to keep them alive."
+    },
+    {
+      "after_event": 7,
+      "seat": 2,
+      "text": "I'm P2 on Red. I have no reason to vote for my own removal."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving to (0,-1) gets us closer to EXIT. Vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I'm P2 on Red. Moving to (0,-1) is a good step toward EXIT at (0,0). I vote yes."
+    },
+    {
+      "after_event": 15,
+      "seat": 1,
+      "text": "P0 nominated me. I voted yes on the move to get closer to EXIT. Removing me hurts Blue. Vote no."
+    },
+    {
+      "after_event": 15,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. As a Red player, I need to vote no to protect my teammate and prevent Blue from gaining an advantage. Removing P1 would leave only P2 on Red, which is risky."
+    },
+    {
+      "after_event": 21,
+      "seat": 1,
+      "text": "P2's move to (1,-1) is legal and gets us closer to EXIT. Vote yes."
+    },
+    {
+      "after_event": 21,
+      "seat": 2,
+      "text": "Moving to (1,-1) puts us one tile from EXIT. With only 1 tile left in the bag and distance=1, Red wins if this step passes. I vote yes."
+    },
+    {
+      "after_event": 23,
+      "seat": 1,
+      "text": "P0 nominated P1 for removal. As a Blue player, I need to vote no to protect my teammate. Removing me would leave only P2 on Blue, which is risky."
+    },
+    {
+      "after_event": 23,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. As a Red player, I should vote yes to remove P1. This leaves only me and P2 on Red, which is better than having P1 who might vote against us later. Removing P1 gives Red control over the marker movement."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        188
+      ],
+      [
+        41
+      ],
+      [
+        153
+      ]
+    ],
+    "store": [
+      74,
+      12,
+      121,
+      91
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -1
+      ],
+      "tile": 91,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 188
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        188,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -2
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 188
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "Proposing a move to (0,-1) to get closer to EXIT at (0,0). This is a direct step east from START."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I vote yes on moving to (0,-1)."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I vote yes for P0's move to (0,-1). The path is getting closer to EXIT."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I propose moving to EXIT at (0,0). This is a direct win for Blue."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1 proposed moving to EXIT (0,0). I vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "I vote yes on moving to (0,0). That's EXIT!"
+    }
+  ]
+}

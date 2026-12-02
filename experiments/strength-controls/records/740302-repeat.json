@@ -1,0 +1,204 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        45
+      ]
+    ],
+    "store": [
+      41,
+      107,
+      12,
+      182
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        182
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        -1
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        107,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 12,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 107
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        107
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        -1
+      ],
+      "tile": 41,
+      "rotation": 1,
+      "timeout": true
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I'm moving to (-2,-1) to build a path away from EXIT. The distance is 3 tiles and we have 3 in the bag, so this keeps the game going."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0 proposed moving to (-2,-1). That tile has an S exit and no W entrance, so it's not a legal step. The marker is at (-1,-1) which has NESW entrances. To move west to (-2,-1), the destination needs a W entrance. This proposal is invalid."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2,-1). The marker is currently at (-1,-1). To move west to (-2,-1), the tile at (-1,-1) must have a west exit. Its face 255 has exits NESW, so yes, it does. I vote YES."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving to (-1,0) gets us closer to EXIT at (0,0). The tile there has SW entrances, so we can step from (-2,-1) if needed. Let's vote yes on this move."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1's move to (-1,0) is legal (tile has SW entrance). Marker moves there. Distance to EXIT(0,0) becomes 2 steps (east then north). With store_count=2, Blue still has a chance. Vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "Moving north to (-1,0) extends our path away from EXIT at (0,0). The distance increases by 1, and we still have tiles in the bag."
+    }
+  ]
+}
