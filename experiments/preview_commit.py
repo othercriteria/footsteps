@@ -86,7 +86,7 @@ def preview_event(receipt):
     }
 
 
-def timed_step(s, deadline, *, model=SMALL):
+def timed_step(s, deadline, *, model=SMALL, request_fn=request):
     peer = s.seat
     left = deadline - monotonic()
     if left <= 0:
@@ -95,7 +95,7 @@ def timed_step(s, deadline, *, model=SMALL):
     peer.now = table_deadline - left
 
     def infer(port, path, body, budget):
-        reply = request(port, path, body, budget)
+        reply = request_fn(port, path, body, budget)
         remaining = deadline - monotonic()
         if remaining <= 0:
             raise TimeoutError

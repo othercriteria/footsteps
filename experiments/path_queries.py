@@ -2,11 +2,13 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from copy import deepcopy
 from itertools import pairwise, product
 from pathlib import Path
 from random import Random
 from time import monotonic
+from uuid import uuid4
 
 from experiments.current_social import MODELS
 from experiments.current_social_forks import replay_seat
@@ -18,6 +20,8 @@ from experiments.persistent_runtime import resident_model, warm_model
 from experiments.preview_commit import TARGET, floors, scripted, summarize, timed_step
 from experiments.strength_controls import SMALL
 from footsteps.board import frontier, moves, rotate
+from footsteps.decision_notes import open_private
+from footsteps.ollama import request
 from footsteps.path_query import find_path
 from footsteps.record import new_record, replay, starting_game
 from footsteps.session import Session
@@ -76,7 +80,48 @@ class ReceiptCueSession(Session):
         return result
 
 
-def trial(case, enabled, rotations, show_paths, variant, model=SMALL):
+THINKING_LIMIT = 1024
+
+
+def thinking_step(session, deadline, model, table_id, notes):
+    reply_message = {}
+    metrics = {}
+
+    def think(port, path, body, timeout):
+        options = body["options"] | {"num_predict": THINKING_LIMIT}
+        reply = request(port, path, body | {"think": True, "options": options}, timeout)
+        reply_message.update(reply["message"])
+        metrics.update(
+            stop=reply["done_reason"], thinking_chars=len(reply_message.get("thinking", ""))
+        )
+        return reply
+
+    row = timed_step(session, deadline, model=model, request_fn=think)
+    thought = reply_message.get("thinking", "")
+    # Carry a completed tool call's private analysis into the next inference on this placement.
+    if len(session.messages) >= 2:
+        assistant = session.messages[-2]
+        if assistant["role"] == "assistant" and assistant.get("tool_calls") == reply_message.get(
+            "tool_calls"
+        ):
+            assistant["thinking"] = thought
+    note = {
+        "kind": "thinking",
+        "version": 1,
+        "table_id": table_id,
+        "seat": session.snap["seat"],
+        "revision": row["revision"],
+        "turn": row["opportunity"]["turn"],
+        "stage": "place",
+        "model": model,
+        "label": f"Placement · {row['tool'] or 'no tool'} · {metrics['stop']}",
+        "thinking": thought,
+    }
+    print(json.dumps(note), file=notes, flush=True)
+    return row | metrics
+
+
+def trial(case, enabled, rotations, show_paths, variant, model=SMALL, private=None):
     cue = variant == "cue"
     held_rotation = int(variant == "turned")
     seed, record, rev, seat, role = case
@@ -86,19 +131,31 @@ def trial(case, enabled, rotations, show_paths, variant, model=SMALL):
     game = deepcopy(peer.table.game)
     supplied = show_previews(s, rotations, show_paths, held_rotation) if rotations else []
     calls = []
-    start = monotonic()
-    while peer.table.revision == rev:
-        try:
-            row = timed_step(s, start + 100, model=model)
-        except TimeoutError:
-            break
-        call = summarize(row)
-        if row["tool"] in ("find_path", "preview_placement") or "error" in row["result"]:
-            call["result"] = row["result"]
-        calls.append(call)
+    table_id = uuid4().hex if private is not None else None
+    with (
+        open_private(private / f"{table_id}.jsonl")
+        if private is not None
+        else nullcontext() as notes
+    ):
+        start = monotonic()
+        while peer.table.revision == rev:
+            try:
+                if private is None:
+                    row = timed_step(s, start + 100, model=model)
+                else:
+                    row = thinking_step(s, start + 100, model, table_id, notes)
+            except TimeoutError:
+                break
+            call = summarize(row)
+            if row["tool"] in ("find_path", "preview_placement") or "error" in row["result"]:
+                call["result"] = row["result"]
+            if private is not None:
+                call.update(stop=row["stop"], thinking_chars=row["thinking_chars"])
+            calls.append(call)
     event = next(iter(peer.table.record["events"][rev:]), None)
     return {
         "model": model,
+        **({"table_id": table_id, "thinking_limit": THINKING_LIMIT} if private is not None else {}),
         "resident": resident_model(model),
         "seed": seed,
         "rev": rev,
@@ -183,7 +240,7 @@ def verify_queries(row, state):
             assert row["path_queries"] and find_path(state, call["arguments"], previews) == result
 
 
-def verify(rows, variant, export=None, model=SMALL):
+def verify(rows, variant, export=None, model=SMALL, thinking=False):
     if export:
         export.mkdir(parents=True, exist_ok=True)
     if variant == "ordinary":
@@ -193,6 +250,10 @@ def verify(rows, variant, export=None, model=SMALL):
     for row, (case, enabled, rotations, show) in zip(rows, trials, strict=True):
         seed, record, rev, seat, role = case
         assert row.get("model", SMALL) == model
+        assert row.get("thinking_limit", 0) == (THINKING_LIMIT if thinking else 0)
+        if thinking:
+            assert row["table_id"]
+            assert all(c["thinking_chars"] >= 0 and c["stop"] for c in row["calls"])
         if "resident" in row:
             assert row["resident"]["context_length"] == 16384
         assert row.get("held_rotation", 0) == int(variant == "turned")
@@ -200,12 +261,14 @@ def verify(rows, variant, export=None, model=SMALL):
         assert (row["seed"], row["role"], row["path_queries"]) == (seed, role, enabled)
         assert tuple(row.get("rotations", ())) == rotations and row.get("show_paths", False) == show
         prefix = {**record, "events": record["events"][:rev]}
+        if thinking:
+            prefix["table_id"] = row["table_id"]
         game = replay(prefix)
         assert row["rev"] == rev and row["seat"] == seat and game.roles[seat] == role
         verify_queries(row, game.view(seat))
         event = row["event"]
-        if event:
-            played = {**prefix, "events": [*prefix["events"], event]}
+        if event or export:
+            played = {**prefix, "events": prefix["events"] + ([event] if event else [])}
             replay(played)
             if export:
                 arm = (
@@ -263,7 +326,17 @@ if __name__ == "__main__":
     cli.add_argument(
         "--export", type=Path, help="with --verify, export the prefix through each submitted build"
     )
+    cli.add_argument(
+        "--think", action="store_true", help="enable 1024 generated tokens per authored inference"
+    )
+    cli.add_argument(
+        "--private", type=Path, help="local directory for per-decision private thinking sidecars"
+    )
     args = cli.parse_args()
+    if bool(args.private) != (args.think and not args.verify):
+        cli.error("--private is required only when running with --think")
+    if args.private:
+        args.private.mkdir(mode=0o700, parents=True, exist_ok=True)
     if args.export and not args.verify:
         cli.error("--export requires --verify")
     if args.verify:
@@ -272,11 +345,12 @@ if __name__ == "__main__":
             args.variant,
             args.export,
             args.model,
+            args.think,
         )
     else:
         with args.output.open("x") as out:
             warm_model(args.model, 16384)
             for case, enabled, rotations, show in schedule(args.variant):
-                row = trial(case, enabled, rotations, show, args.variant, args.model)
+                row = trial(case, enabled, rotations, show, args.variant, args.model, args.private)
                 print(json.dumps(row), file=out, flush=True)
                 print(row["seed"], row["role"], enabled, row["geometry"], flush=True)
