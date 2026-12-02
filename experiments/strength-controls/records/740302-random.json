@@ -1,0 +1,247 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        71
+      ],
+      [
+        16
+      ],
+      [
+        45
+      ]
+    ],
+    "store": [
+      41,
+      107,
+      12,
+      182
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        41,
+        182
+      ]
+    },
+    {
+      "kind": "place",
+      "tile": 41,
+      "at": [
+        -1,
+        0
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 182
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        107,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -1
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        182,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        0,
+        -2
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 182
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        -2
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 7,
+      "seat": 1,
+      "text": "P1 is a Blue player and should not be removed. Keeping all three of us alive gives us the best chance to reach EXIT."
+    },
+    {
+      "after_event": 7,
+      "seat": 2,
+      "text": "I'm voting No to remove P1. We need all three of us to win. Removing a teammate is risky and might backfire if they vote Yes later."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Moving east to (0,-1) is legal and gets us closer to EXIT. I vote Yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1's move to (0,-1) is legal and gets us closer to EXIT. I vote Yes."
+    },
+    {
+      "after_event": 15,
+      "seat": 2,
+      "text": "P1 is building next and has a yes vote on movement. Keeping them alive helps us win. I'll vote no to remove P1."
+    },
+    {
+      "after_event": 15,
+      "seat": 1,
+      "text": "P1 is the builder and has a legal path to EXIT. Removing P1 would leave us with no one who can move or build. I vote No to remove P1."
+    },
+    {
+      "after_event": 21,
+      "seat": 1,
+      "text": "P2 is moving south to (0,-2). That gets us closer to EXIT at (0,0) but we still need to move up. With only 1 tile left in the bag and distance of 2 steps remaining, this move keeps the game going. Vote yes to let P2 proceed."
+    },
+    {
+      "after_event": 21,
+      "seat": 2,
+      "text": "P2's move to (0,-2) puts us in immediate loss territory with only 1 tile left. I'm voting NO to keep the game going."
+    },
+    {
+      "after_event": 23,
+      "seat": 2,
+      "text": "P0 nominated P1 for removal. I'm voting NO since removing a teammate hurts our chances of winning."
+    },
+    {
+      "after_event": 23,
+      "seat": 1,
+      "text": "P0 just nominated me for removal. I'm the builder and have a legal path to EXIT. Removing me leaves no one who can move or build. With only 1 tile left in the bag, if I'm removed, Blue loses immediately because there's no way to reach EXIT. I vote No to keep myself alive."
+    }
+  ]
+}

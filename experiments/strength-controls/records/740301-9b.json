@@ -1,0 +1,152 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        188
+      ],
+      [
+        41
+      ],
+      [
+        153
+      ]
+    ],
+    "store": [
+      74,
+      12,
+      121,
+      91
+    ],
+    "start": [
+      -1,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 188,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 74
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        74,
+        12
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 74,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've proposed moving to (-1, 0). This is a safe step that keeps us building toward EXIT. Let's vote yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 is moving to (-1, 0). The distance from (-1, -1) to (0, 0) is 2+1=3. With store_count at 3, Red still has a chance. I vote yes."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "P0's move to (-1, 0) is legal and gets us closer to EXIT. I vote yes."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "Proposing move to (0,0) for Blue win. Distance is 1 step, store count is 2, so we have enough tiles left."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1 is moving to (0, 0), which is EXIT. Red wins if distance > tiles left. Distance from (-1, 0) to (0, 0) is 1. With store_count at 2, Red loses now. I vote no."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1 proposed moving to (0, 0), which is EXIT. This wins for Blue! Let's vote yes immediately."
+    }
+  ]
+}
