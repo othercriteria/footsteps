@@ -18,7 +18,7 @@ from .action_tools import (
     receipt,
     xy,
 )
-from .board import neighbors
+from .board import neighbors, rotate
 from .decision_notes import open_private
 from .game import (
     LEGACY_RULES,
@@ -30,6 +30,7 @@ from .game import (
     require,
 )
 from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
+from .path_query import FIND_PATH, find_path
 from .role_knowledge import NOMINATION_VISIBILITY
 from .route_view import VERIFIED_VOTE, movement_ruling, route_evidence
 from .seat_tools import tile
@@ -204,12 +205,15 @@ class Session:
         movement_context=True,
         movement_ruling=False,
         ballot_routes=None,
+        path_queries=False,
         wait_at_notice=True,
         review_terminal_choices=False,
         context=DEFAULT_CONTEXT,
     ):
         require(context in CONTEXT_WINDOWS, f"choose a context size from {CONTEXT_WINDOWS}")
         self.context = context
+        self.path_queries = path_queries
+        self.path_previews = {}
         self.seat = seat
         self.hand_mode = "fit" if inspect_rotations else "hand"
         self.wait_at_notice = wait_at_notice
@@ -241,6 +245,8 @@ class Session:
             snap["can_speak"],
             snap["pieces"],
         )
+        if self.stamp is not None and self.stamp[0] != snap["revision"]:
+            self.path_previews.clear()
         if self.stamp is None or self.stamp[0] != snap["revision"] or snap["choices"] is None:
             self.unusable_replies = 0
         if stamp != self.stamp:
@@ -498,6 +504,8 @@ class Session:
             ),
             wait_tool,
         ]
+        if self.path_queries:
+            specs.append(FIND_PATH)
         if self.snap["can_speak"]:
             specs.append(
                 function(
@@ -508,6 +516,8 @@ class Session:
             actions = build_tools(self.snap, self.hand_mode)
             for tool in actions:
                 fn = tool["function"]
+                if self.path_queries and fn["name"] == "preview_placement":
+                    fn["description"] += " Returns a preview_id for find_path."
                 if self.placement_edges and fn["name"] == "place_tile":
                     fn["description"] += PLACEMENT_PERMANENCE
                 elif fn["name"] == "vote_move":
@@ -583,6 +593,11 @@ class Session:
         )
         notice_cursor = self.cursor
         self.refresh()
+        if name == "find_path":
+            require(
+                self.snap["revision"] == revision, "The floor changed. Query the current revision."
+            )
+            return find_path(self.snap["state"], args, self.path_previews)
         if name == "inspect_route_bounds":
             require(
                 self.snap["revision"] == revision and self.snap["state"]["stage"] == "move_vote",
@@ -646,6 +661,13 @@ class Session:
                         result["legal_steps_after_build"] = [
                             xy(p) for p in result["legal_steps_after_build"]
                         ]
+                        if self.path_queries:
+                            key = f"r{revision}p{len(self.path_previews) + 1}"
+                            self.path_previews[key] = (
+                                (args["x"], args["y"]),
+                                rotate(result["face"], result["rotation"]),
+                            )
+                            result["preview_id"] = key
                         if self.placement_edges:
                             result.update(placement_outlets(self.snap["state"], args, result))
                 return result
@@ -868,6 +890,11 @@ def main():
         help="identify the two connecting tile edges when a legal step is on the ballot",
     )
     cli.add_argument(
+        "--path-queries",
+        action="store_true",
+        help="offer private shortest-path queries on the floor and placement previews",
+    )
+    cli.add_argument(
         "--ballot-routes",
         choices=("floor", "bounds"),
         help="show physical connections or optimistic move bounds for both ballot outcomes",
@@ -885,6 +912,7 @@ def main():
         seat,
         movement_ruling=args.movement_ruling,
         ballot_routes=args.ballot_routes,
+        path_queries=args.path_queries,
         review_terminal_choices=args.review_terminal_choices,
         context=args.context,
     )

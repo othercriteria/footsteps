@@ -85,7 +85,7 @@ class PersistentSeat(unittest.TestCase):
             self.assertEqual(trace.stat().st_mode & 0o077, 0)
 
     def test_cli_defaults_with_and_without_the_former_opt_ins(self):
-        for flags in ([], ["--inspect-rotations", "--movement-context"]):
+        for flags in ([], ["--inspect-rotations", "--movement-context"], ["--path-queries"]):
             with (
                 self.subTest(flags=flags),
                 patch("sys.argv", ["session", "--model", "mock", *flags]),
@@ -104,6 +104,7 @@ class PersistentSeat(unittest.TestCase):
                     seat.return_value,
                     movement_ruling=False,
                     ballot_routes=None,
+                    path_queries="--path-queries" in flags,
                     review_terminal_choices=False,
                     context=16384,
                 )
