@@ -86,3 +86,29 @@ class SeatBriefingTests(unittest.TestCase):
         )
         self.assertEqual(replay(played).winner, "red")
         self.assertEqual(replay(alternative).winner, "blue")
+
+    def test_diagnostic_examples_are_withheld_from_reader_seats(self):
+        from experiments.seat_briefing import ALL_BRIEFINGS
+
+        for reader in ("reader-a", "reader-b", "reader-c"):
+            peer, _ = fixture("opening", "red")
+            seat = ALL_BRIEFINGS[reader](peer)
+            system = seat.messages[0]["content"]
+            self.assertNotIn("Diagnostic questions", system)
+            self.assertIn("P0, playing Red", system)
+            self.assertIn("EXIT", system)
+
+    def test_disputed_and_quiet_ballots_have_same_legal_choices_and_fresh_observations(self):
+        from experiments.briefing_discussion import position
+
+        record = read(
+            Path(__file__).resolve().parents[1]
+            / "experiments/seat-briefing/games/9b-740206-rewrite.json"
+        )
+        seats = [position(record, 1, "current-verified", d) for d in (False, True)]
+        bodies = [capture_first(s, "script") for s in seats]
+        self.assertEqual(bodies[0]["tools"], bodies[1]["tools"])
+        notices = [json.loads(b["messages"][-1]["content"]) for b in bodies]
+        self.assertEqual(notices[0]["referee_ruling"], notices[1]["referee_ruling"])
+        self.assertEqual([n["new_observation_count"] for n in notices], [1, 4])
+        self.assertTrue(all(e["kind"] == "remark" for e in notices[1]["new_observations"][1:]))

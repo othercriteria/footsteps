@@ -22,7 +22,7 @@ from .game import (
 )
 from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
 from .role_knowledge import NOMINATION_VISIBILITY
-from .route_view import route_evidence
+from .route_view import VERIFIED_VOTE, movement_ruling, route_evidence
 from .seat_tools import tile
 
 CONTEXT_WINDOWS = (4096, 8192, 16384, 32768)
@@ -193,6 +193,7 @@ class Session:
         inspect_rotations=False,
         placement_edges=True,
         movement_context=False,
+        movement_ruling=False,
         ballot_routes=None,
         wait_at_notice=True,
         review_terminal_choices=False,
@@ -209,6 +210,7 @@ class Session:
         require(ballot_routes in (None, "floor", "bounds"), "choose floor or bounds")
         self.ballot_routes = ballot_routes
         self.movement_context = movement_context
+        self.show_movement_ruling = movement_ruling
         self.sleep = sleep
         self.cursor = 0
         self.stamp = None
@@ -289,6 +291,7 @@ class Session:
             "owe_action": s["choices"] is not None,
             "last_history_id": len(s["history"]),
             "latest": [{"id": len(s["history"]), **s["history"][-1]}] if s["history"] else [],
+            **(movement_ruling(s["state"]) if self.show_movement_ruling else {}),
         }
 
     def role(self):
@@ -498,8 +501,11 @@ class Session:
                 fn = tool["function"]
                 if self.placement_edges and fn["name"] == "place_tile":
                     fn["description"] += PLACEMENT_PERMANENCE
-                elif self.ballot_routes and fn["name"] == "vote_move":
-                    fn["description"] += BALLOT_ROUTE_PLAN
+                elif fn["name"] == "vote_move":
+                    if self.show_movement_ruling:
+                        fn["description"] = VERIFIED_VOTE
+                    if self.ballot_routes:
+                        fn["description"] += BALLOT_ROUTE_PLAN
                 elif fn["name"] == "nominate":
                     fn["description"] += NOMINATION_PROCEDURE
             specs.extend(actions)
@@ -849,6 +855,11 @@ def main():
         help="show the marker and available or proposed landing in movement updates",
     )
     cli.add_argument(
+        "--movement-ruling",
+        action="store_true",
+        help="identify the two connecting tile edges when a legal step is on the ballot",
+    )
+    cli.add_argument(
         "--ballot-routes",
         choices=("floor", "bounds"),
         help="show physical connections or optimistic move bounds for both ballot outcomes",
@@ -866,6 +877,7 @@ def main():
         seat,
         inspect_rotations=args.inspect_rotations,
         movement_context=args.movement_context,
+        movement_ruling=args.movement_ruling,
         ballot_routes=args.ballot_routes,
         review_terminal_choices=args.review_terminal_choices,
         context=args.context,

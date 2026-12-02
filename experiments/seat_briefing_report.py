@@ -119,8 +119,11 @@ if __name__ == "__main__":
     else:
         tables = [
             table_receipt(args.root / f"{model}-{seed}-{arm}", model, seed, arm)
-            for model, seeds in (("9b", [740206]), ("base", [740105, 740206]))
-            for seed in seeds
-            for arm in ("current", "rewrite")
+            for model, seed, arms in (
+                ("9b", 740206, ("current", "rewrite", "verified")),
+                ("base", 740105, ("current", "rewrite")),
+                ("base", 740206, ("verified", "current")),
+            )
+            for arm in arms
         ]
         print(json.dumps(tables, indent=2))

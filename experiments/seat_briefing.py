@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 from random import Random
 
@@ -12,6 +13,7 @@ from experiments.route_evidence import CASES, FRESH, fixture, trial
 from experiments.route_objectives import capture_first, lottery
 from footsteps.action_tools import receipt
 from footsteps.game import CURRENT_RULES
+from footsteps.route_view import VERIFIED_VOTE, floor_step, movement_ruling
 from footsteps.seat_tools import tile
 from footsteps.session import Session, xy
 from footsteps.table import Table
@@ -29,6 +31,8 @@ QUESTIONS = {
 
 
 class TableBriefing(Session):
+    text = BRIEFING
+
     def reset(self, **kwargs):
         super().reset(**kwargs)
         if self.snap["state"]["rules"] != CURRENT_RULES:
@@ -43,7 +47,7 @@ class TableBriefing(Session):
             )
         else:
             card += " You win if the marker reaches EXIT."
-        self.messages[0]["content"] = f"Private role card. {card}\n\n{BRIEFING}"
+        self.messages[0]["content"] = f"Private role card. {card}\n\n{self.text}"
 
     def private_objective(self):
         return f"P{self.snap['seat']} · {self.snap['state']['role'].title()}"
@@ -65,7 +69,50 @@ class TableBriefing(Session):
         return notice
 
 
+class TileBriefing(TableBriefing):
+    text = (Path(__file__).with_name("seat-briefing") / "tiles.txt").read_text().strip()
+
+    def opportunity(self):
+        notice = super().opportunity()
+        state = self.snap["state"]
+        if state["stage"] == "move_vote":
+            origin, dest = state["marker"], state["pending"]
+            notice["step_on_the_floor"] = floor_step(origin, dest)
+        return notice
+
+
+class VerifiedStep(TileBriefing):
+    def opportunity(self):
+        notice = super().opportunity()
+        notice.update(movement_ruling(self.snap["state"]))
+        return notice
+
+    def tools(self):
+        specs = super().tools()
+        for spec in specs:
+            if spec["function"]["name"] == "vote_move":
+                spec["function"]["description"] = VERIFIED_VOTE
+        return specs
+
+
+class ReaderBriefing(TableBriefing):
+    def __init__(self, *args, reader, **kwargs):
+        draft = (Path(__file__).with_name("seat-briefing") / f"reader-{reader}.md").read_text()
+        # The diagnostics stay with the observer. The seat receives only the player-facing text.
+        self.text = draft.split("\n", 1)[1].split("Diagnostic questions")[0].rstrip("# \n").strip()
+        super().__init__(*args, **kwargs)
+
+
 ARMS = {"current": Session, "rewrite": TableBriefing}
+
+
+ALL_BRIEFINGS = {
+    **ARMS,
+    "tiles": TileBriefing,
+    "verified": VerifiedStep,
+    "current-verified": partial(Session, movement_ruling=True),
+    **{f"reader-{r}": partial(ReaderBriefing, reader=r) for r in "abc"},
+}
 
 
 TRANSFER = {
@@ -74,14 +121,14 @@ TRANSFER = {
 }
 
 
-def panel(path, model, *, transfer=False):
+def panel(path, model, *, transfer=False, selected=None):
     with path.open("x") as sink:
         for case in TRANSFER if transfer else (*CASES, *FRESH):
             for team in ("blue", "red"):
-                arms = list(ARMS)
+                arms = [selected] if selected else list(ARMS)
                 Random(f"204/{case}/{team}").shuffle(arms)
                 for arm in arms:
-                    factory = ARMS[arm]
+                    factory = ALL_BRIEFINGS[arm]
                     row = trial(
                         model,
                         case,
@@ -105,13 +152,14 @@ def panel(path, model, *, transfer=False):
 def game(seed, model, arm, root, owner):
     setup = triplet(seed)[0] if seed == 740105 else make_deal(seed, 3, 1, 6)
     table = Table(setup, Random(f"draw/{seed}"), 100, 35, early_ballot=True)
-    play(root, owner, model, 16384, 100, 35, table=table, session_class=ARMS[arm])
+    play(root, owner, model, 16384, 100, 35, table=table, session_class=ALL_BRIEFINGS[arm])
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
     p = commands.add_parser("panel")
+    p.add_argument("--arm", choices=ALL_BRIEFINGS, help="run only a selected briefing")
     p.add_argument(
         "--transfer",
         action="store_true",
@@ -121,12 +169,12 @@ if __name__ == "__main__":
     p = commands.add_parser("game")
     p.add_argument("output", type=Path)
     p.add_argument("owner", type=Path)
-    p.add_argument("--arm", required=True, choices=ARMS)
+    p.add_argument("--arm", required=True, choices=ALL_BRIEFINGS)
     p.add_argument("--seed", type=int, required=True, choices=(740105, 740206))
     for p in commands.choices.values():
         p.add_argument("--model", required=True, choices=("9b", "base"))
     args = cli.parse_args()
     if args.command == "panel":
-        panel(args.output, MODELS[args.model], transfer=args.transfer)
+        panel(args.output, MODELS[args.model], transfer=args.transfer, selected=args.arm)
     else:
         game(args.seed, MODELS[args.model], args.arm, args.output, args.owner)

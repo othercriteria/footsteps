@@ -10,7 +10,7 @@ from experiments.horizon_votes import question
 from experiments.persistent_proposals import FixtureSeat
 from experiments.route_evidence import submitted_ballot
 from experiments.route_objectives import capture_first
-from experiments.seat_briefing import ARMS
+from experiments.seat_briefing import ALL_BRIEFINGS, ARMS
 from footsteps.record import read
 from footsteps.table import Table
 
@@ -37,7 +37,7 @@ def position(record, seat, arm, discussion):
             if r["after_event"] == revision:
                 table.say(r["seat"], revision, r["text"], 0)
     peer.now = table.opens
-    session = ARMS[arm](
+    session = ALL_BRIEFINGS[arm](
         peer, inspect_rotations=True, movement_context=True, context=16384, sleep=peer.expire
     )
     session.last_read = cursor

@@ -99,3 +99,51 @@ class RouteViews(unittest.TestCase):
         self.assertEqual(evidence["moves_after_ballot"], 0)
         self.assertEqual(evidence["if_yes"]["optimistic_steps_to_exit"], 0)
         self.assertIn("optimistic_route", evidence["if_no"])
+
+    def test_ruling_reports_only_the_accepted_edge_for_every_seat(self):
+        for step, orientation in zip(
+            ((0, 1), (1, 0), (0, -1), (-1, 0)), ("N/S", "E/W", "S/N", "W/E"), strict=True
+        ):
+            table = Table(
+                {
+                    "roles": ["blue", "red", "blue"],
+                    "goal": [3, 0],
+                    "hands": [[255], [42], [1]],
+                    "store": [255] * 6,
+                },
+                Random(1),
+                discussion=5,
+            )
+            for event in (
+                {"kind": "draw", "tiles": [255, 255]},
+                {"kind": "place", "tile": 255, "rotation": 0, "at": list(step)},
+                {"kind": "discard", "tile": 255},
+            ):
+                table.commit(event)
+            for i in range(3):
+                table.join(i, 0)
+            first = Session(Seat(table, 0), movement_ruling=True)
+            self.assertNotIn("referee_ruling", first.opportunity())
+            table.commit({"kind": "propose", "to": list(step)})
+            table.open_decision(0)
+            outgoing, incoming = orientation.split("/")
+            for seat in range(3):
+                session = Session(Seat(table, seat), movement_ruling=True)
+                self.assertTrue(session.snap["can_speak"])
+                ruling = session.opportunity()["referee_ruling"]
+                self.assertIn("exit " + outgoing + ".", ruling)
+                self.assertIn("entrance " + incoming + ".", ruling)
+                self.assertEqual(ruling, session.state()["referee_ruling"])
+                self.assertNotIn("referee_ruling", Session(Seat(table, seat)).opportunity())
+            table.commit({"kind": "move_vote", "votes": [True] * 3})
+            session.refresh()
+            self.assertNotIn("referee_ruling", session.opportunity())
+
+    def test_voting_tool_keeps_both_ruling_and_requested_route_plan(self):
+        table = self.ballot(42)
+        peer = Seat(table, 1)
+        session = Session(peer, movement_ruling=True, ballot_routes="floor")
+        vote = next(t["function"] for t in session.tools() if t["function"]["name"] == "vote_move")
+        self.assertIn("already legal step", vote["description"])
+        self.assertIn("Compare the route", vote["description"])
+        self.assertEqual(vote["parameters"]["properties"], {"approve": {"type": "boolean"}})
