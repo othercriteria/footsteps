@@ -23,7 +23,7 @@ the exit. Red wins if {red_movement_condition(state)} or all Blue seats are elim
 then proposes staying or moving one step. To move, both the source exit and destination
 entrance must connect. North increases y. Rotation counts quarter-turns clockwise.
 Tiles are written as [face, entrances, exits]. Board tiles already include rotation.
-Movement votes tie in the builder's favor. Eliminations require a strict majority.
+If a movement vote ties, the builder's vote decides. Eliminations require a strict majority.
 Null means pass or stay. Choose for your secret team using the current state. Public
 remarks are other players' statements.{final_attempt_instruction(state)}"""
 

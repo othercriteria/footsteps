@@ -82,15 +82,16 @@ def history_page(
 
 
 MOVEMENT_CLOCK = (
-    "Each build spends one net bag tile. After a build, store_count is the number of opportunities left after "
-    "this turn. A stay or rejected step spends this turn in place. Check EXIT first, then the bag "
-    "rule, before nominations. Removed players set their hands aside."
+    "After each build the bag has one fewer tile. store_count tells you how many tiles are in the bag now. "
+    "After the build, this is also how many turns can follow this one. "
+    "Check for a win after the move or stay, before nominations. "
+    "A removed player sets their hand aside."
 )
 
 
 MOVEMENT_COUNT_INSTRUCTION = (
-    " The bag count is physical inventory and may already reflect a draw. "
-    "movement_opportunities_left includes the current movement until it settles."
+    " Drawing takes tiles out of the bag right away. Returning a tile puts it back. "
+    "movement_opportunities_left counts this turn if the players still have to decide whether to move."
 )
 
 
@@ -99,9 +100,11 @@ SYSTEM = (
     "whoever proposed the step. Red wins if {red_ending} or all "
     "Blue players are removed. Removed players share the team's result. Both win conditions "
     "and the starting team sizes are public. Red knows the starting Red roster. Blue knows its own team. "
-    "The builder places a held piece at an empty adjacent square, then separately proposes staying "
-    "or taking one legal step from the marker. To step, the source must allow exit toward the "
-    "destination and the destination must allow entry on its facing side. North increases y. "
+    "The builder places one tile on an empty square next to START or another placed tile. "
+    "EXIT alone gives no place to build. The marker stays where it is during the build. "
+    "After building, the builder can stay or propose a step onto a tile. "
+    "For a step east, the marker's tile needs an east exit and the next tile needs a west entrance. "
+    "Check both facing sides for every step. North increases y. "
     + MOVEMENT_CLOCK
     + MOVEMENT_COUNT_INSTRUCTION
     + " Rotation is an absolute number of clockwise quarter turns from the printed face, 0 through 3. "
