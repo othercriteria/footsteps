@@ -74,6 +74,8 @@ To include actual hand turns in a transcript, start the host with `--private-rot
 
 ## Persistent Ollama seat
 
+Add `--path-queries` for a private shortest-path lookup on the actual floor or a selected placement preview. [Arguments and examples](seat-tools.md#private-path-queries)
+
 A placement preview shows where the marker can step immediately and which outgoing edges still lead to empty squares. When a build permanently blocks the edge from the marker to its target, the preview names that square. A piece with zero entrances is impassable at every rotation. These are private observations about the proposed floor. Both teams can commit any legal placement. [Placement comparison](../experiments/placement-outlets/README.md)
 
 Run `python -m footsteps.session --model footsteps-qwen3.8:27b-rana-layout` and paste one seat link. The same private conversation continues from setup across discussion, ballots and subsequent turns. Add `--trace FILE` for an owner-readable JSONL file containing the seat's calls, private summaries and results. The session lives in the client process. Rejoining with a new client starts a fresh conversation with access to the seat's original observations. After removal the client watches for the final result without spending further inference on a seat that cannot act or speak.

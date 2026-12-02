@@ -42,6 +42,12 @@ For each new tool, freeze the decision prefixes first. Compare models with the s
 
 The native action client also lets a builder commit directly through Ollama, optionally after several private preparations. Use `--action-tools hand` for per-copy orientation or `--action-tools direct` for a single placement carrying an explicit turn. Add `--all-decisions` to use native calls during returns, movement, nominations and ballots. The native preview uses a held handle and its receipt reports legal steps from the marker. The decision deadline includes preparation and commitment. [Live protocol](table.md#native-action-calls-and-private-hand-pieces) · [Matched comparisons](../experiments/native-actions/README.md)
 
+## Private path queries
+
+With `python -m footsteps.session --model MODEL --path-queries`, `find_path()` returns one shortest path from the marker to EXIT over the existing tiles. Supply both `from_x` and `from_y` to start at another occupied square, or both `to_x` and `to_y` to ask about a different destination. The result includes each visited square in order and the number of steps. Staying at the source takes zero steps. Each step requires both facing permissions. EXIT ends a path. Equal-length routes use north, east, south, west search order.
+
+To ask before building, use the `preview_id` from a private `preview_placement` receipt. For example, `find_path(preview_id="r24p1")` searches a copy of the floor with that particular piece, square and rotation. Another private hand turn leaves that receipt usable. The next referee event expires it. Omitting the ID always selects the actual floor. “No path on this floor” can change after a build. A returned route describes geometry; the available turns, proposals and votes decide whether the marker travels it. [Trial design and outcomes](../experiments/path-queries/README.md)
+
 ## Persistent seat tool conventions
 
 The persistent player receives one function schema for each action available to its seat. Coordinates in state, placement previews and movement updates use named integer `x` and `y` fields. Phase time is shown in whole seconds remaining, rounded down at the observation. A position returned by `get_state()` can supply those same two arguments to a placement or proposal. Checked placements name a second square with `origin_x` and `origin_y`. A held `piece` is a seat-local handle such as `H1`. Multiple handles may have the same printed face.
