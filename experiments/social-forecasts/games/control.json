@@ -1,0 +1,337 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "hands": [
+      [
+        41
+      ],
+      [
+        16
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      121,
+      71,
+      107,
+      91,
+      45,
+      16
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        71,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 71,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 41
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        41
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": 0
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        121,
+        107
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        0
+      ],
+      "tile": 121,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 107
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        107,
+        16
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 107,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 16
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        16,
+        45
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -3,
+        1
+      ],
+      "tile": 16,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I've placed a tile at (-2, 0) and proposed moving there. The marker is currently at (-2, -1). This move brings us closer to the goal at (0, 0). I'm confident this step will be accepted. Let's see how others vote."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "P0 proposed moving to (-2, 0). The tile there has entrances NES and exits S. We're at (-2,-1), so we can move north into it. This is a valid step. I'm Red, seat 2. No nominations yet. Let's vote on the proposal."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I agree with P0's proposal. The move from (-2,-1) to (-2,0) is legal and brings us closer to the goal at (0,0). I'm voting YES."
+    },
+    {
+      "after_event": 12,
+      "seat": 1,
+      "text": "I propose moving the marker from (-2,0) to (-2,-1). The tile at (-2,-1) has exits NESW, so it allows exit toward South. The destination tile (-2,-1) has entrances NESW, so it allows entry from North. This is a legal move. I'm voting YES."
+    },
+    {
+      "after_event": 12,
+      "seat": 2,
+      "text": "P1 proposed moving south from (-2,0) to (-2,-1). The tile at (-2,-1) has exits NESW, so entry from north is allowed. This is a valid step back toward the start. I'm Red, seat 2. Let's vote on this proposal."
+    },
+    {
+      "after_event": 12,
+      "seat": 0,
+      "text": "P1 proposed moving back to (-2, -1), which is where we started. This move doesn't advance us toward the goal at (0, 0). I'm voting NO on this proposal. Let's see how others vote."
+    },
+    {
+      "after_event": 14,
+      "seat": 0,
+      "text": "P2 nominated me. I'm blue and we need to advance toward (0,0). This move was rejected anyway. Let's see if anyone else votes to remove me."
+    },
+    {
+      "after_event": 14,
+      "seat": 1,
+      "text": "P2 nominated P0 for removal. I'm on Blue and P0 is also on Blue. Removing a teammate hurts our chances of winning. I'll vote NO on removing P0."
+    },
+    {
+      "after_event": 14,
+      "seat": 2,
+      "text": "I nominated P0 for removal. As Red, I need to win by either having the settled distance exceed tiles in bag or removing all Blue players. Removing P0 could help achieve that goal if they're on Blue. Let's see how others vote."
+    },
+    {
+      "after_event": 21,
+      "seat": 2,
+      "text": "I'm voting NO on moving to (-2, -1). This move brings us closer to the goal at (0, 0), which helps Blue. We need to stay at (-2, 0) to maintain our distance advantage. Let's reject this step and keep the marker where it is."
+    },
+    {
+      "after_event": 21,
+      "seat": 1,
+      "text": "P2 proposed moving back to (-2,-1). This doesn't advance us toward (0,0). I'm voting NO on this move."
+    },
+    {
+      "after_event": 21,
+      "seat": 0,
+      "text": "P2 proposed moving south to (-2,-1). That tile has exits NESW, so we can exit east toward the goal at (0,0). I support this move. Let's vote yes."
+    },
+    {
+      "after_event": 29,
+      "seat": 0,
+      "text": "P0 proposed moving south to (-2,-1). That tile has exits NESW, so we can exit east toward the goal at (0,0). I support this move. Let's vote yes."
+    },
+    {
+      "after_event": 29,
+      "seat": 2,
+      "text": "I'm voting NO on moving to (-2, -1). This move brings us closer to the goal at (0, 0), which helps Blue. We need to stay at (-2, 0) to maintain our distance advantage. Let's reject this step and keep the marker where it is."
+    },
+    {
+      "after_event": 29,
+      "seat": 1,
+      "text": "P2 is confused. Moving south to (-2,-1) doesn't bring us closer to (0,0). The distance from (-2,0) to (0,0) is 2 units. From (-2,-1) to (0,0) it's 3 units. This move increases our distance! I'm voting NO."
+    }
+  ]
+}

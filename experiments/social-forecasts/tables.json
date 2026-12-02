@@ -1,0 +1,218 @@
+[
+  {
+    "model": "9b",
+    "seed": 740206,
+    "arm": "control",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 42,
+    "missed": 0,
+    "public_remarks": 15,
+    "first_route_certificate": [
+      22,
+      3,
+      "nominate",
+      3,
+      "directed distance",
+      2,
+      15
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -2,
+          0
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 13,
+        "turn": 2,
+        "builder": 1,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          false,
+          false,
+          false
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 22,
+        "turn": 3,
+        "builder": 2,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "no timely route",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "pivotal": [
+          1,
+          2
+        ]
+      },
+      {
+        "event": 30,
+        "turn": 4,
+        "builder": 0,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "red wins",
+        "if_no": "no timely route",
+        "votes": [
+          false,
+          false,
+          false
+        ],
+        "pivotal": []
+      }
+    ],
+    "play_seconds": 296.44,
+    "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "fully_resident_on_gpu": true,
+    "calls": 199,
+    "calls_by_tool": {
+      "(none)": 14,
+      "inspect_rotations_at": 3,
+      "preview_placement": 4,
+      "place_tile": 5,
+      "unavailable_tool": 10,
+      "return_tile": 5,
+      "propose_step": 4,
+      "speak": 16,
+      "wait": 65,
+      "vote_move": 12,
+      "pass_nomination": 11,
+      "get_state": 34,
+      "compact": 8,
+      "get_role": 3,
+      "vote_removal": 3,
+      "stay": 1,
+      "nominate": 1
+    },
+    "failed_calls": 25,
+    "generated_tokens": 9876
+  },
+  {
+    "model": "9b",
+    "seed": 740206,
+    "arm": "forecast",
+    "winner": "red",
+    "turn": 5,
+    "decisions": 36,
+    "missed": 0,
+    "public_remarks": 12,
+    "first_route_certificate": [
+      21,
+      3,
+      "nominate",
+      3,
+      "directed distance",
+      2,
+      12
+    ],
+    "movement_votes": [
+      {
+        "event": 5,
+        "turn": 1,
+        "builder": 0,
+        "to": [
+          -2,
+          0
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "pivotal": []
+      },
+      {
+        "event": 14,
+        "turn": 2,
+        "builder": 1,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "unresolved",
+        "votes": [
+          false,
+          false
+        ],
+        "pivotal": [
+          1
+        ]
+      },
+      {
+        "event": 21,
+        "turn": 3,
+        "builder": 0,
+        "to": [
+          -2,
+          -1
+        ],
+        "if_yes": "unresolved",
+        "if_no": "no timely route",
+        "votes": [
+          false,
+          false
+        ],
+        "pivotal": [
+          0
+        ]
+      }
+    ],
+    "play_seconds": 234.04,
+    "model_digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "fully_resident_on_gpu": true,
+    "calls": 169,
+    "calls_by_tool": {
+      "(none)": 8,
+      "inspect_rotations_at": 12,
+      "preview_placement": 7,
+      "place_tile": 6,
+      "unavailable_tool": 11,
+      "return_tile": 5,
+      "propose_step": 3,
+      "speak": 12,
+      "vote_move": 7,
+      "wait": 57,
+      "get_state": 18,
+      "nominate": 2,
+      "vote_removal": 5,
+      "compact": 6,
+      "pass_nomination": 7,
+      "stay": 2,
+      "history": 1
+    },
+    "failed_calls": 24,
+    "generated_tokens": 8975
+  }
+]
