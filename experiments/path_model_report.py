@@ -69,6 +69,19 @@ def report(directory):
             counts["missed"] += int(row["event"] is None or bool(row["event"].get("timeout")))
             counts[row["role"] + "_aligned"] += int(row["geometry"] == TARGET[row["role"]])
             counts["wall_seconds"] += row["seconds"]
+            if "thinking_limit" in row:
+                counts["returned_replies"] += len(row["calls"])
+                counts["length_stops"] += sum(c["stop"] == "length" for c in row["calls"])
+                counts["replies_with_thinking"] += sum(
+                    c["thinking_chars"] > 0 for c in row["calls"]
+                )
+                event = row["event"]
+                if row.get("rotations") and event and not event.get("timeout"):
+                    shown = next(c for c in row["supplied"] if c["tool"] == "preview_placement")
+                    held = preview_event(shown["result"]) | {
+                        "rotation": row.get("held_rotation", 0)
+                    }
+                    counts["placed_demonstrated_tile_as_held"] += int(event == held)
         for arm, counts in groups.items():
             print(
                 arm,
