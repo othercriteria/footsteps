@@ -27,6 +27,26 @@ def packet(guest, table, kind):
 
 
 class GuestSeat(unittest.TestCase):
+    def test_board_preserves_compass_masks_after_placement_history_has_been_read(self):
+        table = Table(CROSSING["setup"], Random(0), rules=CROSSING["rules"])
+        for event in CROSSING["events"][:11]:
+            table.commit(event)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            guest = Guest(root, 0, root / "debrief.md")
+            packet(guest, table, "arrival")
+            current = packet(guest, table, "speech")
+        self.assertEqual(current["new_history"], [])
+        self.assertEqual(
+            current["board"],
+            [
+                [[0, 0], [255, "NESW", "NESW"]],  # START
+                [[0, 1], [3, "NE", "-"]],  # Printed 9 after one clockwise rotation.
+                [[1, 0], [40, "W", "E"]],
+                [[2, 0], [255, "NESW", "NESW"]],  # EXIT
+            ],
+        )
+
     def test_guest_build_notes_attach_to_the_record(self):
         def first(snap, *args, **kwargs):
             return {k: choices[0] for k, choices in snap["choices"].items()}
