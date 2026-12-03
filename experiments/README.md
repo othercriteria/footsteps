@@ -146,3 +146,5 @@ The [longer Blue-builder block](long-social/README.md) gives P0 two possible bui
 The [preview-to-placement forks](preview-commit/README.md) compare a carried conversation and a fresh one after the same private tile preview on matched late builds.
 
 The [exact path-query trial](path-queries/README.md) compares optional private searches on the floor and previewed tiles with the ordinary seat.
+
+The [Inkling 2 Mini scout](inkling-scout/README.md) compares six private decisions against a fresh Qwen 9B control and records the local Ollama loading workaround.
