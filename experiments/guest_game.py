@@ -52,7 +52,7 @@ class Guest:
                 goal=state["goal"],
                 store_count=state["store_count"],
                 pending=state["pending"],
-                board=state["board"],
+                board=[[pos, tile(face)] for pos, face in state["board"]],
                 hand=[tile(f) for f in state["hand"]],
             )
             if state["role"] == "red":
@@ -61,7 +61,7 @@ class Guest:
                 packet["legal"] = snap["choices"]
             if kind == "arrival":
                 packet["instructions"] = (
-                    "Acknowledge with a private observation. In this table's trial only the nominator may speak before an elimination ballot. Movement has no discussion. Hand triples show printed face, entrances, exits. Board faces already include rotation."
+                    "Acknowledge with a private observation. In this table's trial only the nominator may speak before an elimination ballot. Movement has no discussion. Hand and board triples show printed face, entrances, exits. Board faces already include rotation."
                 )
         if timeout is not None:
             packet["seconds_available"] = round(timeout, 1)
