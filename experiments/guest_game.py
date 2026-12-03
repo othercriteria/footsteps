@@ -11,7 +11,7 @@ from random import Random
 from experiments.skill_probe import MODEL
 from experiments.social_evidence import social_game, write_rows
 from footsteps.decision_notes import open_private, save_note
-from footsteps.ollama import tile
+from footsteps.seat_tools import public_board_tiles, tile
 from footsteps.table import fixed_kit
 
 HERE = Path(__file__).resolve().parent
@@ -52,7 +52,14 @@ class Guest:
                 goal=state["goal"],
                 store_count=state["store_count"],
                 pending=state["pending"],
-                board=[[pos, tile(face)] for pos, face in state["board"]],
+                tile_legend=(
+                    "Board faces already include rotation. "
+                    "East increases x and north increases y. A step needs an exit on the tile you leave "
+                    "and the opposite entrance on the tile you enter (N to S, E to W, S to N, W to E). "
+                    "Each letter names a separate edge (NESW). A dash means none. "
+                    "Hand tiles show [printed face, entrances, exits]."
+                ),
+                board=public_board_tiles(state["board"]),
                 hand=[tile(f) for f in state["hand"]],
             )
             if state["role"] == "red":
@@ -61,8 +68,7 @@ class Guest:
                 packet["legal"] = snap["choices"]
             if kind == "arrival":
                 packet["instructions"] = (
-                    "Acknowledge with a private observation. In this table's trial only the nominator may speak before an elimination ballot. Movement has no discussion. Hand triples show printed face, entrances, exits. "
-                    "Each board row pairs [x, y] with [rotated face, entrances, exits]. East increases x; north increases y."
+                    "Acknowledge with a private observation. In this table's trial only the nominator may speak before an elimination ballot. Movement has no discussion."
                 )
         if timeout is not None:
             packet["seconds_available"] = round(timeout, 1)

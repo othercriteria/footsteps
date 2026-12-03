@@ -40,12 +40,64 @@ class GuestSeat(unittest.TestCase):
         self.assertEqual(
             current["board"],
             [
-                [[0, 0], [255, "NESW", "NESW"]],  # START
-                [[0, 1], [3, "NE", "-"]],  # Printed 9 after one clockwise rotation.
-                [[1, 0], [40, "W", "E"]],
-                [[2, 0], [255, "NESW", "NESW"]],  # EXIT
+                {
+                    "x": 0,
+                    "y": 0,
+                    "oriented_face": 255,
+                    "entrances": "NESW",
+                    "exits": "NESW",
+                },  # START
+                {
+                    "x": 0,
+                    "y": 1,
+                    "oriented_face": 3,
+                    "entrances": "NE",
+                    "exits": "-",
+                },  # Printed 9 after one clockwise rotation.
+                {"x": 1, "y": 0, "oriented_face": 40, "entrances": "W", "exits": "E"},
+                {
+                    "x": 2,
+                    "y": 0,
+                    "oriented_face": 255,
+                    "entrances": "NESW",
+                    "exits": "NESW",
+                },  # EXIT
             ],
         )
+
+    def test_choice_packet_explains_oriented_tiles_and_shows_only_the_seats_hand(self):
+        setup = {
+            "start": [0, 0],
+            "goal": [2, 0],
+            "roles": ["blue", "blue", "blue", "red"],
+            "hands": [[72], [9], [33], [0]],
+            "store": [18, 12],
+        }
+        table = Table(setup, Random(0), discussion=0, rules=CROSSING["rules"])
+        for event in [
+            {"kind": "draw", "tiles": [18, 12]},
+            {"kind": "place", "tile": 72, "at": [1, 0], "rotation": 0},
+            {"kind": "discard", "tile": 12},
+            {"kind": "propose", "to": [1, 0]},
+        ]:
+            table.commit(event)
+        for seat in range(4):
+            table.join(seat, 0)
+        for seat, hand in [(0, [18]), (3, [0])]:
+            with self.subTest(seat=seat), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                guest = Guest(root, seat, root / "debrief.md")
+                current = packet(guest, table, "choice")
+                self.assertEqual(current["legal"], {"vote": [True, False]})
+                self.assertIn("north increases y", current["tile_legend"])
+                by_pos = {(t["x"], t["y"]): t for t in current["board"]}
+                placed = by_pos[1, 0]
+                self.assertEqual(
+                    (placed["oriented_face"], placed["entrances"], placed["exits"]), (72, "W", "S")
+                )
+                self.assertEqual([t[0] for t in current["hand"]], hand)
+                self.assertTrue({"roles", "store", "hands", "winner"}.isdisjoint(current))
+                self.assertEqual("other_red_seats" in current, seat == 3)
 
     def test_guest_build_notes_attach_to_the_record(self):
         def first(snap, *args, **kwargs):

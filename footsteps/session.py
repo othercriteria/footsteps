@@ -33,7 +33,7 @@ from .ollama import INCOMPLETE_COMPACT, Seat, ServiceError, request
 from .path_query import FIND_PATH, find_path
 from .role_knowledge import NOMINATION_VISIBILITY
 from .route_view import VERIFIED_VOTE, movement_ruling, route_evidence
-from .seat_tools import tile
+from .seat_tools import public_board_tiles
 
 DEFAULT_CONTEXT = 16384
 CONTEXT_WINDOWS = (4096, 8192, 16384, 32768)
@@ -417,10 +417,6 @@ class Session:
             action_values["eligible_nominees"] = [
                 {"seat": v} for v in choices["target"] if v is not None
             ]
-        board = []
-        for pos, face in g["board"]:
-            _, entrances, exits = tile(face)
-            board.append({**xy(pos), "oriented_face": face, "entrances": entrances, "exits": exits})
         return {
             **self.opportunity(),
             **self.role(),
@@ -433,7 +429,7 @@ class Session:
             "alive": g["alive"],
             "store_count": g["store_count"],
             "winner": g["winner"],
-            "board": board,
+            "board": public_board_tiles(g["board"]),
             "held": [receipt(h, *v) for h, v in s["pieces"].items()],
             **action_values,
         }

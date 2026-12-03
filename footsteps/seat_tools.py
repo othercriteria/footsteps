@@ -15,6 +15,14 @@ def tile(face):
     ]
 
 
+def public_board_tiles(board):
+    rows = []
+    for (x, y), face in board:
+        _, entrances, exits = tile(face)
+        rows.append({"x": x, "y": y, "oriented_face": face, "entrances": entrances, "exits": exits})
+    return rows
+
+
 def rotations_of(face):
     return {
         "tile": face,
