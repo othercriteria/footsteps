@@ -154,3 +154,26 @@ class PersistentRuntime(unittest.TestCase):
             "timely discussion windows 11 / 11 remarks 11 timely decisions 22 / 24",
             output.getvalue(),
         )
+        self.assertIn("p95 seconds including queue 8.138", output.getvalue())
+
+    def test_empty_seat_logs_are_valid_but_each_log_is_required(self):
+        source = Path(__file__).resolve().parents[1] / "examples/crossing.json"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "game.json").write_bytes(source.read_bytes())
+            (root / "timing.json").write_text('{"discussion_seconds": 0, "play_seconds": 1}')
+            for seat in range(4):
+                (root / f"seat-{seat}.jsonl").touch()
+
+            with redirect_stdout(output := io.StringIO()):
+                persistent_table.report(root)
+            text = output.getvalue()
+            self.assertIn("Winner blue", text)
+            self.assertIn("timely decisions 18 / 19", text)
+            self.assertIn("requests per minute 0.0 p95 seconds including queue unavailable", text)
+
+            missing = root / "seat-2.jsonl"
+            missing.unlink()
+            with redirect_stdout(io.StringIO()), self.assertRaises(FileNotFoundError) as error:
+                persistent_table.report(root)
+            self.assertEqual(Path(error.exception.filename), missing)
