@@ -38,8 +38,15 @@ def main():
     packet = ROOT / f"{args.id:04}.request.json"
     if (ROOT / f"{args.id:04}.expired").exists():
         sys.exit("This opportunity expired. Read the next packet.")
-    request = json.loads(packet.read_text())
-    reply = json.loads(args.reply)
+    try:
+        contents = packet.read_text()
+    except FileNotFoundError:
+        sys.exit(f"Request {args.id} does not exist. Read the next packet.")
+    request = json.loads(contents)
+    try:
+        reply = json.loads(args.reply)
+    except json.JSONDecodeError:
+        sys.exit("Reply is not valid JSON. Fix the reply and submit again.")
     if not isinstance(reply, dict) or not isinstance(reply.get("observation"), str):
         sys.exit("Include an observation string (it may be empty).")
     if request["kind"] == "choice":
