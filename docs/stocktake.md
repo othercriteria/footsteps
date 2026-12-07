@@ -1,5 +1,7 @@
 # Footsteps project stocktake
 
+The [December 7 independent-worker review](worker-backlog.md) covers all 37 issues then open, the updated coverage baseline, and assignments that can run without a model service.
+
 ## After adopting the movement-only final turn · November 30
 
 At `bf23726` the tracker has 34 open issues and one open PR. The next game-design experiment can use two public positions. Show a player a permanently sealed marker, then a similar floor with a legal build-and-move sequence that reaches EXIT in time. Choose positions where the current rules still allow play. Ask whether the game is already over, whether any legal continuation reaches EXIT, and which public edge supports the answer. Record those three answers separately. Give the same cases to a persistent seat before offering a route lookup. This pairs the rules question with the existing model misconception. [Directed ending #169](https://github.com/othercriteria/footsteps/issues/169) · [Voter diagnosis #151](https://github.com/othercriteria/footsteps/issues/151)
