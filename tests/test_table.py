@@ -226,6 +226,24 @@ class LiveDecisions(unittest.TestCase):
         self.assertEqual(table.record["events"][0]["tiles"], recorded)
         self.assertEqual(replay(table.record).hands[0], table.game.hands[0])
 
+    def test_plain_history_row_belongs_to_the_reader(self):
+        table = self.crossing_ballot(1)
+        row = table.view(0, 0)["history"][0]
+        original_text = row["text"]
+        row["text"] = "my annotation"
+        self.assertEqual(table.view(0, 0)["history"][0]["text"], original_text)
+
+    def test_annotating_a_revealed_vote_preserves_the_next_seats_read(self):
+        table = self.crossing_ballot(5)
+        expected = dict(enumerate(CROSSING["events"][4]["votes"]))
+        row = table.view(0, 0, structured_history=True)["history"][-1]
+        original_text = row["text"]
+        row["text"] = "my annotation"
+        row["ballots"][0] = False
+        fresh = table.view(1, 0, structured_history=True)["history"][-1]
+        self.assertEqual(fresh["ballots"], expected)
+        self.assertEqual(fresh["text"], original_text)
+
 
 class LoopbackTable(unittest.TestCase):
     def setUp(self):
