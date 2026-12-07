@@ -268,7 +268,7 @@ def report(root):
             "requests per minute",
             round(60 * len(latencies) / timing["play_seconds"], 1),
             "p95 seconds including queue",
-            sorted(latencies)[ceil(len(latencies) * 0.95) - 1],
+            sorted(latencies)[ceil(len(latencies) * 0.95) - 1] if latencies else "unavailable",
         )
 
 
