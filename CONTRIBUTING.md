@@ -2,6 +2,8 @@
 
 ## Pick up an issue
 
+For independent assignments, browse the [open worker-ready issues](https://github.com/othercriteria/footsteps/issues?q=is%3Aissue+is%3Aopen+label%3Aworker-ready). The [worker backlog review](docs/worker-backlog.md) suggests first pairs, lists environment requirements and explains the stretch benchmark.
+
 Check the issue and its linked pull requests before starting. Leave a short comment saying what you’re taking on. When another change touches the same rule, record format or experiment, link the two issues and say which change should land first. This gives parallel workers a place to coordinate.
 
 Start a topic branch from current `origin/main`. Include the issue number and a short description in its name. If workers share a checkout, use a separate worktree for each branch. For example, from the repository root:
