@@ -14,7 +14,7 @@ def decisions(record):
         stage = event["kind"]
         if stage in ("move_vote", "eliminate_vote"):
             actions = zip(game.alive, (vote is None for vote in event["votes"]), strict=True)
-        elif stage == "draw":
+        elif stage in ("draw", "final_attempt"):
             actions = []
         else:
             seat = game.queue[0] if stage == "nominate" else game.actor
