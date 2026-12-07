@@ -275,11 +275,11 @@ class Table:
             "pieces": self.pieces[seat].copy(),
             "choices": self.choices(seat, now),
             "history": [
-                row | label
+                deepcopy(row) | deepcopy(label)
                 for row, label in zip(self.history[seat], self.history_labels, strict=True)
             ]
             if structured_history
-            else list(self.history[seat]),
+            else deepcopy(self.history[seat]),
             "floor_turns": [row.copy() for row in self.floor_turns],
         }
 
