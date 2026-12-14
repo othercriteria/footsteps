@@ -1,0 +1,14 @@
+{
+  "model": "footsteps-swift:iq4nl",
+  "num_ctx": 16384,
+  "decision_seconds": 60,
+  "discussion_seconds": 25,
+  "early_ballot": true,
+  "play_seconds": 518.96,
+  "resident": {
+    "size": 15872882114,
+    "size_vram": 15872882114,
+    "context_length": 16384,
+    "digest": "210226592f9a3f91668429e446357b39175aecd2e69d15867fe32e723202b2cc"
+  }
+}

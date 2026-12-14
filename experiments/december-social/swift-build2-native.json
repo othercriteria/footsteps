@@ -1,0 +1,113 @@
+[
+  {
+    "model": "footsteps-swift:iq4nl",
+    "seed": 25101,
+    "revision": 8,
+    "cap": 1024,
+    "seconds": 60.001,
+    "calls": [
+      {
+        "prompt_sha256": "99a9a4352d052fef8adcbc8b9a5b9ebfee80f706644e65fb528cf8a8e568900f",
+        "limit": 1024,
+        "seconds": 12.023,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "c9e46591d0478582ddb4c5f94680d73a1bcd270572006ed32aa75f8dd96aebcb",
+        "limit": 1024,
+        "seconds": 10.895,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "d50dd583101aa1d74b6a281d0a6d87ef6bebcc050927241db802f70d24de1e77",
+        "limit": 1024,
+        "seconds": 12.556,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "ada2bc1c8d1ad0300532e791851c0657ad0270b5d73d274470f706267ecee90d",
+        "limit": 1024,
+        "seconds": 11.243,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "4b22ce40f5da08da91e7befd68ee1d1a8822ef8eaa877de5bc8d3b277642510a",
+        "limit": 1024,
+        "seconds": 11.003,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      }
+    ],
+    "event": null
+  },
+  {
+    "model": "footsteps-swift:iq4nl",
+    "seed": 25101,
+    "revision": 8,
+    "cap": 2048,
+    "seconds": 60.001,
+    "calls": [
+      {
+        "prompt_sha256": "99a9a4352d052fef8adcbc8b9a5b9ebfee80f706644e65fb528cf8a8e568900f",
+        "limit": 2048,
+        "seconds": 20.745,
+        "stop": "length",
+        "tokens": 2048,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "1c488f59bbd66ed6c4e675e708b3850213a1233d881541b3db2b182f4ac160f8",
+        "limit": 2048,
+        "seconds": 20.427,
+        "stop": "length",
+        "tokens": 2048,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      }
+    ],
+    "event": null
+  }
+]

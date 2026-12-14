@@ -209,8 +209,14 @@ class Session:
         wait_at_notice=True,
         review_terminal_choices=False,
         context=DEFAULT_CONTEXT,
+        decision_tokens=240,
     ):
         require(context in CONTEXT_WINDOWS, f"choose a context size from {CONTEXT_WINDOWS}")
+        require(
+            type(decision_tokens) is int and 1 <= decision_tokens < context,
+            "decision tokens must be positive and below context size",
+        )
+        self.decision_tokens = decision_tokens
         self.context = context
         self.path_queries = path_queries
         self.path_previews = {}
@@ -722,6 +728,9 @@ class Session:
                 "You may bluff, speak about the public floor or stay silent."
             )
         update = {"role": "user", "content": json.dumps(notice)}
+        reply_tokens = self.decision_tokens if notice["owe_action"] else 240
+        if compact_required:
+            reply_tokens = self.context // 10
         body = {
             "model": model,
             "stream": False,
@@ -730,7 +739,7 @@ class Session:
             "tools": offered,
             "options": {
                 "num_ctx": self.context,
-                "num_predict": self.context // 10 if compact_required else 240,
+                "num_predict": reply_tokens,
                 "temperature": 0,
                 "seed": 1,
             },
@@ -877,6 +886,12 @@ def main():
         default=DEFAULT_CONTEXT,
         help="context window in tokens (default: %(default)s)",
     )
+    cli.add_argument(
+        "--decision-tokens",
+        type=int,
+        default=240,
+        help="reply allowance when your seat owes an action (default: %(default)s)",
+    )
     # Earlier invocations explicitly enabled two now-standard seat affordances.
     cli.add_argument("--inspect-rotations", action="store_true", help=argparse.SUPPRESS)
     cli.add_argument("--movement-context", action="store_true", help=argparse.SUPPRESS)
@@ -902,6 +917,8 @@ def main():
     )
     cli.add_argument("--trace", type=Path, help="new private JSONL tool trace")
     args = cli.parse_args()
+    if not 1 <= args.decision_tokens < args.context:
+        cli.error("--decision-tokens must be positive and below --context")
     seat = Seat(getpass("Private seat link: ").strip())
     seat.call("/ready", {})
     session = Session(
@@ -911,6 +928,7 @@ def main():
         path_queries=args.path_queries,
         review_terminal_choices=args.review_terminal_choices,
         context=args.context,
+        decision_tokens=args.decision_tokens,
     )
 
     with open_private(args.trace) if args.trace else nullcontext() as trace:

@@ -1,0 +1,185 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        12
+      ],
+      [
+        41
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      45,
+      74,
+      91,
+      234
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        45,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 12,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        91,
+        234
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 91
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": 1
+    },
+    {
+      "kind": "eliminate_vote",
+      "votes": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        45,
+        91
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        1
+      ],
+      "tile": 41,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 45
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 4,
+      "seat": 0,
+      "text": "I'm proposing a move to (-2, 0). This is safe for Red - we're not getting closer to EXIT and we have plenty of tiles left. Let's vote on this step."
+    },
+    {
+      "after_event": 4,
+      "seat": 2,
+      "text": "I'm voting Yes on the move to (-2, 0). It's a safe step that keeps us building without risking Red's win condition. Let's get this approved and continue expanding our path toward EXIT."
+    },
+    {
+      "after_event": 4,
+      "seat": 1,
+      "text": "I'm voting Yes on the move to (-2, 0). It's a safe step that keeps us building without risking Red's win condition. Let's get this done."
+    },
+    {
+      "after_event": 14,
+      "seat": 0,
+      "text": "I nominated P1 because they are building toward EXIT. With only 2 tiles left and the marker at (-2,0), any move that doesn't increase distance beyond 2 means Red wins. Removing P1 could help us control the outcome."
+    },
+    {
+      "after_event": 14,
+      "seat": 2,
+      "text": "I'm voting No on removing P1. We need all our players to keep building and move toward EXIT. Removing a teammate is dangerous for Blue's win condition."
+    },
+    {
+      "after_event": 14,
+      "seat": 1,
+      "text": "I was nominated by P0. I'm on Blue and we need to keep building toward EXIT. Please vote No to remove me so we can continue."
+    }
+  ]
+}

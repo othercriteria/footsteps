@@ -1,0 +1,11 @@
+{
+  "model": "footsteps-daisy:q4kxl",
+  "seed": 25101,
+  "context": 16384,
+  "tool_names": [
+    "get_state"
+  ],
+  "ready": true,
+  "reply_tokens": 14,
+  "stop": "stop"
+}
