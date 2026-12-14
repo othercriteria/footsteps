@@ -2,7 +2,7 @@
 
 Everyone moves one marker. Blue wants to reach EXIT. Red wants the expedition to run out of steps or eliminate every Blue player.
 
-**Set up for four.** Put the marker on START. Place EXIT four squares east and two north. Choose the first builder. Shuffle three Blue roles and one Red and deal one secretly to each player. Give each player two random floor tiles to hold privately. Put the other eight in the bag.
+**Set up for four.** Put the marker on START. Place EXIT four tile widths east and two north of START, center to center. The intervening squares start empty and may be built on under ordinary build rules. Choose the first builder. Shuffle three Blue roles and one Red and deal one secretly to each player. Give each player two random floor tiles to hold privately. Put the other eight in the bag.
 
 **Final attempt.** With one tile in the bag at the start of a turn, leave it there and skip the build. If the marker can step onto EXIT, the builder may propose that step or stay. Vote as usual on a proposed step. Blue wins only by reaching EXIT this turn. A blocked step, a stay or a rejected proposal gives Red the win.
 
