@@ -214,3 +214,38 @@ class Commands(unittest.TestCase):
                     self.assertEqual(replay(record).goal, (0, 0))
                 elif "--crossing" in flags:
                     self.assertEqual(record["setup"], read(EXAMPLE)["setup"])
+
+    def test_view_notes_table_id_mismatch_reports_file_and_line(self):
+        record = json.loads(EXAMPLE.read_text())
+        record["table_id"] = "t"
+        path = self.tmp / "game.json"
+        path.write_text(json.dumps(record))
+
+        note = {
+            "version": 1,
+            "table_id": "t",
+            "seat": 0,
+            "revision": 1,
+            "turn": 1,
+            "stage": "place",
+            "model": "demo",
+            "choice": {"tile": 40, "at": [1, 0], "rotation": 0},
+        }
+        first = self.tmp / "first.jsonl"
+        second = self.tmp / "second.jsonl"
+        out = self.tmp / "out.html"
+        first.write_text(json.dumps(note | {"reason": "first attachment"}) + "\n")
+        second_row = json.dumps(note | {"reason": "second attachment"})
+        second.write_text(second_row + "\n" + json.dumps(note | {"table_id": "other"}) + "\n")
+
+        args = ("view", path, "--omniscient", "--notes", first, "--notes", second, "-o", out)
+        code, _, err = invoke(*args)
+        self.assertEqual(code, 2)
+        self.assertIn(f"{second}, line 2", err)
+        self.assertFalse(out.exists())
+
+        second.write_text(second_row + "\n")
+        self.ok(*args)
+        page = out.read_text()
+        self.assertIn("first attachment", page)
+        self.assertIn("second attachment", page)

@@ -230,12 +230,13 @@ def main():
                 for p in args.notes
             ):
                 parser.error("choose an output separate from all private notes")
+            record = read(args.path)
             document = export_html(
-                read(args.path),
+                record,
                 args.path.stem,
                 args.seat,
                 omniscient=args.omniscient,
-                notes=read_notes(args.notes),
+                notes=read_notes(args.notes, expected_table_id=record.get("table_id")),
             )
             if args.notes:
                 save_private_export(args.output, document)
