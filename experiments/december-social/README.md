@@ -47,6 +47,10 @@ The first intervention fixes tool-call syntax but still lets Swift fill the cloc
 
 Two fresh opening hands also reached a legal build on the second reply. On seed 25102 Red placed face 12 in 14.2 s. On 25103 Blue placed face 45 in 14.3 s. Both chose the second hand piece and last listed square, at (−1, −1). All three forks chose rotation zero. They establish that the reply can get through on different hands. The next test permutes the option order on these same hands and checks the movement consequences of the selected builds. [Follow-up #253](https://github.com/othercriteria/footsteps/issues/253). [Red opening](swift-commit-25102.json) · [Blue opening](swift-commit-25103.json)
 
+The final matched table completed in 403 s. Swift submitted all 22 required decisions on time, including all three placements through the structured retry. It made two public remarks. Red was eliminated on turn one and won on the final attempt. On turn two P1 (Blue) placed face 234 at (0, −1) with rotation 0, ruling out a timely route. Holding both the tile and square fixed and choosing rotation 2 would have completed a traversable route to EXIT in time. This gives the option-order experiment a concrete decision to score. Replay turn two blind before revealing roles if you want to assess the discussion. [Completed table](swift-retry/game.json) · [Tool receipts and timing](swift-retry/)
+
+The third builder nearly exhausted its clock despite successful delivery. After its state read, two compulsory compaction attempts used 24.6 s and 18.3 s with no queue delay. The second failure triggered context recovery, then Swift submitted its 30-token placement in 2.7 s. A follow-up will test reserving enough of the decision clock to act after compaction. [Issue #255](https://github.com/othercriteria/footsteps/issues/255)
+
 Run the same probes from the repository root. The positional fork takes its board and private hand from the archived record. Only the focal seat's projection goes to Ollama.
 
 ```sh
