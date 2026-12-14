@@ -56,7 +56,7 @@ def save_private_export(path, html):
             temp.unlink(missing_ok=True)
 
 
-def read_notes(paths):
+def read_notes(paths, *, expected_table_id=None):
     rows = []
     for path in paths:
         with path.open(encoding="utf-8") as source:
@@ -65,6 +65,8 @@ def read_notes(paths):
                     row = json.loads(line)
                     if not isinstance(row, dict):
                         raise TypeError("expected an object")
+                    if expected_table_id is not None and row.get("table_id") != expected_table_id:
+                        raise ValueError("decision note table ID does not match this record")
                     rows.append(row)
                 except (ValueError, TypeError) as exc:
                     raise ValueError(f"{path}, line {index}: {exc}") from exc
