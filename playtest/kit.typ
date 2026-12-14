@@ -82,7 +82,7 @@
   ..("YES", "NO").map(vote => four.map(i => card(39mm, 23mm, [P#i \ #text(size: 15pt, weight: "bold", vote)]))).flatten()))
 #v(3mm)
 #subtitle[Set up the floor]
-#par[Choose P0 before roles are seen. Seat P1–P3 clockwise from P0. Put the marker on START. Put EXIT four tile widths east and two north of START, measuring center to center. Reserve the empty squares in between. Give each player two random floor tiles behind a screen. Keep the other eight in an opaque bag. Books or folded sheets work as screens.]
+#par[Choose P0 before roles are seen. Seat P1–P3 clockwise from P0. Put the marker on START. Put EXIT four tile widths east and two north of START, center to center. The intervening squares start empty and may be built on under ordinary build rules. Give each player two random floor tiles behind a screen. Keep the other eight in an opaque bag. Books or folded sheets work as screens.]
 #subtitle[Commit and reveal a ballot]
 #par[Each living player puts one named ballot face down in front of them. Keep the unused ballot concealed. Reveal together once all have committed. Announce each response by seat. If playing with deadlines, record a missed ballot as timed out and count it as no. Retrieve both ballots privately before the next vote.]
 #subtitle[Win conditions]
