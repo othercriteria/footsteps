@@ -1,0 +1,13 @@
+{
+  "model": "footsteps-swift:iq4nl",
+  "seed": 25101,
+  "context": 16384,
+  "decision_tokens": 1024,
+  "commit_retry": true,
+  "tool_names": [
+    "get_state"
+  ],
+  "ready": true,
+  "reply_tokens": 43,
+  "stop": "stop"
+}

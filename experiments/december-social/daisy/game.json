@@ -1,0 +1,197 @@
+{
+  "format": 3,
+  "rules": "base-2-final-attempt",
+  "setup": {
+    "goal": [
+      0,
+      0
+    ],
+    "roles": [
+      "red",
+      "blue",
+      "blue"
+    ],
+    "hands": [
+      [
+        12
+      ],
+      [
+        41
+      ],
+      [
+        41
+      ]
+    ],
+    "store": [
+      45,
+      74,
+      91,
+      234
+    ],
+    "start": [
+      -2,
+      -1
+    ]
+  },
+  "events": [
+    {
+      "kind": "draw",
+      "tiles": [
+        45,
+        74
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "tile": 45,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        91,
+        234
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -2,
+        0
+      ],
+      "tile": 91,
+      "rotation": 1
+    },
+    {
+      "kind": "discard",
+      "tile": 234
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -2,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "draw",
+      "tiles": [
+        12,
+        234
+      ]
+    },
+    {
+      "kind": "place",
+      "at": [
+        -1,
+        0
+      ],
+      "tile": 234,
+      "rotation": 0
+    },
+    {
+      "kind": "discard",
+      "tile": 12
+    },
+    {
+      "kind": "propose",
+      "to": [
+        -1,
+        0
+      ]
+    },
+    {
+      "kind": "move_vote",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "nominate",
+      "target": null
+    },
+    {
+      "kind": "final_attempt"
+    },
+    {
+      "kind": "propose",
+      "to": null
+    }
+  ],
+  "remarks": [
+    {
+      "after_event": 11,
+      "seat": 2,
+      "text": "Moving north to (-2,0) gets us closer to EXIT. I support this step."
+    },
+    {
+      "after_event": 11,
+      "seat": 0,
+      "text": "Moving north to (-2,0) puts the marker one square closer to EXIT with only two tiles left. That's a dangerous trade for Blue. I'd rather see the marker stay put."
+    },
+    {
+      "after_event": 19,
+      "seat": 1,
+      "text": "Moving east to (-1,0) brings us one square closer to EXIT. With one tile left after this, we'll need the final step to land on EXIT. I support this move."
+    },
+    {
+      "after_event": 19,
+      "seat": 0,
+      "text": "If the marker moves to (-1,0), distance to EXIT is 1 and only one tile remains. That's a coin flip for Blue. I'd rather keep the marker at (-2,0) where distance is 2 and one tile left \u2014 that's already Red's win condition."
+    }
+  ]
+}

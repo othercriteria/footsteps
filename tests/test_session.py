@@ -107,7 +107,21 @@ class PersistentSeat(unittest.TestCase):
                     path_queries="--path-queries" in flags,
                     review_terminal_choices=False,
                     context=16384,
+                    decision_tokens=240,
                 )
+
+    def test_decision_reply_allowance_only_applies_when_owed(self):
+        table = Table(CROSSING["setup"], Random(1))
+        for seat in range(4):
+            table.join(seat, 0)
+        for seat, compact, expected in ((0, False, 1024), (1, False, 240), (0, True, 1638)):
+            with self.subTest(seat=seat, compact=compact):
+                session = Session(ProjectedSeat(table, seat), decision_tokens=1024)
+
+                infer = Mock(return_value={"message": {"tool_calls": []}})
+                row = session.step("mock", infer=infer, force_compact=compact)
+                self.assertEqual(infer.call_args.args[2]["options"]["num_predict"], expected)
+                self.assertEqual(row["num_predict"], expected)
 
     def test_model_sees_its_actual_payoff_after_compaction_and_keeps_it_private(self):
         from experiments.persistent_runtime import public_call

@@ -1,0 +1,46 @@
+[
+  {
+    "model": "footsteps-swift:iq4nl",
+    "seed": 25102,
+    "revision": 1,
+    "cap": 1024,
+    "seconds": 14.181,
+    "calls": [
+      {
+        "prompt_sha256": "af6989fa94db4c6c04b6402fc663356655009253ae99e78dc877a8af41f06eda",
+        "limit": 1024,
+        "seconds": 12.012,
+        "stop": "length",
+        "tokens": 1024,
+        "content_chars": 0,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": null,
+        "accepted": false,
+        "structured_retry": false
+      },
+      {
+        "prompt_sha256": "173f596a43ebbb99c03405d997c3cc4bde7c2001d7041778ae662a5c156a5ec5",
+        "limit": 1024,
+        "seconds": 2.168,
+        "stop": "stop",
+        "tokens": 29,
+        "content_chars": 44,
+        "thinking_chars": 0,
+        "parsed_calls": 0,
+        "tool": "submit_placement",
+        "accepted": true,
+        "structured_retry": false
+      }
+    ],
+    "event": {
+      "kind": "place",
+      "at": [
+        -1,
+        -1
+      ],
+      "rotation": 0,
+      "tile": 12
+    }
+  }
+]

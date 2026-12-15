@@ -1,0 +1,11 @@
+{
+  "model": "qwen3.5:9b-q8_0",
+  "seed": 25101,
+  "context": 16384,
+  "tool_names": [
+    "get_state"
+  ],
+  "ready": true,
+  "reply_tokens": 14,
+  "stop": "stop"
+}

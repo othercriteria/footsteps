@@ -1,0 +1,14 @@
+{
+  "model": "footsteps-daisy:q4kxl",
+  "num_ctx": 16384,
+  "decision_seconds": 60,
+  "discussion_seconds": 25,
+  "early_ballot": true,
+  "play_seconds": 350.23,
+  "resident": {
+    "size": 17880852724,
+    "size_vram": 17880852724,
+    "context_length": 16384,
+    "digest": "7e54632821c366684cc35415aa47cec122bf691a792c5a246a3b5769ae507e12"
+  }
+}
